@@ -1,0 +1,94 @@
+import { useState, useMemo, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { OrderResponseDto as Order } from '@/application/dtos/response/orders/order.response.dto';
+import { usePermissions } from '@/presentation/shared/hooks/use-permissions.hook';
+import { useDependencies } from '@/shared/context/dependencies.context';
+
+/**
+ * Hook to manage the Admin Orders logic with backend pagination
+ */
+export const useAdminOrders = () => {
+  const { getAdminOrdersUseCase: getOrdersUseCase, updateOrderStatusUseCase, useOrderStore, useAuthStore } = useDependencies();
+  const { t } = useTranslation();
+  const { orders, setOrders, updateOrderStatus: storeUpdateStatus } = useOrderStore();
+  const user = useAuthStore((s: any) => s.user);
+  const { isReadOnly } = usePermissions();
+  const readOnly = isReadOnly();
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Pagination states
+  const [limit, setPageSize] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalItems, setTotalItems] = useState(0);
+
+  const filteredOrders = useMemo(() => {
+    if (user?.role === 'user') {
+      return orders.filter((order: any) => order.userId === user.id);
+    }
+    return orders;
+  }, [orders, user]);
+
+  // Fetch orders from API with pagination
+  useEffect(() => {
+    const fetchOrders = async () => {
+      setIsLoading(true);
+      try {
+        const response = await getOrdersUseCase.execute({
+          page: currentPage,
+          limit: limit
+        });
+        setOrders(response.items);
+        setTotalItems(response.total);
+      } catch (err) {
+        // Error handled globally
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchOrders();
+  }, [currentPage, limit, setOrders]);
+
+  // Reset to first page when limit changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [limit]);
+
+  const handleStatusChange = async (orderId: string, status: string) => {
+    if (readOnly) return;
+    try {
+      await updateOrderStatusUseCase.execute(orderId, status as 'Pending' | 'Shipped' | 'Delivered');
+      storeUpdateStatus(orderId, status as 'Pending' | 'Shipped' | 'Delivered');
+    } catch (err) {
+      // Error handled globally
+    }
+  };
+
+  const getStatusColor = (status: string) => {
+    if (status === 'Pending') return 'bg-yellow-50 text-yellow-700 border border-yellow-100';
+    if (status === 'Shipped') return 'bg-blue-50 text-blue-700 border border-blue-100';
+    if (status === 'Delivered') return 'bg-green-50 text-green-700 border border-green-100';
+    return 'bg-gray-50 text-gray-700';
+  };
+
+  const totalPages = Math.ceil(totalItems / limit);
+
+  return {
+    t,
+    orders,
+    user,
+    selectedOrder,
+    setSelectedOrder,
+    filteredOrders: filteredOrders,
+    totalItems,
+    limit,
+    setPageSize,
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    getStatusColor,
+    handleStatusChange,
+    isLoading,
+  };
+};
+

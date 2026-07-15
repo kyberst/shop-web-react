@@ -1,0 +1,38 @@
+{
+  "products": {
+    "messages": {
+      "PRODUCT_NAME_DUPLICATED": "Ya existe un producto con este nombre.",
+      "PRODUCT_NOT_FOUND": "Producto no encontrado.",
+      "PRODUCT_CREATION_FAILED": "Error al crear el producto.",
+      "PRODUCT_UPDATE_FAILED": "Error al actualizar el producto.",
+      "PRODUCT_DELETION_FAILED": "Error al eliminar el producto.",
+      "PRODUCTS_FETCH_FAILED": "Error al obtener los productos."
+    },
+    "productForm": {
+      "name": "Nombre del Producto",
+      "description": "Descripción",
+      "price": "Precio",
+      "category": "Categoría",
+      "moq": "MOQ",
+      "imageUrl": "URL de Imagen",
+      "supplierName": "Nombre del Proveedor",
+      "supplierCountry": "País del Proveedor",
+      "errors": {
+        "name": {
+          "required": "El nombre es requerido",
+          "minLength": "El nombre debe tener al menos 3 caracteres"
+        },
+        "description": {
+          "required": "La descripción es requerida"
+        },
+        "price": {
+          "required": "El precio es requerido",
+          "minimum": "El precio debe ser mayor a 0"
+        },
+        "category": {
+          "required": "La categoría es requerida"
+        }
+      }
+    }
+  }
+}

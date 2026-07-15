@@ -1,0 +1,12 @@
+{
+  "api": {
+    "messages": {
+      "VALIDATION_ERROR": "The data provided is invalid.",
+      "NETWORK_ERROR": "Unable to connect to the server. Please check your connection.",
+      "UNKNOWN_ERROR": "An unexpected error occurred. Please try again later.",
+      "CHAT_ERROR": "Sorry, an error occurred with the AI Assistant. Please check the API key configuration or try again later.",
+      "LAST_ADMIN_ERROR": "There must always be at least one user with the Administrator role in the system.",
+      "CLIENT_ROLE_IMMUTABLE": "The Client role is immutable; it cannot be changed to other roles, nor can other roles be changed to Client."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "categories": {
+    "management": "Gestión de Categorías",
+    "addCategory": "Agregar Categoría",
+    "readOnlyDesc": "Como representante de ventas, tienes acceso completo de visualización pero la edición, eliminación o adición de categorías está restringida.",
+    "table": {
+      "categoryName": "Nombre de Categoría",
+      "activeProducts": "Productos Activos",
+      "items": "artículos",
+      "noCategories": "No se encontraron categorías."
+    },
+    "modals": {
+      "deactivateTitle": "Desactivar Categoría",
+      "deactivateMessage": "¿Estás seguro de que deseas desactivar \"{{name}}\"? Sus productos también se ocultarán de la tienda."
+    }
+  },
+  "categoryForm": {
+    "addTitle": "Agregar Categoría",
+    "editTitle": "Editar Categoría",
+    "name": "Nombre de Categoría",
+    "placeholder": "ej. Juguetes, Cocina, Herramientas...",
+    "create": "Crear",
+    "update": "Actualizar"
+  }
+}

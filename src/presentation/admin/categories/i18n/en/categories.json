@@ -1,0 +1,12 @@
+{
+  "categories": {
+    "messages": {
+      "CATEGORY_NAME_DUPLICATED": "A category with this name already exists.",
+      "CATEGORY_NOT_FOUND": "Category not found.",
+      "CATEGORY_CREATION_FAILED": "Failed to create category.",
+      "CATEGORY_UPDATE_FAILED": "Failed to update category.",
+      "CATEGORY_DELETION_FAILED": "Failed to delete category.",
+      "CATEGORIES_FETCH_FAILED": "Failed to fetch categories."
+    }
+  }
+}

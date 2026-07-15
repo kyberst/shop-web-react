@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "myOrders": "Mis Pedidos",
+    "dashboard": "Panel de Control",
+    "products": "Productos",
+    "categories": "Categorías",
+    "orders": "Pedidos",
+    "backToStore": "Volver a la Tienda",
+    "signOut": "Cerrar sesión",
+    "store": "Tienda"
+  },
+  "roles": {
+    "admin": "Administrador",
+    "sales": "Vendedor",
+    "user": "Cliente",
+    "rulesTitle": "Reglas de Acceso por Rol:",
+    "adminDesc": "Administrador: Tiene acceso a todos los menús y opciones.",
+    "salesDesc": "Vendedor: No puede gestionar usuarios. Puede ver productos, pedidos, categorías y usar el Asistente AI.",
+    "clientDesc": "Cliente: Solo tiene acceso a Pedidos y ningún otro menú.",
+    "accessAll": "Todos los menús",
+    "accessSales": "Productos, Categorías, Pedidos, Asistente AI",
+    "accessClient": "Solo Pedidos",
+    "salesMenuConfigTitle": "Configuración de Menús para Vendedores",
+    "salesMenuConfigDesc": "Selecciona los menús a los que tiene acceso el rol de Vendedor (Ventas). Por regla, debe mantenerse al menos una opción activa dentro de sus permisos permitidos.",
+    "minOneMenuError": "Debe haber al menos un menú seleccionado para el rol Vendedor."
+  },
+  "common": {
+    "confirm": "Confirmar",
+    "cancel": "Cancelar"
+  },
+  "categories": {
+    "management": "Gestión de Categorías",
+    "addCategory": "Añadir Categoría",
+    "table": {
+      "categoryName": "Nombre de la Categoría",
+      "activeProducts": "Productos Activos",
+      "noCategories": "No se encontraron categorías"
+    }
+  },
+  "products": {
+    "management": "Gestión de Productos",
+    "addProduct": "Añadir Producto",
+    "table": {
+      "status": "Estado",
+      "product": "Producto",
+      "category": "Categoría",
+      "price": "Precio",
+      "noProducts": "No se encontraron productos"
+    },
+    "show": "Mostrar"
+  }
+}

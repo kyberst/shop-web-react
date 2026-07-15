@@ -1,0 +1,154 @@
+{
+  "Alibaba": {
+    "clone": ".clone"
+  },
+  "header": {
+    "products": "Productos",
+    "searchPlaceholder": "¿Qué estás buscando?",
+    "search": "Buscar",
+    "welcomeBack": "Bienvenido,",
+    "signOut": "Cerrar sesión",
+    "signIn": "Ingresar",
+    "joinFree": "Regístrate gratis",
+    "cart": "Carrito",
+    "menu": "Menú",
+    "adminPanel": "Panel Admin",
+    "languageLabel": "Idioma: {{lang}}",
+    "admin": "Admin",
+    "appName": "Alibaba",
+    "appSuffix": ".clone",
+    "matchingProducts": "Productos Relacionados",
+    "noMatchingProducts": "No se encontraron productos para \"{{query}}\"",
+    "loadingSuggestions": "Cargando sugerencias...",
+    "productsFound": "Productos encontrados ({{count}})",
+    "moq": "Ped. Mín.: {{count}} uds",
+    "seeAllResults": "Ver todos los resultados para \"{{query}}\""
+  },
+  "footer": {
+    "aboutUs": "Quiénes Somos",
+    "privacy": "Política de Privacidad",
+    "slogan": "Plataforma única de abastecimiento de comercio global. Conectando a los mejores fabricantes verificados con compradores globales de forma fluida.",
+    "sourcing": "Soluciones de Sourcing",
+    "infoTitle": "Nuestra Compañía",
+    "language": "Cambiar Idioma",
+    "languageDesc": "Seleccione su idioma de lectura preferido:",
+    "electronics": "Electrónica",
+    "apparel": "Ropa y Textiles",
+    "home": "Hogar y Cocina",
+    "rights": "© {{year}} {{name}}. Todos los derechos reservados.",
+    "madeWith": "Hecho con el comercio electrónico global seguro en mente.",
+    "features": {
+      "tradeAssurance": {
+        "title": "Garantía Comercial",
+        "desc": "Protección de pagos y entrega de pedidos"
+      },
+      "verifiedTrade": {
+        "title": "Comercio Verificado",
+        "desc": "Auditoría de credenciales y visitas a fábrica"
+      },
+      "securePayments": {
+        "title": "Pagos Seguros",
+        "desc": "Fideicomiso digital más inteligente y facturación local"
+      },
+      "support": {
+        "title": "Soporte de Abastecimiento 24/7",
+        "desc": "Gestión de disputas en vivo y ayuda general"
+      }
+    },
+    "links": {
+      "sourcing": {
+        "title": "Comprar en AliShop",
+        "rfq": "Solicitud de Cotización",
+        "categories": "Todas las Categorías",
+        "ready": "Ofertas Listas para Enviar",
+        "custom": "Fabricación Personalizada"
+      },
+      "services": {
+        "title": "Servicios Comerciales",
+        "assurance": "Garantía de Trade Assurance",
+        "audits": "Auditorías de Proveedores Verificados",
+        "logistics": "Servicios de Logística AliShop",
+        "inspection": "Inspección y Control de Calidad"
+      },
+      "care": {
+        "title": "Atención al Cliente",
+        "help": "Centro de Ayuda y Preguntas Frecuentes",
+        "abuse": "Reportar Abuso de Propiedad Intelectual",
+        "dispute": "Enviar Disputa de Sourcing",
+        "guides": "Guías de Usuario y Tutoriales"
+      },
+      "corporate": {
+        "title": "Corporativo",
+        "about": "Acerca del Grupo AliShop",
+        "values": "Nuestros Valores Corporativos",
+        "news": "Noticias y Blogs de Abastecimiento",
+        "policies": "Políticas de Privacidad y Cookies"
+      }
+    },
+    "accept": "Aceptamos:"
+  },
+  "productCard": {
+    "piece": "unidad",
+    "minOrder": "unidad (Pedido min.)",
+    "tradeAssurance": "Garantía Comercial",
+    "verifiedSupplier": "Proveedor Verificado",
+    "contact": "Contactar",
+    "addToCart": "Al Carrito"
+  },
+  "contact": {
+    "modalTitle": "Contactar Proveedor",
+    "inquiryFor": "Consulta para {{name}}",
+    "orderQuantity": "Cantidad del Pedido",
+    "detailedRequirements": "Requisitos Detallados",
+    "placeholder": "Cuéntale al proveedor sobre tu personalización, precio objetivo o requisitos logísticos...",
+    "tradeAssuranceShield": "Trade Assurance habilitado: Al comprar en esta plataforma, tu dinero queda protegido en depósito hasta que se verifique tu envío en el puerto de destino.",
+    "sendInquiry": "Enviar Consulta",
+    "sending": "Enviando...",
+    "successMessage": "¡Consulta enviada con éxito a {{name}}! Suelen responder en un plazo de 24 horas.",
+    "defaultMessage": "Hola {{supplierName}},\n\nEstoy interesado en su \"{{productName}}\". Nos gustaría solicitar una cotización para {{quantity}} unidades, incluyendo envío y opciones de logotipo personalizado. Por favor, proporcione su mejor precio al por mayor."
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "total": "total",
+    "empty": "No hay notificaciones aún",
+    "newOrder": "Pedido",
+    "yourOrder": "Tu pedido",
+    "status": "Estado",
+    "totalValue": "Total",
+    "showMore": "Ver más",
+    "showLess": "Ver menos"
+  },
+  "cart": {
+    "title_one": "Carrito de Compras (1 artículo)",
+    "title_other": "Carrito de Compras ({{count}} artículos)",
+    "emptyTitle": "Tu carrito está vacío",
+    "emptySubtitle": "Parece que aún no has agregado nada",
+    "continueShopping": "Comenzar a Comprar",
+    "summary": "Resumen del Pedido",
+    "subtotal": "Subtotal",
+    "shipping": "Envío",
+    "free": "Gratis",
+    "total": "Total",
+    "checkout": "Proceder al Pago"
+  },
+  "aboutUs": {
+    "title": "Quiénes Somos",
+    "description": "Bienvenido a AliShop. Estamos dedicados a brindarle los mejores productos y servicio al cliente."
+  },
+  "privacy": {
+    "title": "Política de Privacidad",
+    "description": "Su privacidad es importante para nosotros. Esta política de privacidad explica cómo recopilamos y utilizamos sus datos."
+  },
+  "errorBoundary": {
+    "title": "¡Vaya! Algo ha salido mal",
+    "subtitle": "La aplicación ha detectado un error inesperado",
+    "description": "No te preocupes, esto puede ocurrir por un problema temporal. Intenta recargar la página o volver a la tienda. Si el error persiste, por favor ponte en contacto con nuestro soporte.",
+    "actionReload": "Recargar la Página",
+    "actionHome": "Volver a la Tienda",
+    "errorDetails": "Detalles técnicos del error",
+    "copyError": "Copiar error al portapapeles",
+    "copied": "¡Copiado!",
+    "showDetails": "Mostrar detalles técnicos",
+    "hideDetails": "Ocultar detalles técnicos"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "Alibaba": {
+    "clone": ".clone"
+  },
+  "header": {
+    "products": "Products",
+    "searchPlaceholder": "What are you looking for...",
+    "search": "Search",
+    "welcomeBack": "Welcome back,",
+    "signOut": "Sign out",
+    "signIn": "Sign in",
+    "joinFree": "Join Free",
+    "cart": "Cart",
+    "menu": "Menu",
+    "adminPanel": "Admin Panel",
+    "languageLabel": "Language: {{lang}}",
+    "admin": "Admin",
+    "appName": "Alibaba",
+    "appSuffix": ".clone",
+    "matchingProducts": "Matching Products",
+    "noMatchingProducts": "No matching products found for \"{{query}}\"",
+    "loadingSuggestions": "Loading suggestions...",
+    "productsFound": "Products found ({{count}})",
+    "moq": "MOQ: {{count}} pcs",
+    "seeAllResults": "See all matching results for \"{{query}}\""
+  },
+  "footer": {
+    "aboutUs": "About Us",
+    "privacy": "Privacy Policy",
+    "slogan": "One-stop global trade sourcing platform. Connecting top verified manufacturers with global buyers seamlessly.",
+    "sourcing": "Sourcing Solutions",
+    "infoTitle": "Our Company",
+    "language": "Change Language",
+    "languageDesc": "Select your preferred reading language:",
+    "electronics": "Electronics",
+    "apparel": "Apparel & Textiles",
+    "home": "Home & Kitchen",
+    "rights": "© {{year}} {{name}}. All rights reserved.",
+    "madeWith": "Made with secure global e-commerce in mind.",
+    "features": {
+      "tradeAssurance": {
+        "title": "Trade Assurance",
+        "desc": "Payment & order delivery protection"
+      },
+      "verifiedTrade": {
+        "title": "Verified Trade",
+        "desc": "Credential auditing and factory visits"
+      },
+      "securePayments": {
+        "title": "Secure Payments",
+        "desc": "Smarter digital escrow & local billing"
+      },
+      "support": {
+        "title": "24/7 Sourcing Support",
+        "desc": "Live dispute handling & general aid"
+      }
+    },
+    "links": {
+      "sourcing": {
+        "title": "Sourcing on AliShop",
+        "rfq": "Request for Quotation",
+        "categories": "All Store Categories",
+        "ready": "Ready-to-Ship Deals",
+        "custom": "Custom Manufacturing"
+      },
+      "services": {
+        "title": "Trade Services",
+        "assurance": "Trade Assurance Guarantee",
+        "audits": "Verified Supplier Audits",
+        "logistics": "AliShop Logistics Services",
+        "inspection": "Inspection & Quality Control"
+      },
+      "care": {
+        "title": "Customer Care",
+        "help": "Help Center & FAQ",
+        "abuse": "Report Intellectual Abuse",
+        "dispute": "Submit Sourcing Dispute",
+        "guides": "User Guides & Tutorials"
+      },
+      "corporate": {
+        "title": "Corporate",
+        "about": "About AliShop Group",
+        "values": "Our Corporate Values",
+        "news": "Sourcing News & Blogs",
+        "policies": "Privacy & Cookie Policies"
+      }
+    },
+    "accept": "We Accept:"
+  },
+  "productCard": {
+    "piece": "piece",
+    "minOrder": "piece (Min. order)",
+    "tradeAssurance": "Trade Assurance",
+    "verifiedSupplier": "Verified Supplier",
+    "contact": "Contact",
+    "addToCart": "Add to cart"
+  },
+  "contact": {
+    "modalTitle": "Contact Supplier",
+    "inquiryFor": "Inquiry for {{name}}",
+    "orderQuantity": "Order Quantity",
+    "detailedRequirements": "Detailed Requirements",
+    "placeholder": "Tell the supplier about your customization, target price, or logistics requirements...",
+    "tradeAssuranceShield": "Trade Assurance Enabled: Sourcing on this platform keeps your money protected in escrow until your shipment is verified at destination port.",
+    "sendInquiry": "Send Inquiry",
+    "sending": "Sending...",
+    "successMessage": "Inquiry sent successfully to {{name}}! They usually reply within 24 hours.",
+    "defaultMessage": "Hello {{supplierName}},\n\nI am interested in your \"{{productName}}\". We would like to request a quotation for {{quantity}} units including shipping and custom logo options. Please provide your best bulk price."
+  },
+  "notifications": {
+    "title": "Notifications",
+    "total": "total",
+    "empty": "No notifications yet",
+    "newOrder": "Order",
+    "yourOrder": "Your order",
+    "status": "Status",
+    "totalValue": "Total",
+    "showMore": "View More",
+    "showLess": "Show Less"
+  },
+  "cart": {
+    "title_one": "Shopping Cart (1 item)",
+    "title_other": "Shopping Cart ({{count}} items)",
+    "emptyTitle": "Your cart is empty",
+    "emptySubtitle": "Looks like you haven't added anything yet",
+    "continueShopping": "Start Shopping",
+    "summary": "Order Summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "checkout": "Proceed to Checkout"
+  },
+  "aboutUs": {
+    "title": "About Us",
+    "description": "Welcome to AliShop. We are dedicated to providing you with the best products and customer service."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "Your privacy is important to us. This privacy policy explains how we collect and use your data."
+  },
+  "errorBoundary": {
+    "title": "Oops! Something went wrong",
+    "subtitle": "The application encountered an unexpected error",
+    "description": "Don't worry, this can happen due to a temporary issue. Try reloading the page or returning to the store. If the issue persists, please contact support.",
+    "actionReload": "Reload Page",
+    "actionHome": "Go to Storefront",
+    "errorDetails": "Technical error details",
+    "copyError": "Copy error to clipboard",
+    "copied": "Copied!",
+    "showDetails": "Show technical details",
+    "hideDetails": "Hide technical details"
+  }
+}

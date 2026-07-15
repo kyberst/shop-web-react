@@ -1,0 +1,52 @@
+{
+  "nav": {
+    "myOrders": "My Orders",
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "categories": "Categories",
+    "orders": "Orders",
+    "backToStore": "Back to Store",
+    "signOut": "Sign out",
+    "store": "Store"
+  },
+  "roles": {
+    "admin": "Administrator",
+    "sales": "Sales",
+    "user": "Client",
+    "rulesTitle": "Role Access Rules:",
+    "adminDesc": "Administrator: Has access to all menus and options.",
+    "salesDesc": "Sales: Cannot manage users. Can see products, orders, categories and use AI Assistant.",
+    "clientDesc": "Client: Only has access to Orders (Pedidos) and no other menus.",
+    "accessAll": "All Menus",
+    "accessSales": "Products, Categories, Orders, AI Assistant",
+    "accessClient": "Orders Only",
+    "salesMenuConfigTitle": "Sales Role Menu Configuration",
+    "salesMenuConfigDesc": "Select the menus that the Sales role can access. At least one option must remain active within their allowed permissions.",
+    "minOneMenuError": "At least one menu must remain selected for the Sales role."
+  },
+  "common": {
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "categories": {
+    "management": "Category Management",
+    "addCategory": "Add Category",
+    "table": {
+      "categoryName": "Category Name",
+      "activeProducts": "Active Products",
+      "noCategories": "No categories found"
+    }
+  },
+  "products": {
+    "management": "Product Management",
+    "addProduct": "Add Product",
+    "table": {
+      "status": "Status",
+      "product": "Product",
+      "category": "Category",
+      "price": "Price",
+      "noProducts": "No products found"
+    },
+    "show": "Show"
+  }
+}

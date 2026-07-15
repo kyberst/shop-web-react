@@ -1,0 +1,36 @@
+{
+  "dashboard": {
+    "summary": "Dashboard Summary",
+    "welcomeBack": "Welcome back,",
+    "overview": "Here is your business overview.",
+    "fullAdmin": "Full Administrator",
+    "salesRep": "Sales Representative (Read-Only)",
+    "buyerAccount": "Buyer Account",
+    "stats": {
+      "totalSales": "Total Sales",
+      "totalSalesDesc": "Accumulated revenue from all orders",
+      "totalOrders": "Total Orders",
+      "totalOrdersDesc": "Total checkout checkouts processed",
+      "activeProducts": "Active Products",
+      "activeProductsDesc": "Available in catalog for customers",
+      "uniqueCustomers": "Unique Customers",
+      "uniqueCustomersDesc": "Identified checkout buyers"
+    },
+    "charts": {
+      "funnel": "Order Fulfillment Funnel",
+      "pending": "Pending Orders",
+      "shipped": "Shipped Orders",
+      "delivered": "Delivered Orders",
+      "metricsHint": "Metrics show state proportions in active warehouse queue.",
+      "velocity": "Daily Sales Volume",
+      "velocityHint": "Calculated from chronological purchase records."
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "subtitle": "Chronological audit log of latest marketplace order checkouts",
+      "viewAll": "View All Orders",
+      "items": "items",
+      "noActivity": "No recent purchase activity recorded."
+    }
+  }
+}

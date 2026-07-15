@@ -1,0 +1,246 @@
+{
+  "cart": {
+    "title": "Shopping Cart ({{count}})",
+    "empty": "Your cart is empty",
+    "emptySubtitle": "Looks like you haven't added any products to your cart yet.",
+    "startSourcing": "Start Sourcing",
+    "table": {
+      "productDetails": "Product Details",
+      "unitPrice": "Unit Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "remove": "Remove",
+      "subtotal": "Subtotal"
+    },
+    "summary": {
+      "title": "Order Summary",
+      "subtotal": "Product Subtotal",
+      "shipping": "Shipping",
+      "negotiated": "To be negotiated",
+      "total": "Total",
+      "excludingShipping": "Excluding shipping",
+      "startOrder": "Start Order"
+    },
+    "protection": "Transactions are secure and your purchases are protected by Trade Assurance.",
+    "messages": {
+      "moqRequired": "\"{{name}}\" requires a minimum order quantity (MOQ) of {{moq}} units. Click \"Remove\" to delete.",
+      "maxQuantity": "Maximum allowed quantity is 10,000 units.",
+      "itemRemoved": "{{name}} removed from cart"
+    }
+  },
+  "productDetail": {
+    "back": "Back to products",
+    "notFound": "Product Not Found",
+    "addedToCart": "added to cart!",
+    "addedToCartWithName": "{{name}} added to cart!",
+    "maxLimitExceeded": "Maximum order limit is 10,000 units",
+    "minLimitRequired": "Minimum order quantity of {{min}} is required",
+    "buyNow": "Buy Now",
+    "addToCart": "Add to Cart",
+    "quantity": "Quantity",
+    "moq": "MOQ: {{count}} units",
+    "reviews": "Reviews",
+    "inStock": "In Stock",
+    "wholesalePrice": "Wholesale Price",
+    "dispatchInfo": "Est. Dispatch: 3-5 days • Secure escrow logistics",
+    "pieces": "Pieces",
+    "minOrder": "(Min. Order: {{count}} {{unit}})",
+    "piece": "piece",
+    "pieces_plural": "pieces",
+    "guarantees": {
+      "tradeAssurance": {
+        "title": "Trade Assurance",
+        "desc": "Escrow protection covering shipping and quality."
+      },
+      "verifiedSupplier": {
+        "title": "Verified Supplier",
+        "desc": "Inspected and verified facility standards."
+      },
+      "qualityStandard": {
+        "title": "Quality Standard",
+        "desc": "Certified under international regulatory terms."
+      }
+    },
+    "tabs": {
+      "details": "Details",
+      "specifications": "Specifications",
+      "reviews": "Reviews"
+    },
+    "accordion": {
+      "overview": "Product Overview",
+      "sourcingInfo": "Sourced direct from our certified global facility, this {{name}} is manufactured under rigorous ISO standards using premium parts. Highly recommended for bulk procurement, commercial integration, or retail distribution operations.",
+      "specifications": "Specifications",
+      "category": "Category",
+      "modelIdentifier": "Model Identifier",
+      "leadTime": "Lead Time",
+      "leadTimeValue": "5 - 10 working days",
+      "certification": "Certification",
+      "certificationValue": "CE, RoHS, FCC Global Compliance",
+      "origin": "Origin Location",
+      "port": "Port of {{location}}",
+      "feedback": "Procurement Feedback",
+      "roles": {
+        "importManager": "Import Manager • United States",
+        "opsDirector": "Operations Director • Germany"
+      },
+      "reviewTexts": {
+        "review1": "Exceptional material quality and securely crated for sea transit. Our logistics advisor confirmed custom clearance was straightforward. Will increase order to 500 units next quarter.",
+        "review2": "Solid build tolerances. Highly responsive sales coordinator helped organize custom labeling configurations. Very professional."
+      }
+    }
+  },
+  "products": {
+    "myMarkets": "My Markets",
+    "filters": "Filters",
+    "supplierTypes": "Supplier Types",
+    "tradeAssurance": "Trade Assurance",
+    "verifiedSupplier": "Verified Supplier",
+    "price": "Price",
+    "min": "Min",
+    "max": "Max",
+    "ok": "OK",
+    "globalSources": "Global Sources",
+    "products": "Products",
+    "items": "items",
+    "sortBy": "Sort by",
+    "bestMatch": "Best Match",
+    "priceLowHigh": "Price: Low to High",
+    "priceHighLow": "Price: High to Low",
+    "loading": "Loading...",
+    "loadMore": "Load More",
+    "noResults": "No Wholesale Results Found",
+    "noResultsDesc": "Try widening your price range or turning off active Trade Assurance or Verified Supplier filters.",
+    "noProductsFound": "No products found",
+    "tryAdjustingFilters": "Try adjusting your filters",
+    "resetPrice": "Reset price"
+  },
+  "store": {
+    "categories": {
+      "title": "Shop by Category",
+      "subtitle": "Premium Industrial Selection",
+      "allItems": "All items"
+    },
+    "exclusiveOffers": "Exclusive Offers",
+    "slides": {
+      "tech": {
+        "title": "Smart Tech Solutions",
+        "subtitle": "High-performance components for industrial scale operations",
+        "cta": "Explore Tech"
+      },
+      "furniture": {
+        "title": "Modern Workspaces",
+        "subtitle": "Ergonomic designs for peak productivity and comfort",
+        "cta": "View Furniture"
+      },
+      "logistics": {
+        "title": "Industrial Logistics",
+        "subtitle": "Heavy-duty equipment for global manufacturing excellence",
+        "cta": "Start Sourcing"
+      }
+    },
+    "carousel": {
+      "slide1": {
+        "badge": "LIMITED TIME DEAL",
+        "title": "Mega Sourcing Festival 2026",
+        "subtitle": "Get up to 70% off sourcing directly from verified manufacturers. Secure payments & trade assurance on all orders.",
+        "tagline": "Trade Assurance Covered Worldwide",
+        "ctaText": "Source Mega Deals"
+      },
+      "slide2": {
+        "badge": "VERIFIED NETWORK",
+        "title": "Direct From Premium Factories",
+        "subtitle": "Partner with top-tier suppliers audited by SGS & TÜV Rheinland. Inspect factory credentials and capacities instantly.",
+        "tagline": "100% Inspected & Audited Facilities",
+        "ctaText": "View Suppliers"
+      },
+      "slide3": {
+        "badge": "INTELLIGENT TRADE",
+        "title": "AI-Powered Sourcing Agent",
+        "subtitle": "Tell our smart AI Sourcing Chat exactly what your business requires. Receive instant matching and automated custom quotes.",
+        "tagline": "Smart RFQ Matches in Seconds",
+        "ctaText": "Launch Sourcing AI"
+      }
+    },
+    "features": {
+      "tradeAssurance": {
+        "title": "Trade Assurance",
+        "desc": "Protects your payments, monitors order processing, and guarantees delivery terms."
+      },
+      "verifiedSuppliers": {
+        "title": "Verified Suppliers",
+        "desc": "Inspected by third-party companies (SGS / TÜV Rheinland) with verified credentials."
+      },
+      "aiSourcing": {
+        "title": "AI Sourcing Match",
+        "desc": "Instantly match your custom business requirements with top-tier product quotes."
+      }
+    }
+  },
+  "checkout": {
+    "title": "Secure Checkout",
+    "totalAmount": "Total Amount",
+    "securingGateway": "Securing payment gateway...",
+    "form": {
+      "processing": "Processing...",
+      "payNow": "Pay Now"
+    },
+    "messages": {
+      "errorOccurred": "An error occurred.",
+      "paymentFailed": "Payment failed",
+      "paymentSuccess": "Payment successful! Your order has been placed."
+    }
+  },
+  "about": {
+    "title": "Global Trade Starts Here",
+    "subtitle": "We are committed to making it easy to do business anywhere, bridging the gap between global buyers and top manufacturers.",
+    "feature1": {
+      "title": "Global Reach",
+      "desc": "Connecting millions of buyers and suppliers worldwide across 190+ countries."
+    },
+    "feature2": {
+      "title": "Trusted Partnerships",
+      "desc": "Forging deep bonds built on verified identities and mutual trade growth."
+    },
+    "feature3": {
+      "title": "Secure Trade",
+      "desc": "Insured orders and safe transaction systems to guarantee piece of mind."
+    },
+    "feature4": {
+      "title": "Our Mission",
+      "desc": "To democratize global sourcing by providing intuitive, modern digital toolsets."
+    },
+    "story": {
+      "title": "Our Journey",
+      "p1": "Established with the vision of simplifying B2B sourcing, we have grown into a comprehensive platform where quality meets convenience. Our smart discovery algorithms eliminate hours of repetitive catalog browsing, matching you directly with reputable manufacturers.",
+      "p2": "We constantly refine our platform security standards, introducing advanced verification badges and rigorous buyer protection mechanisms because we believe that reliable business is built on absolute transparency."
+    }
+  },
+  "privacy": {
+    "title": "Your Trust is Our Commitment",
+    "lastUpdated": "Last updated: June 2026",
+    "stat1": {
+      "title": "Secure Storage",
+      "desc": "Your personal data is encrypted both at rest and in transit."
+    },
+    "stat2": {
+      "title": "Transparency",
+      "desc": "We never sell your browsing behavior or personal information."
+    },
+    "stat3": {
+      "title": "GDPR Compliant",
+      "desc": "Full support for data export, deletion, and consent managers."
+    },
+    "sec1": {
+      "title": "1. Information We Collect",
+      "desc": "We collect account details (name, email), shipping addresses, purchase histories, and device information to deliver a customized sourcing experience and process transactions safely."
+    },
+    "sec2": {
+      "title": "2. How We Use Data",
+      "desc": "We use your data strictly to fulfill order commitments, update order tracking, optimize recommendation algorithms, and perform necessary threat protection verification to safeguard our payment gateways."
+    },
+    "sec3": {
+      "title": "3. Cookies and Trackers",
+      "desc": "Our cookie usage is strictly limited to sustaining user sessions, language preferences, and checkout progress. Absolutely no third-party tracking pixels are integrated on our core transaction channels."
+    }
+  }
+}

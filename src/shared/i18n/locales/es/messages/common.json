@@ -1,0 +1,12 @@
+{
+  "api": {
+    "messages": {
+      "VALIDATION_ERROR": "Los datos proporcionados no son válidos.",
+      "NETWORK_ERROR": "No se pudo conectar con el servidor. Por favor, revisa tu conexión.",
+      "UNKNOWN_ERROR": "Ocurrió un error inesperado. Por favor, inténtalo de nuevo más tarde.",
+      "CHAT_ERROR": "Lo siento, ha ocurrido un problema con el asistente AI. Por favor, verifica la configuración de claves en el sistema o inténtalo más tarde.",
+      "LAST_ADMIN_ERROR": "Debe haber al menos un usuario con el rol de Administrador en el sistema.",
+      "CLIENT_ROLE_IMMUTABLE": "El rol de Cliente es inmutable; no puede cambiarse a otros roles, ni otros roles pueden convertirse en Cliente."
+    }
+  }
+}

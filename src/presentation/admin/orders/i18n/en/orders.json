@@ -1,0 +1,31 @@
+{
+  "orders": {
+    "management": "Orders Management",
+    "myOrders": "My Orders History",
+    "myOrdersPanel": "My Orders Panel",
+    "myOrdersDesc": "You can view details of orders placed under your account. Action changes are restricted.",
+    "readOnlyDesc": "As Sales, you can inspect all orders but changing order statuses is restricted.",
+    "table": {
+      "orderId": "Order ID",
+      "date": "Date",
+      "customer": "Customer",
+      "total": "Total",
+      "status": "Status",
+      "actions": "Actions",
+      "noOrders": "No orders found."
+    },
+    "status": {
+      "pending": "Pending",
+      "shipped": "Shipped",
+      "delivered": "Delivered"
+    },
+    "details": {
+      "title": "Order Details - {{id}}",
+      "customer": "Customer: ",
+      "email": "Email: ",
+      "each": " each",
+      "totalPaid": "Total Paid:",
+      "close": "Close"
+    }
+  }
+}

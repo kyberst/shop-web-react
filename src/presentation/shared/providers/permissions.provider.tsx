@@ -1,0 +1,62 @@
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { useDependencies } from '@/shared/context/dependencies.context';
+import { RolePermissionResponseDto } from '@/application/dtos/response/permissions/role-permission.response.dto';
+
+interface PermissionsContextType {
+  permissions: any;
+  isLoading: boolean;
+  refresh: () => Promise<void>;
+}
+
+const PermissionsContext = createContext<PermissionsContextType | undefined>(undefined);
+
+export const PermissionsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { useAuthStore, findAllPermissions } = useDependencies();
+  const { token, user } = useAuthStore();
+  const [permissions, setPermissions] = useState<any>({});
+  const [isLoading, setIsLoading] = useState(true);
+
+  const fetchPermissions = useCallback(async () => {
+    if (!token) {
+      setIsLoading(false);
+      return;
+    }
+    try {
+      const data = await findAllPermissions();
+      const nested: any = {};
+      data.forEach((p: RolePermissionResponseDto) => {
+        if (!nested[p.role]) nested[p.role] = {};
+        nested[p.role][p.menuKey] = {
+          view: p.canView,
+          edit: p.canEdit,
+          delete: p.canDelete
+        };
+      });
+      setPermissions(nested);
+    } catch (err) {
+      const { errorLogger } = await import('@/shared/errors/error-logger');
+      errorLogger.log(err instanceof Error ? err : new Error(String(err)), 'PermissionsProvider.fetchPermissions');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [token, findAllPermissions]);
+
+
+  useEffect(() => {
+    fetchPermissions();
+  }, [fetchPermissions]);
+
+  return (
+    <PermissionsContext.Provider value={{ permissions, isLoading, refresh: fetchPermissions }}>
+      {children}
+    </PermissionsContext.Provider>
+  );
+};
+
+export const usePermissionsContext = () => {
+  const context = useContext(PermissionsContext);
+  if (context === undefined) {
+    throw new Error('usePermissionsContext must be used within a PermissionsProvider');
+  }
+  return context;
+};
