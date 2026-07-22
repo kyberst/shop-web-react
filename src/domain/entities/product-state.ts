@@ -12,6 +12,6 @@ export interface ProductState {
   updateProduct: (id: string, product: Partial<Product>) => void;
   deleteProduct: (id: string) => void;
   addCategory: (category: Category) => void;
-  updateCategory: (id: string, name: string) => void;
+  updateCategory: (id: string, updatedFields: Partial<Omit<Category, 'id'>>) => void;
   deleteCategory: (id: string) => void;
 }

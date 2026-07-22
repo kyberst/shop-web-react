@@ -1,13 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { AdminLayout } from '@/presentation/admin/templates/index';
-import { DashboardWelcome } from './components/dashboard-welcome.component';
-import { DashboardStats } from './components/dashboard-stats.component';
-import { DashboardFunnel } from './components/dashboard-funnel.component';
-import { DashboardActivity } from './components/dashboard-activity.component';
-import { AuthUserResponseDto as AuthUser } from '@/application/dtos/response/auth/auth-user.response.dto';
-import { ProductResponseDto as Product } from '@/application/dtos/response/products/product.response.dto';
-import { OrderResponseDto as Order } from '@/application/dtos/response/orders/order.response.dto';
+import { DashboardWelcome } from './components/dashboard-welcome.view';
+import { DashboardStats } from './components/dashboard-stats.view';
+import { DashboardFunnel } from './components/dashboard-funnel.view';
+import { DashboardActivity } from './components/dashboard-activity.view';
+import { AuthUser } from '@/shared/types/auth.types';
+import { Product } from '@/domain/entities/product.entity';
+import { Order } from '@/domain/entities/order.entity';
 
 import { AdminDashboardViewProps } from './dashboard-view.types';
 

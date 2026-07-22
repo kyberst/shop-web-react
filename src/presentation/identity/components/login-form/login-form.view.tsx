@@ -1,5 +1,5 @@
 import React from 'react';
-import { StepIndicator } from '../step-indicator.component';
+import { StepIndicator } from '@/presentation/identity/components/step-indicator.component';
 import { LoginStep1 } from './steps/LoginStep1';
 import { LoginStep2 } from './steps/LoginStep2';
 import { LoginFormProps } from './login-form.types';

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { CartItemEntity, MAX_ITEM_QUANTITY } from '../../domain/entities/cart-item.entity';
+import { CartItemEntity, MAX_ITEM_QUANTITY } from '@/domain/entities/cart-item.entity';
 
 describe('CartItemEntity', () => {
   describe('validateQuantity', () => {

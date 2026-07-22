@@ -3,9 +3,12 @@ import {createRoot} from 'react-dom/client';
 import App from './app/index.tsx';
 import './index.css';
 import './presentation/i18n/setup';
-import { registerHandlers } from './infrastructure/cqrs-registration';
+import { registerToastHandler } from './shared/utils/toast-emitter';
+import { useToastStoreRaw } from './infrastructure/store/toast.store';
 
-registerHandlers();
+registerToastHandler((message, type) => {
+  useToastStoreRaw.getState().addToast(message, type);
+});
 
 import { SentryErrorReporter } from './infrastructure/monitoring/sentry-reporter';
 import { errorReporterRegistry } from './shared/errors/error-reporter-registry';

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ProductEntity } from '../../domain/entities/product.entity';
+import { ProductEntity } from '@/domain/entities/product.entity';
 import { AppError } from '@/shared/errors/app-error';
 
 describe('ProductEntity', () => {

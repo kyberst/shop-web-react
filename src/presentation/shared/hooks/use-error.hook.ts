@@ -5,8 +5,9 @@ import { AppError } from '@/shared/errors/app-error';
 import { useDependencies } from '@/shared/context/dependencies.context';
 
 export const useError = () => {
-  const { useToastStore } = useDependencies();
-  const { addToast } = useToastStore();
+  const { shared } = useDependencies();
+  const { useToastStore } = shared;
+  const addToast = useToastStore(state => state.addToast);
   const { t } = useTranslation();
 
   const handleError = useCallback((error: Error | string | object, context?: string) => {

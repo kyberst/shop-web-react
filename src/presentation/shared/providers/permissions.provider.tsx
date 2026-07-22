@@ -1,9 +1,18 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useDependencies } from '@/shared/context/dependencies.context';
 import { RolePermissionResponseDto } from '@/application/dtos/response/permissions/role-permission.response.dto';
+import { errorLogger } from '@/shared/errors/error-logger';
+
+interface Permission {
+  view: boolean;
+  edit: boolean;
+  delete: boolean;
+}
+
+type PermissionsMap = Record<string, Record<string, Permission>>;
 
 interface PermissionsContextType {
-  permissions: any;
+  permissions: PermissionsMap;
   isLoading: boolean;
   refresh: () => Promise<void>;
 }
@@ -11,9 +20,11 @@ interface PermissionsContextType {
 const PermissionsContext = createContext<PermissionsContextType | undefined>(undefined);
 
 export const PermissionsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { useAuthStore, findAllPermissions } = useDependencies();
-  const { token, user } = useAuthStore();
-  const [permissions, setPermissions] = useState<any>({});
+  const { auth, security } = useDependencies();
+  const { useAuthStore } = auth;
+  const { findAllPermissionsUseCase } = security;
+  const { token } = useAuthStore();
+  const [permissions, setPermissions] = useState<PermissionsMap>({});
   const [isLoading, setIsLoading] = useState(true);
 
   const fetchPermissions = useCallback(async () => {
@@ -22,8 +33,8 @@ export const PermissionsProvider: React.FC<{ children: React.ReactNode }> = ({ c
       return;
     }
     try {
-      const data = await findAllPermissions();
-      const nested: any = {};
+      const data = await findAllPermissionsUseCase.execute();
+      const nested: PermissionsMap = {};
       data.forEach((p: RolePermissionResponseDto) => {
         if (!nested[p.role]) nested[p.role] = {};
         nested[p.role][p.menuKey] = {
@@ -34,12 +45,11 @@ export const PermissionsProvider: React.FC<{ children: React.ReactNode }> = ({ c
       });
       setPermissions(nested);
     } catch (err) {
-      const { errorLogger } = await import('@/shared/errors/error-logger');
       errorLogger.log(err instanceof Error ? err : new Error(String(err)), 'PermissionsProvider.fetchPermissions');
     } finally {
       setIsLoading(false);
     }
-  }, [token, findAllPermissions]);
+  }, [token, findAllPermissionsUseCase]);
 
 
   useEffect(() => {

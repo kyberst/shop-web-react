@@ -1,12 +1,30 @@
-import { OrderEntity, OrderItem } from '@/domain/entities/order.entity';
-import { OrderResponseDto } from '@/application/dtos/response/orders/order.response.dto';
-import { OrderItemResponseDto } from '@/application/dtos/response/orders/order-item.response.dto';
+import { OrderEntity } from '@/domain/entities/order.entity';
+import { OrderItem } from '@/domain/entities/order-item.entity';
+
+export interface ApiOrderItemDto {
+  id: string;
+  name?: string;
+  price?: number;
+  quantity?: number;
+  imageUrl?: string;
+}
+
+export interface ApiOrderDto {
+  id: string;
+  customer?: string;
+  customerEmail?: string;
+  date?: string;
+  total?: number;
+  status: any;
+  items?: ApiOrderItemDto[];
+  userId?: string;
+}
 
 /**
- * Mapper class to transform raw API order DTOs into Domain Entities and vice versa.
+ * Mapper class to transform raw API order DTOs into Domain Entities.
  */
 export class OrderMapper {
-  static toDomain(dto: OrderResponseDto): OrderEntity {
+  static toDomain(dto: ApiOrderDto): OrderEntity {
     if (!dto) {
       throw new Error('[OrderMapper] Cannot map undefined or null to OrderEntity.');
     }
@@ -31,35 +49,10 @@ export class OrderMapper {
     );
   }
 
-  static toDomainList(dtos: OrderResponseDto[]): OrderEntity[] {
+  static toDomainList(dtos: ApiOrderDto[]): OrderEntity[] {
     if (!dtos || !Array.isArray(dtos)) {
       return [];
     }
     return dtos.map(dto => this.toDomain(dto));
-  }
-
-  static toDTO(entity: OrderEntity): OrderResponseDto {
-    if (!entity) {
-      throw new Error('[OrderMapper] Cannot map undefined or null OrderEntity to DTO.');
-    }
-
-    const items: OrderItemResponseDto[] = entity.items.map(item => ({
-      id: item.id,
-      name: item.name,
-      price: item.price,
-      quantity: item.quantity,
-      imageUrl: item.imageUrl
-    }));
-
-    return {
-      id: entity.id,
-      customer: entity.customer,
-      customerEmail: entity.customerEmail,
-      date: entity.date,
-      total: entity.total,
-      status: entity.status,
-      items,
-      userId: entity.userId
-    };
   }
 }

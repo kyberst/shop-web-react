@@ -1,6 +1,6 @@
 import { AuthRepository } from '@/domain/repositories/auth.repository';
-import { AuthUserResponseDto as AuthUser } from '@/application/dtos/response/auth/auth-user.response.dto';
-import { RegisterRequestDto } from '@/application/dtos/request/auth/register.request.dto';
+import { User } from '@/domain/entities/user.entity';
+import { UserRole } from '@/domain/enums/user-role.enum';
 
 /**
  * Use case to handle User Registration (Application Layer)
@@ -8,16 +8,16 @@ import { RegisterRequestDto } from '@/application/dtos/request/auth/register.req
 export class RegisterUseCase {
   constructor(private registerRepository: AuthRepository) {}
 
-  async execute(email: string, password: string, name: string): Promise<AuthUser> {
+  async execute(email: string, password: string, name: string): Promise<User> {
         
     const session = await this.registerRepository.register(email, password, name);
     
-    return {
-      id: session.user.id,
-      email: session.user.email,
-      name: session.user.name,
-      role: session.user.role,
-      token: session.token
-    };
+    return new User(
+      session.user.id,
+      session.user.email,
+      session.user.name,
+      session.user.role as UserRole,
+      session.token
+    );
   }
 }

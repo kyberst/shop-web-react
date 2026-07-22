@@ -43,6 +43,7 @@ export const LoginStep2: React.FC<LoginStep2Props> = ({
         </div>
         <div className="relative">
           <Input
+            id="login-password-input"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -58,6 +59,7 @@ export const LoginStep2: React.FC<LoginStep2Props> = ({
 
       <div className="flex gap-3">
         <button
+          id="login-back-button"
           type="button"
           onClick={onBack}
           disabled={isSubmitting}
@@ -66,6 +68,7 @@ export const LoginStep2: React.FC<LoginStep2Props> = ({
           <ArrowLeft size={16} /> {t('auth.back', { defaultValue: 'Back' })}
         </button>
         <Button
+          id="login-submit-button"
           type="submit"
           disabled={isSubmitting || !password}
           className="flex-1 bg-[#FF6A00] hover:bg-[#E55F00] text-white py-2.5 rounded-xl font-bold transition-all disabled:opacity-50"

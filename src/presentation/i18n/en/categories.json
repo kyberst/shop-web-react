@@ -1,0 +1,35 @@
+{
+  "categories": {
+    "messages": {
+      "CATEGORY_NAME_DUPLICATED": "A category with this name already exists.",
+      "CATEGORY_NOT_FOUND": "Category not found.",
+      "CATEGORY_CREATION_FAILED": "Failed to create category.",
+      "CATEGORY_UPDATE_FAILED": "Failed to update category.",
+      "CATEGORY_DELETION_FAILED": "Failed to delete category.",
+      "CATEGORIES_FETCH_FAILED": "Failed to fetch categories."
+    },
+    "management": "Category Management",
+    "addCategory": "Add Category",
+    "readOnlyDesc": "As a sales representative, you have full viewing access but editing, deleting, or adding categories is restricted.",
+    "table": {
+      "categoryName": "Category Name",
+      "activeProducts": "Active Products",
+      "items": "items",
+      "noCategories": "No categories found."
+    },
+    "modals": {
+      "deactivateTitle": "Deactivate Category",
+      "deactivateMessage": "Are you sure you want to deactivate \"{{name}}\"? Its products will also be hidden from the store.",
+      "activateTitle": "Activate Category",
+      "activateMessage": "Are you sure you want to activate \"{{name}}\"?"
+    }
+  },
+  "categoryForm": {
+    "addTitle": "Add Category",
+    "editTitle": "Edit Category",
+    "name": "Category Name",
+    "placeholder": "e.g. Toys, Kitchen, Tools...",
+    "create": "Create",
+    "update": "Update"
+  }
+}

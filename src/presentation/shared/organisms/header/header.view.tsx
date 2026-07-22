@@ -83,7 +83,7 @@ export const HeaderView: React.FC<HeaderViewProps> = ({
         isOpen={mobileMenuOpen} 
         onClose={() => setMobileMenuOpen(false)} 
         user={user}
-        t={t as any}
+        t={t}
         language={language}
         toggleLanguage={toggleLanguage}
         logout={handleLogout}

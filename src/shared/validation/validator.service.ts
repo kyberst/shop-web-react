@@ -1,5 +1,5 @@
 import { ajv } from './ajv-instance';
-import { AppError } from '../errors/app-error';
+import { AppError } from '@/shared/errors/app-error';
 import { checkPasswordStrength, PasswordStrengthResult } from './password-strength';
 import { AnySchema, ValidateFunction } from 'ajv';
 

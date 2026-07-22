@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { CartState } from '@/domain/entities/cart-state';
 
-export const useCartStore = create<CartState>((set, get) => ({
+import { UseCartStore } from '@/shared/interfaces/store/use-cart-store.interface';
+
+export const useCartStoreRaw = create<CartState>((set, get) => ({
   items: [],
   total: 0,
   addItem: (product, quantity) => {
@@ -14,7 +16,7 @@ export const useCartStore = create<CartState>((set, get) => ({
     } else {
       const qtyToAdd = quantity !== undefined ? quantity : (product.moq || 1);
       const finalQty = Math.max(qtyToAdd, product.moq || 1);
-      newItems = [...items, { ...product, quantity: finalQty }];
+      newItems = [...items, { ...product, quantity: finalQty, moq: product.moq || 1 }];
     }
     set({ items: newItems, total: newItems.reduce((acc, item) => acc + item.price * item.quantity, 0) });
   },
@@ -34,3 +36,4 @@ export const useCartStore = create<CartState>((set, get) => ({
   clearCart: () => set({ items: [], total: 0 }),
   getTotal: () => get().total,
 }));
+export const useCartStore: UseCartStore = () => useCartStoreRaw();

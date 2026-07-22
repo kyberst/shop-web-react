@@ -15,5 +15,13 @@ export class CategoryEntity implements Category {
     public readonly description?: string,
     public readonly image?: string,
     public readonly isActive: boolean = true
-  ) {}
+  ) {
+    this.validate();
+  }
+
+  private validate() {
+    if (!this.name || this.name.trim() === '') {
+      throw new Error('Category name cannot be empty');
+    }
+  }
 }

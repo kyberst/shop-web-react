@@ -1,10 +1,11 @@
-import { DomainError } from '../errors/domain.error';
+import { DomainError } from '@/domain/errors/domain.error';
 
 export const MAX_ITEM_QUANTITY = 10000;
 
 export interface CartItem {
   id: string;
   name: string;
+  description: string;
   price: number;
   imageUrl: string;
   category: string;
@@ -16,6 +17,7 @@ export class CartItemEntity implements CartItem {
   constructor(
     public readonly id: string,
     public readonly name: string,
+    public readonly description: string,
     public readonly price: number,
     public readonly imageUrl: string,
     public readonly category: string,

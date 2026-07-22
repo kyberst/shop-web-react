@@ -13,6 +13,7 @@ export class CartItemMapper {
     return new CartItemEntity(
       item.id,
       item.name || '',
+      item.description || '',
       item.price || 0,
       item.imageUrl || '',
       item.category || '',
@@ -36,8 +37,8 @@ export class CartItemMapper {
     return {
       id: entity.id,
       name: entity.name,
+      description: entity.description,
       price: entity.price,
-      description: '',
       category: entity.category,
       imageUrl: entity.imageUrl,
       moq: entity.moq,

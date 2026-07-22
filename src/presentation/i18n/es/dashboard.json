@@ -1,0 +1,36 @@
+{
+  "dashboard": {
+    "summary": "Resumen del Panel",
+    "welcomeBack": "Bienvenido de nuevo,",
+    "overview": "Aquí tienes tu resumen de negocio.",
+    "fullAdmin": "Administrador Total",
+    "salesRep": "Representante de Ventas (Solo Lectura)",
+    "buyerAccount": "Cuenta de Comprador",
+    "stats": {
+      "totalSales": "Ventas Totales",
+      "totalSalesDesc": "Ingresos acumulados de todos los pedidos",
+      "totalOrders": "Pedidos Totales",
+      "totalOrdersDesc": "Pagos totales procesados",
+      "activeProducts": "Productos Activos",
+      "activeProductsDesc": "Disponibles en el catálogo para clientes",
+      "uniqueCustomers": "Clientes Únicos",
+      "uniqueCustomersDesc": "Compradores identificados"
+    },
+    "charts": {
+      "funnel": "Embudo de Cumplimiento de Pedidos",
+      "pending": "Pedidos Pendientes",
+      "shipped": "Pedidos Enviados",
+      "delivered": "Pedidos Entregados",
+      "metricsHint": "Las métricas muestran las proporciones de estado en la cola activa del almacén.",
+      "velocity": "Volumen de Ventas Diarias",
+      "velocityHint": "Calculado a partir de registros de compra cronológicos."
+    },
+    "activity": {
+      "title": "Actividad Reciente",
+      "subtitle": "Registro de auditoría cronológico de los últimos pagos de pedidos del mercado",
+      "viewAll": "Ver Todos los Pedidos",
+      "items": "artículos",
+      "noActivity": "No se registró actividad de compra reciente."
+    }
+  }
+}

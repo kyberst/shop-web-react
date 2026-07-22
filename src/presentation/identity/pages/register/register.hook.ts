@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { useDependencies } from '@/shared/context/dependencies.context';
 
 export const useRegister = () => {
-  const { useAuthStore } = useDependencies();
+  const { auth } = useDependencies();
+  const { useAuthStore } = auth;
   const { t } = useTranslation();
-  const user = useAuthStore((s: any) => s.user);
+  const { user } = useAuthStore();
   const navigate = useNavigate();
 
   useEffect(() => {

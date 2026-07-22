@@ -1,7 +1,7 @@
-import { DomainError } from '../errors/domain.error';
+import { DomainError } from '@/domain/errors/domain.error';
 import { MAX_ITEM_QUANTITY } from './cart-item.entity';
 
-export const VALID_CATEGORIES = ['Electronics', 'Furniture', 'Kitchen', 'Stationery', 'Apparel', 'Tools'];
+export const VALID_CATEGORIES = ['Electronics', 'Furniture', 'Kitchen', 'Stationery', 'Apparel', 'Tools', 'General', 'Machinery', 'Packaging', 'Automotive'];
 
 export interface Product {
   id: string;

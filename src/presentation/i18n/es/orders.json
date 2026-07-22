@@ -1,0 +1,31 @@
+{
+  "orders": {
+    "management": "Gestión de Pedidos",
+    "myOrders": "Mi Historial de Pedidos",
+    "myOrdersPanel": "Panel de Mis Pedidos",
+    "myOrdersDesc": "Puedes ver los detalles de los pedidos realizados con tu cuenta. Los cambios de acción están restringidos.",
+    "readOnlyDesc": "Como Ventas, puedes inspeccionar todos los pedidos pero cambiar los estados de los pedidos está restringido.",
+    "table": {
+      "orderId": "ID del Pedido",
+      "date": "Fecha",
+      "customer": "Cliente",
+      "total": "Total",
+      "status": "Estado",
+      "actions": "Acciones",
+      "noOrders": "No se encontraron pedidos."
+    },
+    "status": {
+      "pending": "Pendiente",
+      "shipped": "Enviado",
+      "delivered": "Entregado"
+    },
+    "details": {
+      "title": "Detalles del Pedido - {{id}}",
+      "customer": "Cliente: ",
+      "email": "Email: ",
+      "each": " c/u",
+      "totalPaid": "Total Pagado:",
+      "close": "Cerrar"
+    }
+  }
+}

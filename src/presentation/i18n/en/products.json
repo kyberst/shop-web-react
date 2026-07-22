@@ -1,0 +1,66 @@
+{
+  "products": {
+    "management": "Product Management",
+    "addProduct": "Add Product",
+    "readOnlyMode": "Read-Only Mode",
+    "readOnlyDesc": "As a sales representative, you have full viewing access but editing, deleting, or adding products is restricted.",
+    "showAmount": "Show",
+    "messages": {
+      "PRODUCT_NAME_DUPLICATED": "A product with this name already exists.",
+      "PRODUCT_NOT_FOUND": "Product not found.",
+      "PRODUCT_CREATION_FAILED": "Failed to create product.",
+      "PRODUCT_UPDATE_FAILED": "Failed to update product.",
+      "PRODUCT_DELETION_FAILED": "Failed to delete product.",
+      "PRODUCTS_FETCH_FAILED": "Failed to fetch products."
+    },
+    "table": {
+      "product": "Product",
+      "category": "Category",
+      "price": "Price",
+      "status": "Status",
+      "actions": "Actions",
+      "active": "Active",
+      "inactive": "Inactive",
+      "noProducts": "No products found."
+    },
+    "actions": {
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "edit": "Edit",
+      "delete": "Delete",
+      "restricted": "Restricted action in read-only mode"
+    },
+    "modals": {
+      "activateTitle": "Activate Product",
+      "activateMessage": "Are you sure you want to activate \"{{name}}\"?",
+      "deactivateTitle": "Deactivate Product",
+      "deactivateMessage": "Are you sure you want to deactivate \"{{name}}\"? It will be hidden from the store."
+    },
+    "productForm": {
+      "name": "Product Name",
+      "description": "Description",
+      "price": "Price",
+      "category": "Category",
+      "moq": "MOQ",
+      "imageUrl": "Image URL",
+      "supplierName": "Supplier Name",
+      "supplierCountry": "Supplier Country",
+      "errors": {
+        "name": {
+          "required": "Name is required",
+          "minLength": "Name must be at least 3 characters"
+        },
+        "description": {
+          "required": "Description is required"
+        },
+        "price": {
+          "required": "Price is required",
+          "minimum": "Price must be greater than 0"
+        },
+        "category": {
+          "required": "Category is required"
+        }
+      }
+    }
+  }
+}

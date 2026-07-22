@@ -1,5 +1,5 @@
 import { request } from './request';
-import { ApiPayloadValue } from '@/infrastructure/types/core/api-payload-value.type';
+import { ApiPayloadValue } from '@/shared/types/api.types';
 
 export async function patch<T>(url: string, data: ApiPayloadValue, options?: { silent?: boolean }): Promise<T> {
   return request<T>(url, {

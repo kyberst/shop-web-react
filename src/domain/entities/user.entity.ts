@@ -1,16 +1,12 @@
-export interface User {
-  id: string;
-  email: string;
-  name?: string;
-  role?: string;
-}
+import { UserRole } from '../enums/user-role.enum';
 
-export class UserEntity implements User {
+export class User {
   constructor(
     public readonly id: string,
     public readonly email: string,
     public readonly name?: string,
-    public readonly role?: string
+    public readonly role: UserRole = UserRole.USER,
+    public readonly token?: string
   ) {
     this.validate();
   }
@@ -22,15 +18,16 @@ export class UserEntity implements User {
   }
 
   isAdmin(): boolean {
-    return this.role === 'admin';
+    return this.role === UserRole.ADMIN;
   }
 
   isSales(): boolean {
-    return this.role === 'sales';
+    return this.role === UserRole.SALES;
   }
 
   isRegularUser(): boolean {
-    return this.role === 'user' || !this.role;
+    return this.role === UserRole.USER;
   }
 }
 
+export { User as UserEntity };

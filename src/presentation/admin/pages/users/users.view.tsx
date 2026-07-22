@@ -1,31 +1,54 @@
 import React from 'react';
+import { TFunction } from 'i18next';
 import { AdminLayout } from '@/presentation/admin/templates/index';
 import { motion } from 'motion/react';
 import { ShieldAlert, UserCog } from 'lucide-react';
-import { useUsersHook } from './users.hook';
-import { UserListTable } from './components/user-list-table.component';
-import { MenuConfigCard } from './components/menu-config-card.component';
-import { PermissionConfigCard } from './components/permission-config-card.component';
+import { UserEntity } from '@/domain/entities/user.entity';
+import { UserRole } from '@/domain/enums/user-role.enum';
+import { UserListTable } from './components/user-list-table.view';
+import { MenuConfigCard } from './components/menu-config-card.view';
+import { PermissionConfigCard } from './components/permission-config-card.view';
 
-export const AdminUsersView = (props: ReturnType<typeof useUsersHook>) => {
+export interface AdminUsersViewProps {
+  t: TFunction;
+  state: {
+    users: UserEntity[];
+    isLoading: boolean;
+    activeConfigTab: UserRole;
+    rolePermissions: Record<UserRole, Record<string, { view: boolean; edit: boolean; delete: boolean }>>;
+    salesMenus: string[];
+    isReadOnly: boolean;
+  };
+  actions: {
+    setActiveConfigTab: (tab: UserRole) => void;
+    handleTogglePermission: (roleName: UserRole, menuName: string, option: 'view' | 'edit' | 'delete') => void;
+    handleToggleSalesMenu: (path: string) => void;
+    handleRoleChange: (userId: string, newRole: UserRole) => void;
+  };
+}
+
+export const AdminUsersView = (props: AdminUsersViewProps) => {
+  const { t, state, actions } = props;
   const {
-    t,
-    isReadOnly,
     users,
     isLoading,
     activeConfigTab,
-    setActiveConfigTab,
     rolePermissions,
     salesMenus,
+    isReadOnly,
+  } = state;
+
+  const {
+    setActiveConfigTab,
     handleTogglePermission,
     handleToggleSalesMenu,
     handleRoleChange,
-  } = props;
+  } = actions;
 
   return (
     <AdminLayout>
       <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="font-sans">
-        {isReadOnly() && (
+        {isReadOnly && (
           <div className="mb-6 bg-blue-50 border border-blue-200 text-blue-850 px-5 py-4 rounded-xl flex items-center gap-3 text-sm font-medium shadow-2xs">
             <ShieldAlert size={20} className="text-blue-600 shrink-0 animate-pulse" />
             <div>

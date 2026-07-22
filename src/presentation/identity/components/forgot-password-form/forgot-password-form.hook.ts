@@ -6,13 +6,15 @@ import { useDependencies } from '@/shared/context/dependencies.context';
  * Logic hook for the ForgotPasswordForm component
  */
 export const useForgotPasswordForm = () => {
-  const { useToastStore, forgotPasswordUseCase } = useDependencies();
+  const { auth, shared } = useDependencies();
+  const { forgotPasswordUseCase } = auth;
+  const { useToastStore } = shared;
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
   
-  const addToast = useToastStore((s: any) => s.addToast);
+  const { addToast } = useToastStore();
   const { t } = useTranslation();
 
   const handleSendCode = async () => {

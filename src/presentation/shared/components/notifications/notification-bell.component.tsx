@@ -2,6 +2,7 @@ import React from 'react';
 import { Bell } from 'lucide-react';
 import { useNotifications } from '@/presentation/shared/hooks/use-notifications.hook';
 import { useTranslation } from 'react-i18next';
+import { OrderResponseDto as Order } from '@/application/dtos/response/orders/order.response.dto';
 
 import { NotificationBellProps } from './notification-bell.types';
 
@@ -53,7 +54,7 @@ export const NotificationBell: React.FC<NotificationBellProps> = ({ className })
                 {t('notifications.empty', { defaultValue: 'No notifications yet' })}
               </div>
             ) : (
-              visibleNotifications.map((n: any) => (
+              visibleNotifications.map((n: Order) => (
                 <div key={n.id} className="p-4 hover:bg-gray-50/50 transition-colors flex items-start gap-3">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs font-black ${
                     n.status === 'Pending' ? 'bg-yellow-50 text-yellow-600 border border-yellow-100' :

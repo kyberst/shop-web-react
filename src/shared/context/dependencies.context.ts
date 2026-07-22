@@ -1,33 +1,18 @@
 import { createContext, useContext } from 'react';
+import { AuthDependencies } from '@/shared/interfaces/dependencies/auth-dependencies.interface';
+import { ProductDependencies } from '@/shared/interfaces/dependencies/product-dependencies.interface';
+import { SalesDependencies } from '@/shared/interfaces/dependencies/sales-dependencies.interface';
+import { AiDependencies } from '@/shared/interfaces/dependencies/ai-dependencies.interface';
+import { SecurityDependencies } from '@/shared/interfaces/dependencies/security-dependencies.interface';
+import { SharedDependencies } from '@/shared/interfaces/dependencies/shared-dependencies.interface';
 
 export interface Dependencies {
-  useAuthStore: any;
-  useToastStore: any;
-  useCartStore: any;
-  useProductStore: any;
-  useOrderStore: any;
-  
-  loginUseCase: any;
-  registerUseCase: any;
-  forgotPasswordUseCase: any;
-  getCategoriesUseCase: any;
-  getAdminCategoriesUseCase: any;
-  saveCategoryUseCase: any;
-  deleteCategoryUseCase: any;
-  getProductsUseCase: any;
-  getAdminProductsUseCase: any;
-  getProductByIdUseCase: any;
-  filterProductsUseCase: any;
-  saveProductUseCase: any;
-  deleteProductUseCase: any;
-  getOrdersUseCase: any;
-  getAdminOrdersUseCase: any;
-  updateOrderStatusUseCase: any;
-  checkoutUseCase: any;
-  
-  apiProductRepository: any;
-  findAllPermissions: any;
-  sendChatMessage: any;
+  auth: AuthDependencies;
+  product: ProductDependencies;
+  sales: SalesDependencies;
+  ai: AiDependencies;
+  security: SecurityDependencies;
+  shared: SharedDependencies;
 }
 
 export const DependenciesContext = createContext<Dependencies | null>(null);

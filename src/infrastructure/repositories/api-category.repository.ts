@@ -1,30 +1,34 @@
 import { CategoryRepository } from '@/domain/repositories/category.repository';
 import { Category } from '@/domain/entities/category.entity';
-import { getAllCategories } from '@/infrastructure/methods/categories/get-all';
-import { saveCategory } from '@/infrastructure/methods/categories/save';
-import { updateCategory } from '@/infrastructure/methods/categories/update';
-import { deleteCategory } from '@/infrastructure/methods/categories/delete';
-import { CategoryMapper } from '../mappers/category.mapper';
+import { CategoryMapper, ApiCategoryDto } from '@/infrastructure/mappers/category.mapper';
+import { IHttpClient } from '@/shared/interfaces/core/http-client.interface';
 
 /**
- * Implementation of Category Repository using modular API functions
+ * Implementation of Category Repository
  */
 export class ApiCategoryRepository implements CategoryRepository {
+  constructor(private httpClient: IHttpClient) {}
+
   async getAll(): Promise<Category[]> {
-    const dtos = await getAllCategories();
+    const dtos = await this.httpClient.get<ApiCategoryDto[]>('/api/categories');
     return dtos.map(CategoryMapper.toDomain);
   }
 
-  async save(category: Partial<Category>): Promise<Category> {
-    const dto = await saveCategory(category as any);
+  async getById(id: string): Promise<Category> {
+    const dto = await this.httpClient.get<ApiCategoryDto>(`/api/categories/${id}`);
     return CategoryMapper.toDomain(dto);
   }
 
-  async update(id: string, name: string): Promise<void> {
-    await updateCategory(id, name);
+  async save(category: Partial<Category>): Promise<Category> {
+    const dto = await this.httpClient.post<ApiCategoryDto>('/api/categories', category);
+    return CategoryMapper.toDomain(dto);
+  }
+
+  async update(id: string, data: Partial<Category>): Promise<void> {
+    await this.httpClient.patch(`/api/categories/${id}`, data);
   }
 
   async delete(id: string): Promise<void> {
-    await deleteCategory(id);
+    await this.httpClient.delete(`/api/categories/${id}`);
   }
 }

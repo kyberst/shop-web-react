@@ -1,6 +1,7 @@
 import React from 'react';
-import { Header } from '../organisms/header/index';
-import { Footer } from '../organisms/footer/index';
+import { Header } from '@/presentation/shared/organisms/header/index';
+import { Footer } from '@/presentation/shared/organisms/footer/index';
+import { AiChat } from '@/presentation/shared/components/ai-chat/index';
 
 import { MainLayoutProps } from './main-layout.types';
 
@@ -12,6 +13,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         {children}
       </main>
       <Footer />
+      <AiChat />
     </div>
   );
 };

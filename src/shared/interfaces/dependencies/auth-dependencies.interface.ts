@@ -1,0 +1,15 @@
+import { UseAuthStore } from '@/shared/interfaces/store/use-auth-store.interface';
+import { LoginUseCase } from '@/application/use-cases/auth/login.use-case';
+import { RegisterUseCase } from '@/application/use-cases/auth/register.use-case';
+import { ForgotPasswordUseCase } from '@/application/use-cases/auth/forgot-password.use-case';
+import { FindAllUsersUseCase } from '@/application/use-cases/users/find-all-users.use-case';
+import { UpdateUserRoleUseCase } from '@/application/use-cases/users/update-user-role.use-case';
+
+export interface AuthDependencies {
+  useAuthStore: UseAuthStore;
+  loginUseCase: LoginUseCase;
+  registerUseCase: RegisterUseCase;
+  forgotPasswordUseCase: ForgotPasswordUseCase;
+  findAllUsersUseCase: FindAllUsersUseCase;
+  updateUserRoleUseCase: UpdateUserRoleUseCase;
+}

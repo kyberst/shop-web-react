@@ -1,26 +1,32 @@
 import i18n from '@/shared/i18n/config';
 
-import enAdminDashboard from '../admin/dashboard/i18n/en/dashboard.json';
-import enAdminProducts from '../admin/products/i18n/en/products.json';
-import enAdminCategories from '../admin/categories/i18n/en/categories.json';
-import enAdminOrders from '../admin/orders/i18n/en/orders.json';
+import enStore from './en/store.json';
+import esStore from './es/store.json';
 
-import enMessagesAuth from '../identity/i18n/en/auth.json';
-import enMessagesCategories from '../admin/categories/i18n/en/categories.json';
-import enMessagesProducts from '../admin/products/i18n/en/products.json';
-import enMessagesOrders from '../admin/orders/i18n/en/orders.json';
+import enAdminDashboard from './en/dashboard.json';
+import enAdminProducts from './en/products.json';
+import enAdminCategories from './en/categories.json';
+import enAdminOrders from './en/orders.json';
+import enAdminCommon from './en/common.json';
 
-import esAdminDashboard from '../admin/dashboard/i18n/es/dashboard.json';
-import esAdminProducts from '../admin/products/i18n/es/products.json';
-import esAdminCategories from '../admin/categories/i18n/es/categories.json';
-import esAdminOrders from '../admin/orders/i18n/es/orders.json';
+import enMessagesAuth from './en/auth.json';
+import enMessagesCategories from './en/categories.json';
+import enMessagesProducts from './en/products.json';
+import enMessagesOrders from './en/orders.json';
 
-import esMessagesAuth from '../identity/i18n/es/auth.json';
-import esMessagesCategories from '../admin/categories/i18n/es/categories.json';
-import esMessagesProducts from '../admin/products/i18n/es/products.json';
-import esMessagesOrders from '../admin/orders/i18n/es/orders.json';
+import esAdminDashboard from './es/dashboard.json';
+import esAdminProducts from './es/products.json';
+import esAdminCategories from './es/categories.json';
+import esAdminOrders from './es/orders.json';
+import esAdminCommon from './es/common.json';
+
+import esMessagesAuth from './es/auth.json';
+import esMessagesCategories from './es/categories.json';
+import esMessagesProducts from './es/products.json';
+import esMessagesOrders from './es/orders.json';
 
 i18n.addResourceBundle('en', 'translation', {
+  ...enStore,
   auth: {
     ...enMessagesAuth.auth
   },
@@ -40,11 +46,13 @@ i18n.addResourceBundle('en', 'translation', {
     ...enAdminDashboard,
     ...enAdminProducts,
     ...enAdminCategories,
-    ...enAdminOrders
+    ...enAdminOrders,
+    ...enAdminCommon
   }
 }, true, true);
 
 i18n.addResourceBundle('es', 'translation', {
+  ...esStore,
   auth: {
     ...esMessagesAuth.auth
   },
@@ -64,7 +72,8 @@ i18n.addResourceBundle('es', 'translation', {
     ...esAdminDashboard,
     ...esAdminProducts,
     ...esAdminCategories,
-    ...esAdminOrders
+    ...esAdminOrders,
+    ...esAdminCommon
   }
 }, true, true);
 

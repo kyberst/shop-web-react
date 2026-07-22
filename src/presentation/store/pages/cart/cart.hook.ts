@@ -6,7 +6,8 @@ import { useDependencies } from '@/shared/context/dependencies.context';
  */
 export const useCart = () => {
   const { t } = useTranslation();
-  const { useCartStore } = useDependencies();
+  const { sales } = useDependencies();
+  const { useCartStore } = sales;
   const { items, removeItem, updateQuantity, getTotal } = useCartStore();
 
   return {

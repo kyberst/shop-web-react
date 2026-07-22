@@ -1,10 +1,17 @@
 export interface CheckoutRequestDto {
+  id?: string;
+  userId: string;
+  customer: string;
+  customerEmail: string;
   items: {
-    id: string;
+    productId: string;
     name: string;
     price: number;
     quantity: number;
-    moq: number;
+    imageUrl?: string;
+    moq?: number;
   }[];
+  total: number;
+  shippingAddress: string;
   currency?: string;
 }

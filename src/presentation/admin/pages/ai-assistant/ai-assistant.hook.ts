@@ -1,22 +1,54 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useDependencies } from '@/shared/context/dependencies.context';
 import { useTranslation } from 'react-i18next';
 import { ChatMessageResponseDto as ChatMessage } from '@/application/dtos/response/ai/chat-message.response.dto';
-import { AppError } from '@/shared/errors/app-error';
+import { translateChatError } from './logic/error-translator';
 
 export const useAiAssistant = () => {
-  const { sendChatMessage } = useDependencies();
-  const { t } = useTranslation();
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: 'welcome',
-      role: 'assistant',
-      text: t('admin.ai.welcome', { defaultValue: 'Hello! I am your AI Store Assistant. I can help you category, analyze, and manage products, orders, or categories. Ask me anything, like: "Show me all products with less than 10 stock" or "Update the status of order #123 to Shipped".' }),
-      timestamp: new Date(),
-    }
-  ]);
+  const { ai } = useDependencies();
+  const { sendChatMessageUseCase, getChatHistoryUseCase } = ai;
+  const { t, i18n } = useTranslation();
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const loadHistory = async () => {
+      try {
+        const history = await getChatHistoryUseCase.execute();
+        if (history && history.length > 0) {
+          const formattedHistory: ChatMessage[] = history.map((m) => ({
+            id: m.id || Math.random().toString(),
+            role: m.role,
+            text: m.content || m.text || '',
+            timestamp: m.timestamp ? new Date(m.timestamp) : new Date(),
+          }));
+          setMessages(formattedHistory);
+        } else {
+          setMessages([
+            {
+              id: 'welcome',
+              role: 'assistant',
+              text: t('admin.ai.welcome', { defaultValue: 'Hello! I am your AI Store Assistant. I can help you category, analyze, and manage products, orders, or categories. Ask me anything!' }),
+              timestamp: new Date(),
+            }
+          ]);
+        }
+      } catch (error) {
+        console.error('Error loading chat history:', error);
+        setMessages([
+          {
+            id: 'welcome',
+            role: 'assistant',
+            text: t('admin.ai.welcome', { defaultValue: 'Hello! I am your AI Store Assistant. I can help you category, analyze, and manage products, orders, or categories. Ask me anything!' }),
+            timestamp: new Date(),
+          }
+        ]);
+      }
+    };
+
+    loadHistory();
+  }, [getChatHistoryUseCase, t]);
 
   const quickPrompts = [
     { label: t('admin.ai.prompt1', { defaultValue: 'List products' }), text: 'List all products in the system with their prices and status' },
@@ -44,9 +76,9 @@ export const useAiAssistant = () => {
     setIsLoading(true);
 
     try {
-      const result = await sendChatMessage(promptText);
+      const result = await sendChatMessageUseCase.execute(promptText, i18n.language);
 
-      let parsedData: any = null;
+      let parsedData: unknown = null;
       if (result.data) {
         try {
           parsedData = JSON.parse(result.data);
@@ -65,32 +97,8 @@ export const useAiAssistant = () => {
       };
 
       setMessages((prev) => [...prev, assistantMessage]);
-    } catch (error: any) {
-      let text = '';
-      if (error instanceof AppError || (error && typeof error === 'object' && error.name === 'AppError')) {
-        const errorCode = error.resultType || error.code;
-        const keys = [
-          `api.messages.${errorCode}`,
-          `admin.ai.errors.${errorCode}`
-        ];
-        
-        let translated = errorCode;
-        for (const key of keys) {
-          const tValue = t(key);
-          if (tValue !== key) {
-            translated = tValue;
-            break;
-          }
-        }
-        
-        if (translated !== errorCode) {
-          text = translated;
-        } else {
-          text = t('api.messages.UNKNOWN_ERROR', { defaultValue: 'An unexpected error occurred. Please try again later.' });
-        }
-      } else {
-        text = t('api.messages.UNKNOWN_ERROR', { defaultValue: 'An unexpected error occurred. Please try again later.' });
-      }
+    } catch (error) {
+      const text = translateChatError(error instanceof Error ? error : new Error(String(error)), t);
 
       const errorMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),

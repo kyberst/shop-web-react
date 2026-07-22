@@ -24,6 +24,7 @@ export const LoginStep1: React.FC<LoginStep1Props> = ({ email, setEmail, onNext,
         </label>
         <div className="relative">
           <Input
+            id="login-email-input"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -37,6 +38,7 @@ export const LoginStep1: React.FC<LoginStep1Props> = ({ email, setEmail, onNext,
       </div>
 
       <Button
+        id="login-next-button"
         type="submit"
         disabled={!email}
         className="w-full bg-[#FF6A00] hover:bg-[#E55F00] text-white py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all disabled:opacity-50"

@@ -1,3 +1,5 @@
 export interface UpdateCategoryRequestDto {
-  name: string;
+  id: string;
+  name?: string;
+  isActive?: boolean;
 }

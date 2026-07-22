@@ -1,12 +1,13 @@
 import React from 'react';
 import { X } from 'lucide-react';
-import { SearchableSelect } from '../searchable-select';
-import { ImageUploader } from '../image-uploader';
+import { SearchableSelect } from '@/presentation/admin/pages/products/components/searchable-select';
+import { ImageUploader } from '@/presentation/admin/pages/products/components/image-uploader';
 import { COUNTRIES } from '@/shared/constants/countries';
 import { ProductFormModalProps } from './product-form-modal.types';
+import { UseProductFormModalReturn } from './product-form-modal.hook';
 
 interface ProductFormModalViewProps extends ProductFormModalProps {
-  hook: any; // Using any for brevity in this example, but should be return type of useProductFormModal
+  hook: UseProductFormModalReturn;
 }
 
 export const ProductFormModalView: React.FC<ProductFormModalViewProps> = ({

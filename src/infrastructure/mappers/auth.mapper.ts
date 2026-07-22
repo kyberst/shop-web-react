@@ -1,16 +1,24 @@
 import { Session, SessionEntity } from '@/domain/entities/session.entity';
-import { AuthUserResponseDto } from '@/application/dtos/response/auth/auth-user.response.dto';
 import { UserEntity } from '@/domain/entities/user.entity';
+import { UserRole } from '@/domain/enums/user-role.enum';
+
+export interface ApiAuthUser {
+  id: string;
+  email: string;
+  name?: string;
+  role: string;
+  token?: string;
+}
 
 export class AuthMapper {
-  static toDomain(dto: AuthUserResponseDto): Session {
+  static toDomain(apiData: ApiAuthUser, token: string): Session {
     return new SessionEntity(
-      dto.token || '',
+      token,
       new UserEntity(
-        dto.id,
-        dto.email,
-        dto.name || '',
-        dto.role as any
+        apiData.id,
+        apiData.email,
+        apiData.name || '',
+        apiData.role as UserRole
       )
     );
   }

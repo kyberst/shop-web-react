@@ -3,7 +3,9 @@ import { AuthState } from '@/domain/entities/auth-state';
 import { UserEntity } from '@/domain/entities/user.entity';
 import { localStorageService } from '@/infrastructure/services/storage/local-storage.service';
 
-export const useAuthStore = create<AuthState>((set) => ({
+import { UseAuthStore } from '@/shared/interfaces/store/use-auth-store.interface';
+
+export const useAuthStoreRaw = create<AuthState>((set) => ({
   user: localStorageService.getItem<UserEntity>('user'),
   token: localStorageService.getItem<string>('auth_token'),
   setAuth: (user, token) => {
@@ -28,3 +30,4 @@ export const useAuthStore = create<AuthState>((set) => ({
     set({ user: null, token: null });
   },
 }));
+export const useAuthStore: UseAuthStore = () => useAuthStoreRaw();

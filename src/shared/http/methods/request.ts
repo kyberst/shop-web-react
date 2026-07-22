@@ -1,11 +1,20 @@
 import { AppError } from '@/shared/errors/app-error';
-import { useToastStore } from '@/infrastructure/store/toast.store';
+import { emitToast } from '@/shared/utils/toast-emitter';
 import { ApiRawResponse } from '@/shared/interfaces/core/api-raw-response.interface';
 import { RequestOptions } from '@/shared/interfaces/core/request-options.interface';
 
 export async function request<T>(url: string, options: RequestOptions = {}): Promise<T> {
   const { silent, ...fetchOptions } = options;
   
+  let finalUrl = url;
+  if (url === '/api') {
+    finalUrl = '/api/v1';
+  } else if (url.startsWith('/api/')) {
+    if (!/^\/api\/v\d+\//.test(url)) {
+      finalUrl = url.replace(/^\/api\//, '/api/v1/');
+    }
+  }
+
   const token = localStorage.getItem('auth_token');
   const headers = new Headers(fetchOptions.headers || { 'Content-Type': 'application/json' });
   
@@ -19,7 +28,7 @@ export async function request<T>(url: string, options: RequestOptions = {}): Pro
   };
 
   try {
-    const response = await fetch(url, finalOptions);
+    const response = await fetch(finalUrl, finalOptions);
 
     let result: ApiRawResponse<T> | null = null;
     const contentType = response.headers.get('content-type');
@@ -53,7 +62,7 @@ export async function request<T>(url: string, options: RequestOptions = {}): Pro
 
     if (!silent) {
       // Automatically show global toast notification on request failure
-      useToastStore.getState().addToast(appError.message, 'error');
+      emitToast(appError.message, 'error');
     }
 
     throw appError;

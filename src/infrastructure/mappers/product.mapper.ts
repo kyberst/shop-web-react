@@ -1,15 +1,54 @@
 import { ProductEntity } from '@/domain/entities/product.entity';
-import { ProductResponseDto } from '@/application/dtos/response/products/product.response.dto';
-import { AdminProductResponseDto } from '@/application/dtos/response/products/admin-product.response.dto';
+import { ValidatorService } from '@/shared/validation/validator.service';
+import { AnySchema } from 'ajv';
+
+export interface ApiProductDto {
+  id: string;
+  name?: string;
+  description?: string;
+  price?: number;
+  category?: string;
+  imageUrl?: string;
+  moq?: number;
+  rating?: number;
+  supplierName?: string;
+  supplierCountry?: string;
+  isTradeAssurance?: boolean;
+  isVerified?: boolean;
+  isActive?: boolean;
+}
+
+const apiProductSchema: AnySchema = {
+  type: 'object',
+  properties: {
+    id: { type: 'string' },
+    name: { type: 'string', nullable: true },
+    description: { type: 'string', nullable: true },
+    price: { type: 'number', nullable: true },
+    category: { type: 'string', nullable: true },
+    imageUrl: { type: 'string', nullable: true },
+    moq: { type: 'number', nullable: true },
+    rating: { type: 'number', nullable: true },
+    supplierName: { type: 'string', nullable: true },
+    supplierCountry: { type: 'string', nullable: true },
+    isTradeAssurance: { type: 'boolean', nullable: true },
+    isVerified: { type: 'boolean', nullable: true },
+    isActive: { type: 'boolean', nullable: true },
+  },
+  required: ['id'],
+  additionalProperties: true,
+};
 
 /**
- * Mapper class to transform raw API product DTOs into Domain Entities and vice versa.
+ * Mapper class to transform raw API product DTOs into Domain Entities.
  */
 export class ProductMapper {
-  static toDomain(dto: ProductResponseDto | AdminProductResponseDto): ProductEntity {
+  static toDomain(dto: ApiProductDto): ProductEntity {
     if (!dto) {
       throw new Error('[ProductMapper] Cannot map undefined or null to ProductEntity.');
     }
+
+    ValidatorService.validate<ApiProductDto>(apiProductSchema, dto);
 
     return new ProductEntity(
       dto.id,
@@ -28,32 +67,11 @@ export class ProductMapper {
     );
   }
 
-  static toDomainList(dtos: (ProductResponseDto | AdminProductResponseDto)[]): ProductEntity[] {
+  static toDomainList(dtos: ApiProductDto[]): ProductEntity[] {
     if (!dtos || !Array.isArray(dtos)) {
       return [];
     }
     return dtos.map(dto => this.toDomain(dto));
   }
-
-  static toDTO(entity: ProductEntity): ProductResponseDto {
-    if (!entity) {
-      throw new Error('[ProductMapper] Cannot map undefined or null ProductEntity to DTO.');
-    }
-
-    return {
-      id: entity.id,
-      name: entity.name,
-      description: entity.description,
-      price: entity.price,
-      category: entity.category,
-      imageUrl: entity.imageUrl,
-      moq: entity.moq,
-      rating: entity.rating,
-      supplierName: entity.supplierName,
-      supplierCountry: entity.supplierCountry,
-      isTradeAssurance: entity.isTradeAssurance,
-      isVerified: entity.isVerified,
-      isActive: entity.isActive
-    };
-  }
 }
+

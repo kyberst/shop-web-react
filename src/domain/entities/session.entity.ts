@@ -1,4 +1,4 @@
-import { User, UserEntity } from './user.entity';
+import { User } from './user.entity';
 
 export interface Session {
   token: string;
@@ -6,13 +6,13 @@ export interface Session {
 }
 
 export class SessionEntity implements Session {
-  public readonly user: UserEntity;
+  public readonly user: User;
 
   constructor(
     public readonly token: string,
-    user: User
+    user: any
   ) {
-    this.user = user instanceof UserEntity ? user : new UserEntity(user.id, user.email, user.name, user.role);
+    this.user = user instanceof User ? user : new User(user.id, user.email, user.name, user.role);
     this.validate();
   }
 

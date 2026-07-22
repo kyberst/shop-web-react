@@ -1,4 +1,5 @@
-import { BillingRepository, CheckoutResult } from '@/domain/repositories/billing.repository';
+import { BillingRepository } from '@/domain/repositories/billing.repository';
+import { CheckoutResult } from '@/domain/interfaces/checkout-result.interface';
 import { OrderEntity } from '@/domain/entities/order.entity';
 import { CartItemEntity } from '@/domain/entities/cart-item.entity';
 import { CheckoutRequestDto as CheckoutDto } from '@/application/dtos/request/billing/checkout.request.dto';
@@ -14,7 +15,7 @@ export class CheckoutUseCase {
     // Validate business rules
     let total = 0;
     for (const item of orderData.items) {
-      CartItemEntity.validateQuantity(item.name, item.quantity, item.moq);
+      CartItemEntity.validateQuantity(item.name, item.quantity, item.moq || 1);
       total += item.price * item.quantity;
     }
     OrderEntity.validateTotal(total);

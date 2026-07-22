@@ -3,7 +3,7 @@ import { Input } from '@/presentation/shared/atoms/input';
 import { Button } from '@/presentation/shared/atoms/button';
 import { Check, ArrowLeft, AlertCircle } from 'lucide-react';
 import { ValidatorService } from '@/shared/validation/validator.service';
-import { PasswordStrengthCard } from '../../password-strength-card.component';
+import { PasswordStrengthCard } from '@/presentation/identity/components/password-strength-card.component';
 
 import { ForgotStep3Props } from './ForgotStep3.types';
 

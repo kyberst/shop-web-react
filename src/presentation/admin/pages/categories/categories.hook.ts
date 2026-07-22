@@ -1,17 +1,28 @@
-import { ValidatorService } from '@/shared/validation/validator.service';
-import { categorySchema } from '@/application/validation/schemas/category.schema';
-import { CreateCategoryRequestDto } from '@/application/dtos/request/categories/create-category.request.dto';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CategoryResponseDto as Category } from '@/application/dtos/response/categories/category.response.dto';
 import { usePermissions } from '@/presentation/shared/hooks/use-permissions.hook';
 import { useError } from '@/presentation/shared/hooks/use-error.hook';
 import { useDependencies } from '@/shared/context/dependencies.context';
+import { useCategoryOperations } from './logic/use-category-operations.hook';
 
 export const useAdminCategories = () => {
-  const { getAdminCategoriesUseCase: getCategoriesUseCase, saveCategoryUseCase, deleteCategoryUseCase, useProductStore } = useDependencies();
+  const { product } = useDependencies();
+  const { 
+    getAdminCategoriesUseCase: getCategoriesUseCase, 
+    saveCategoryUseCase, 
+    deleteCategoryUseCase, 
+    useProductStore 
+  } = product;
   const { t } = useTranslation();
-  const { categories, products, setCategories, addCategory, updateCategory, deleteCategory: storeDeleteCategory, updateProduct } = useProductStore();
+  const categories = useProductStore(state => state.categories);
+  const products = useProductStore(state => state.products);
+  const setCategories = useProductStore(state => state.setCategories);
+  const addCategory = useProductStore(state => state.addCategory);
+  const updateCategory = useProductStore(state => state.updateCategory);
+  const storeDeleteCategory = useProductStore(state => state.deleteCategory);
+  const updateProduct = useProductStore(state => state.updateProduct);
+
   const { isReadOnly } = usePermissions();
   const { handleError } = useError();
   const readOnly = isReadOnly();
@@ -22,23 +33,24 @@ export const useAdminCategories = () => {
   const [categoryToToggle, setCategoryToToggle] = useState<Category | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  const fetchCategories = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      const data = await getCategoriesUseCase.execute();
+      setCategories(data);
+    } catch (err) {
+      handleError(err instanceof Error ? err : new Error(String(err)));
+    } finally {
+      setIsLoading(false);
+    }
+  }, [getCategoriesUseCase, setCategories, handleError]);
+
   useEffect(() => {
-    const fetchCategories = async () => {
-      setIsLoading(true);
-      try {
-        const data = await getCategoriesUseCase.execute();
-        setCategories(data);
-      } catch (err) {
-        handleError(err instanceof Error ? err : new Error(String(err)));
-      } finally {
-        setIsLoading(false);
-      }
-    };
     fetchCategories();
-  }, [setCategories, handleError]);
+  }, [fetchCategories]);
 
   const productCounts = useMemo(() => {
-    return products.reduce((acc: Record<string, number>, p: any) => {
+    return products.reduce((acc: Record<string, number>, p) => {
       if (p.isActive !== false) {
         const cat = p.category || '';
         acc[cat] = (acc[cat] || 0) + 1;
@@ -47,102 +59,34 @@ export const useAdminCategories = () => {
     }, {});
   }, [products]);
 
-  const handleEditClick = (category: Category) => {
-    if (readOnly) return;
-    setEditingCategory(category);
-    setIsFormOpen(true);
-  };
+  const { handleFormSave, handleConfirmToggle, handleDeactivateConfirm } = useCategoryOperations({
+    readOnly, setIsLoading,
+    setIsFormOpen, setEditingCategory, setCategoryToToggle, setCategoryToDelete,
+    editingCategory, categoryToToggle, categoryToDelete, fetchCategories, handleError
+  });
 
-  const handleAddClick = () => {
-    if (readOnly) return;
-    setEditingCategory(null);
-    setIsFormOpen(true);
-  };
-
-  const handleFormSave = async (name: string) => {
-    if (readOnly) return;
-    const isDuplicate = categories.some((c: any) => 
-      c.id !== editingCategory?.id && c.name.trim().toLowerCase() === name.trim().toLowerCase()
-    );
-    if (isDuplicate) {
-      handleError(new Error(t('admin.categories.errors.duplicateName')), 'CategoryAdmin');
-      return;
-    }
-
-    setIsLoading(true);
-    try {
-      if (!editingCategory?.id) {
-        ValidatorService.validate<CreateCategoryRequestDto>(categorySchema, { name });
-      }
-      const savedCategory = await saveCategoryUseCase.execute({ id: editingCategory?.id, name });
-
-      if (editingCategory) {
-        updateCategory(editingCategory.id, name);
-        products.forEach((p: any) => {
-          if (p.category === editingCategory.name) updateProduct(p.id, { category: name });
-        });
-      } else {
-        addCategory(savedCategory);
-      }
-      setIsFormOpen(false);
-      setEditingCategory(null);
-    } catch (err) {
-      handleError(err instanceof Error ? err : new Error(String(err)), 'CategoryAdmin');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleConfirmToggle = async () => {
-    if (categoryToToggle) {
-      setIsLoading(true);
-      try {
-        const nextActive = !categoryToToggle.isActive;
-        await saveCategoryUseCase.execute({ id: categoryToToggle.id, isActive: nextActive });
-        useProductStore.setState((state: any) => ({
-          categories: state.categories.map((c: any) => c.id === categoryToToggle.id ? { ...c, isActive: nextActive } : c)
-        }));
-        setCategoryToToggle(null);
-      } catch (err) {
-        handleError(err instanceof Error ? err : new Error(String(err)));
-      } finally {
-        setIsLoading(false);
-      }
-    }
-  };
-
-  const handleDeactivateConfirm = async () => {
-    if (readOnly || !categoryToDelete) return;
-    setIsLoading(true);
-    try {
-      await deleteCategoryUseCase.execute(categoryToDelete.id);
-      storeDeleteCategory(categoryToDelete.id);
-      setCategoryToDelete(null);
-    } catch (err) {
-      handleError(err instanceof Error ? err : new Error(String(err)));
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  return {
-    t,
+  const state = {
     categories,
     productCounts,
     isReadOnly: readOnly,
     editingCategory,
     isFormOpen,
-    setIsFormOpen,
     categoryToDelete,
-    setCategoryToDelete,
     categoryToToggle,
+    isLoading,
+  };
+
+  const actions = {
+    setIsFormOpen,
+    setCategoryToDelete,
     setCategoryToToggle,
-    handleEditClick,
-    handleAddClick,
+    handleEditClick: (c: Category) => !readOnly && (setEditingCategory(c), setIsFormOpen(true)),
+    handleAddClick: () => !readOnly && (setEditingCategory(null), setIsFormOpen(true)),
     handleFormSave,
     handleToggleActive: (c: Category) => !readOnly && setCategoryToToggle(c),
     handleConfirmToggle,
     handleDeactivateConfirm,
-    isLoading,
   };
+
+  return { t, state, actions };
 };

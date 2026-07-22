@@ -1,11 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { User, LogOut } from 'lucide-react';
+import { User as UserIcon, LogOut } from 'lucide-react';
+import { User } from '@/domain/entities/user.entity';
+import { TFunction } from 'i18next';
+import { UserRole } from '@/domain/enums/user-role.enum';
 
 interface UserMenuProps {
-  user: any;
+  user: User | null;
   handleLogout: () => void;
-  t: any;
+  t: TFunction;
 }
 
 export const UserMenu: React.FC<UserMenuProps> = ({ user, handleLogout, t }) => {
@@ -23,9 +26,9 @@ export const UserMenu: React.FC<UserMenuProps> = ({ user, handleLogout, t }) => 
 
           <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all transform origin-top-right">
             <div className="p-2 space-y-1">
-              <Link to={user.role === 'user' ? '/admin/orders' : '/admin'} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
-                <User size={16} className="text-gray-400" />
-                {user.role === 'user' ? t('header.myOrders', { defaultValue: 'My Orders' }) : t('header.adminPanel')}
+              <Link to={user.role === UserRole.USER ? '/admin/orders' : '/admin'} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg">
+                <UserIcon size={16} className="text-gray-400" />
+                {user.role === UserRole.USER ? t('header.myOrders', { defaultValue: 'My Orders' }) : t('header.adminPanel')}
               </Link>
               <button onClick={handleLogout} className="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-lg">
                 <LogOut size={16} />

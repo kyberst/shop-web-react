@@ -1,6 +1,6 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { useAuthStore } from '@/infrastructure/store/auth.store';
+import { useDependencies } from '@/shared/context/dependencies.context';
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -8,7 +8,8 @@ interface AuthGuardProps {
 }
 
 export const AuthGuard: React.FC<AuthGuardProps> = ({ children, requireAdmin = false }) => {
-  const user = useAuthStore(s => s.user);
+  const { auth } = useDependencies();
+  const { user } = auth.useAuthStore();
   const location = useLocation();
 
   if (!user) {

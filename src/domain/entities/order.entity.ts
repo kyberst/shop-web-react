@@ -1,15 +1,8 @@
-import { DomainError } from '../errors/domain.error';
+import { DomainError } from '@/domain/errors/domain.error';
 import { OrderStatus } from '@/shared/enums/orders/order-status.enum';
+import { OrderItem } from './order-item.entity';
 
 export const MAX_TOTAL_AMOUNT = 100000;
-
-export interface OrderItem {
-  id?: string;
-  name: string;
-  price: number;
-  quantity: number;
-  imageUrl?: string;
-}
 
 export interface Order {
   id: string;

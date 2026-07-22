@@ -1,6 +1,6 @@
 import { AuthRepository } from '@/domain/repositories/auth.repository';
-import { AuthUserResponseDto as AuthUser } from '@/application/dtos/response/auth/auth-user.response.dto';
-import { LoginRequestDto } from '@/application/dtos/request/auth/login.request.dto';
+import { User } from '@/domain/entities/user.entity';
+import { UserRole } from '@/domain/enums/user-role.enum';
 
 /**
  * Use case to handle User Login (Application Layer)
@@ -8,16 +8,16 @@ import { LoginRequestDto } from '@/application/dtos/request/auth/login.request.d
 export class LoginUseCase {
   constructor(private loginRepository: AuthRepository) {}
 
-  async execute(email: string, password: string): Promise<AuthUser> {
+  async execute(email: string, password: string): Promise<User> {
         
     const session = await this.loginRepository.login(email, password);
     
-    return {
-      id: session.user.id,
-      email: session.user.email,
-      name: session.user.name,
-      role: session.user.role,
-      token: session.token
-    };
+    return new User(
+      session.user.id,
+      session.user.email,
+      session.user.name,
+      session.user.role as UserRole,
+      session.token
+    );
   }
 }

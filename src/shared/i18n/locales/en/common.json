@@ -150,5 +150,10 @@
     "copied": "Copied!",
     "showDetails": "Show technical details",
     "hideDetails": "Hide technical details"
+  },
+  "aiChat": {
+    "errorProcessing": "Sorry, there was an error processing your message. Please try again.",
+    "inputPlaceholder": "Ask me anything...",
+    "welcomeMessage": "Hello! How can I help you today?"
   }
 }

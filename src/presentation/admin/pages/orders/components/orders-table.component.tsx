@@ -1,14 +1,15 @@
 import React from 'react';
+import { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { Eye } from 'lucide-react';
-import { OrderResponseDto as Order } from '@/application/dtos/response/orders/order.response.dto';
-import { AuthUserResponseDto as AuthUser } from '@/application/dtos/response/auth/auth-user.response.dto';
-import { getStatusIcon } from '../logic/status-utils';
+import { Order } from '@/domain/entities/order.entity';
+import { AuthUser } from '@/shared/types/auth.types';
+import { getStatusIcon } from '@/presentation/admin/pages/orders/logic/status-utils';
 import { formatCurrency } from '@/shared/utils/formatters/format-currency';
 import { formatDate } from '@/shared/utils/formatters/format-date';
 
 interface OrdersTableProps {
-  t: (key: string, options?: any) => string;
+  t: TFunction;
   user: AuthUser | null;
   filteredOrders: Order[];
   handleStatusChange: (id: string, status: string) => void;

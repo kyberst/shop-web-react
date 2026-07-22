@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Shield, CheckCircle, Sparkles, ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { APP_CONSTANTS } from '@/shared/constants/app.constants';
 
 interface Slide {
   id: number;
@@ -32,7 +33,7 @@ export const Carousel: React.FC<{ onCtaClick?: (slideId: number) => void }> = ({
       tagline: t('store.carousel.slide1.tagline', { defaultValue: 'Trade Assurance Covered Worldwide' }),
       ctaText: t('store.carousel.slide1.ctaText', { defaultValue: 'Source Mega Deals' }),
       overlayGradient: 'from-orange-950/95 via-orange-900/85 to-transparent',
-      bgImage: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1200&auto=format&fit=crop',
+      bgImage: APP_CONSTANTS.IMAGES.DEFAULT_CATEGORY,
       accentIcon: <Shield className="w-20 h-20 text-orange-400/20 animate-pulse" />,
     },
     {
@@ -44,7 +45,7 @@ export const Carousel: React.FC<{ onCtaClick?: (slideId: number) => void }> = ({
       tagline: t('store.carousel.slide2.tagline', { defaultValue: '100% Inspected & Audited Facilities' }),
       ctaText: t('store.carousel.slide2.ctaText', { defaultValue: 'View Suppliers' }),
       overlayGradient: 'from-blue-950/95 via-slate-900/85 to-transparent',
-      bgImage: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1200&auto=format&fit=crop',
+      bgImage: APP_CONSTANTS.IMAGES.DEFAULT_PRODUCT,
       accentIcon: <CheckCircle className="w-20 h-20 text-blue-400/20 animate-pulse" />,
     },
     {
@@ -56,7 +57,7 @@ export const Carousel: React.FC<{ onCtaClick?: (slideId: number) => void }> = ({
       tagline: t('store.carousel.slide3.tagline', { defaultValue: 'Smart RFQ Matches in Seconds' }),
       ctaText: t('store.carousel.slide3.ctaText', { defaultValue: 'Launch Sourcing AI' }),
       overlayGradient: 'from-purple-950/95 via-fuchsia-950/85 to-transparent',
-      bgImage: 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1200&auto=format&fit=crop',
+      bgImage: APP_CONSTANTS.IMAGES.AI_ASSISTANT,
       accentIcon: <Sparkles className="w-20 h-20 text-purple-400/20 animate-pulse" />,
     },
   ];

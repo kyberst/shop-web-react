@@ -17,6 +17,7 @@ import { AboutUsPage } from '@/presentation/store/pages/about-us/index';
 import { PrivacyPage } from '@/presentation/store/pages/privacy/index';
 import { AuthGuard } from './guards/auth.guard';
 import { RoleGuard } from './guards/role.guard';
+import { UserRole } from '@/domain/enums/user-role.enum';
 
 export const routes: RouteObject[] = [
   { path: '/', element: <ProductsPage /> },
@@ -39,7 +40,7 @@ export const routes: RouteObject[] = [
     path: '/admin', 
     element: (
       <AuthGuard>
-        <RoleGuard allowedRoles={['admin', 'sales']}>
+        <RoleGuard allowedRoles={[UserRole.ADMIN, UserRole.SALES]}>
           <AdminDashboardPage />
         </RoleGuard>
       </AuthGuard>
@@ -49,7 +50,7 @@ export const routes: RouteObject[] = [
     path: '/admin/products', 
     element: (
       <AuthGuard>
-        <RoleGuard allowedRoles={['admin', 'sales']}>
+        <RoleGuard allowedRoles={[UserRole.ADMIN, UserRole.SALES]}>
           <AdminProductsPage />
         </RoleGuard>
       </AuthGuard>
@@ -59,7 +60,7 @@ export const routes: RouteObject[] = [
     path: '/admin/categories', 
     element: (
       <AuthGuard>
-        <RoleGuard allowedRoles={['admin', 'sales']}>
+        <RoleGuard allowedRoles={[UserRole.ADMIN, UserRole.SALES]}>
           <AdminCategoriesPage />
         </RoleGuard>
       </AuthGuard>
@@ -69,7 +70,7 @@ export const routes: RouteObject[] = [
     path: '/admin/orders', 
     element: (
       <AuthGuard>
-        <RoleGuard allowedRoles={['admin', 'sales', 'user']}>
+        <RoleGuard allowedRoles={[UserRole.ADMIN, UserRole.SALES, UserRole.USER]}>
           <AdminOrdersPage />
         </RoleGuard>
       </AuthGuard>
@@ -79,7 +80,7 @@ export const routes: RouteObject[] = [
     path: '/admin/ai-assistant', 
     element: (
       <AuthGuard>
-        <RoleGuard allowedRoles={['admin', 'sales']}>
+        <RoleGuard allowedRoles={[UserRole.ADMIN, UserRole.SALES]}>
           <AdminAiAssistantPage />
         </RoleGuard>
       </AuthGuard>
@@ -89,7 +90,7 @@ export const routes: RouteObject[] = [
     path: '/admin/users', 
     element: (
       <AuthGuard>
-        <RoleGuard allowedRoles={['admin']}>
+        <RoleGuard allowedRoles={[UserRole.ADMIN]}>
           <AdminUsersPage />
         </RoleGuard>
       </AuthGuard>

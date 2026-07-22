@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { apiClient } from '@/shared/http/api-client';
-import { useToastStore } from '../../infrastructure/store/toast.store';
+import { useToastStoreRaw } from '@/infrastructure/store/toast.store';
 
 vi.mock('../../infrastructure/store/toast.store', () => ({
   useToastStore: {
@@ -53,7 +53,7 @@ describe('apiClient', () => {
 
   it('should throw an error and show toast on failure', async () => {
     const mockAddToast = vi.fn();
-    (useToastStore.getState as any).mockReturnValue({ addToast: mockAddToast });
+    (useToastStoreRaw.getState as any).mockReturnValue({ addToast: mockAddToast });
 
     const mockResponse = {
       ok: false,
@@ -69,7 +69,7 @@ describe('apiClient', () => {
 
   it('should not show toast on failure if silent is true', async () => {
     const mockAddToast = vi.fn();
-    (useToastStore.getState as any).mockReturnValue({ addToast: mockAddToast });
+    (useToastStoreRaw.getState as any).mockReturnValue({ addToast: mockAddToast });
 
     const mockResponse = {
       ok: false,

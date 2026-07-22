@@ -1,6 +1,6 @@
 import { ProductEntity } from '@/domain/entities/product.entity';
 import { PaginatedData } from '@/domain/entities/pagination.entity';
-import { ProductQuery } from '../types/product-query';
+import { ProductQuery } from '@/domain/types/product-query';
 
 export abstract class ProductRepository {
   abstract getAll(options?: ProductQuery): Promise<PaginatedData<ProductEntity>>;

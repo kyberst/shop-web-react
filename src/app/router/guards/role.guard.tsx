@@ -1,14 +1,16 @@
 import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { useAuthStore } from '@/infrastructure/store/auth.store';
+import { useDependencies } from '@/shared/context/dependencies.context';
+import { UserRole } from '@/domain/enums/user-role.enum';
 
 interface RoleGuardProps {
   children: React.ReactNode;
-  allowedRoles: string[];
+  allowedRoles: UserRole[];
 }
 
 export const RoleGuard: React.FC<RoleGuardProps> = ({ children, allowedRoles }) => {
-  const { user } = useAuthStore();
+  const { auth } = useDependencies();
+  const { user } = auth.useAuthStore();
   const location = useLocation();
 
   if (!user || !user.role || !allowedRoles.includes(user.role)) {
@@ -16,7 +18,7 @@ export const RoleGuard: React.FC<RoleGuardProps> = ({ children, allowedRoles }) 
     return <Navigate to="/" replace />;
   }
 
-  if (user.role === 'sales') {
+  if (user.role === UserRole.SALES) {
     let salesMenus = ['/admin', '/admin/products', '/admin/categories', '/admin/orders', '/admin/ai-assistant'];
     try {
       const stored = localStorage.getItem('sales_allowed_menus');

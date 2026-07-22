@@ -1,17 +1,21 @@
 import { OrderRepository } from '@/domain/repositories/order.repository';
-import { FindAllOrdersRequestDto } from '@/application/dtos/request/orders/find-all-orders.request.dto';
+import { OrderQuery } from '@/domain/types/order-query';
 import { OrderEntity } from '@/domain/entities/order.entity';
 import { PaginatedData } from '@/domain/entities/pagination.entity';
-import { getAllOrders } from '@/infrastructure/methods/orders/get-all';
-import { updateOrderStatus } from '@/infrastructure/methods/orders/update-status';
-import { OrderMapper } from '@/infrastructure/mappers/order.mapper';
+import { OrderMapper, ApiOrderDto } from '@/infrastructure/mappers/order.mapper';
+import { OrderCreationParams } from '@/domain/types/order-creation.params';
+import { IHttpClient } from '@/shared/interfaces/core/http-client.interface';
+import { buildQueryString } from '@/infrastructure/utils/build-query-string';
 
 /**
- * Implementation of Order Repository using modular API functions
+ * Implementation of Order Repository
  */
 export class ApiOrderRepository implements OrderRepository {
-  async getAll(options?: FindAllOrdersRequestDto): Promise<PaginatedData<OrderEntity>> {
-    const rawData = await getAllOrders(options);
+  constructor(private httpClient: IHttpClient) {}
+
+  async getAll(options?: OrderQuery): Promise<PaginatedData<OrderEntity>> {
+    const qStr = buildQueryString(options);
+    const rawData = await this.httpClient.get<PaginatedData<ApiOrderDto>>(`/api/orders${qStr}`);
     return {
       items: OrderMapper.toDomainList(rawData.items),
       total: rawData.total,
@@ -21,7 +25,13 @@ export class ApiOrderRepository implements OrderRepository {
   }
 
   async updateStatus(id: string, status: string): Promise<void> {
-    await updateOrderStatus(id, status);
+    await this.httpClient.patch(`/api/orders/${id}/status`, { status });
+  }
+
+  async createAdminOrder(orderData: OrderCreationParams): Promise<OrderEntity> {
+    const rawData = await this.httpClient.post<ApiOrderDto>('/api/orders/admin', orderData);
+    return OrderMapper.toDomain(rawData);
   }
 }
+
 

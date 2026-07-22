@@ -50,8 +50,9 @@ export const ProductRow: React.FC<ProductRowProps> = ({
         </span>
       </td>
       <td className="px-6 py-4 text-right">
-        <div className="flex items-center justify-end gap-1.5">
+        <div className="flex items-center justify-end gap-1.5" id={`product-actions-${product.id}`}>
           <button 
+            id={`toggle-active-${product.id}`}
             onClick={() => onToggleActive(product)} 
             disabled={isReadOnly}
             title={isReadOnly ? t('admin.products.actions.restricted') : (product.isActive ? t('admin.products.actions.deactivate') : t('admin.products.actions.activate'))} 
@@ -60,6 +61,7 @@ export const ProductRow: React.FC<ProductRowProps> = ({
             <Power size={16} />
           </button>
           <button 
+            id={`edit-product-${product.id}`}
             onClick={() => onEditClick(product)} 
             disabled={isReadOnly}
             title={isReadOnly ? t('admin.products.actions.restricted') : t('admin.products.actions.edit')}
@@ -68,6 +70,7 @@ export const ProductRow: React.FC<ProductRowProps> = ({
             <Edit2 size={16} />
           </button>
           <button 
+            id={`delete-product-${product.id}`}
             onClick={() => onDeleteClick(product)} 
             disabled={isReadOnly}
             title={isReadOnly ? t('admin.products.actions.restricted') : t('admin.products.actions.delete')}

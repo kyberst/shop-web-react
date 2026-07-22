@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { OrderState } from '@/domain/entities/order-state';
 
-export const useOrderStore = create<OrderState>((set) => ({
+import { UseOrderStore } from '@/shared/interfaces/store/use-order-store.interface';
+
+export const useOrderStoreRaw = create<OrderState>((set) => ({
   orders: [],
   isLoading: false,
 
@@ -20,3 +22,4 @@ export const useOrderStore = create<OrderState>((set) => ({
     orders: state.orders.map((o) => (o.id === id ? { ...o, status } : o)),
   })),
 }));
+export const useOrderStore: UseOrderStore = () => useOrderStoreRaw();

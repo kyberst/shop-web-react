@@ -1,4 +1,4 @@
-import { Session } from '../entities/session.entity';
+import { Session } from '@/domain/entities/session.entity';
 
 export abstract class AuthRepository {
   abstract login(email: string, password: string): Promise<Session>;

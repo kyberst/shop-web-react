@@ -1,4 +1,5 @@
 import { ErrorObject } from 'ajv';
+import { TFunction } from 'i18next';
 
 export function parseAjvErrors(errors: ErrorObject[] | null | undefined): Record<string, string> {
   if (!errors) return {};
@@ -15,7 +16,7 @@ export function parseAjvErrors(errors: ErrorObject[] | null | undefined): Record
 
 export function formatValidationErrors(
     errors: ErrorObject[], 
-    t: (key: string, options?: any) => any, 
+    t: TFunction, 
     messageKeyPrefix: string
 ): Record<string, string> {
   const result: Record<string, string> = {};

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { GetProductsUseCase } from '../../../application/use-cases/products/get-products.use-case';
+import { GetProductsUseCase } from '@/application/use-cases/products/get-products.use-case';
 import { ProductRepository } from '@/domain/repositories/product.repository';
 import { mockProductsList } from '../../../../../tests/fixtures/product.fixture';
 import { mockPaginatedData } from '../../../../../tests/fixtures/pagination.fixture';

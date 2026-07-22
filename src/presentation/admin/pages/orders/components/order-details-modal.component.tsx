@@ -1,4 +1,5 @@
 import React from 'react';
+import { TFunction } from 'i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { X } from 'lucide-react';
 import { OrderResponseDto as Order } from '@/application/dtos/response/orders/order.response.dto';
@@ -7,7 +8,7 @@ import { formatCurrency } from '@/shared/utils/formatters/format-currency';
 import { formatDate } from '@/shared/utils/formatters/format-date';
 
 interface OrderDetailsModalProps {
-  t: (key: string, options?: any) => string;
+  t: TFunction;
   selectedOrder: Order | null;
   setSelectedOrder: (order: Order | null) => void;
 }

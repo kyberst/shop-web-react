@@ -1,0 +1,246 @@
+{
+  "cart": {
+    "title": "Carrito de Compras ({{count}})",
+    "empty": "Tu carrito está vacío",
+    "emptySubtitle": "Parece que aún no has añadido productos a tu carrito.",
+    "startSourcing": "Empezar a Comprar",
+    "table": {
+      "productDetails": "Detalles del Producto",
+      "unitPrice": "Precio Unitario",
+      "quantity": "Cantidad",
+      "total": "Total",
+      "remove": "Eliminar",
+      "subtotal": "Subtotal"
+    },
+    "summary": {
+      "title": "Resumen del Pedido",
+      "subtotal": "Resumen del Pedido",
+      "shipping": "Envío",
+      "negotiated": "A negociar",
+      "total": "Total",
+      "excludingShipping": "Excluyendo envío",
+      "startOrder": "Iniciar Pedido"
+    },
+    "protection": "Las transacciones son seguras y tus compras están protegidas por Trade Assurance.",
+    "messages": {
+      "moqRequired": "\"{{name}}\" requiere una cantidad mínima de pedido (MOQ) de {{moq}} unidades. Haz clic en \"Eliminar\" para borrar.",
+      "maxQuantity": "La cantidad máxima permitida es de 10,000 unidades.",
+      "itemRemoved": "{{name}} eliminado del carrito"
+    }
+  },
+  "productDetail": {
+    "back": "Volver a productos",
+    "notFound": "Producto No Encontrado",
+    "addedToCart": "añadido al carrito!",
+    "addedToCartWithName": "{{name}} añadido al carrito!",
+    "maxLimitExceeded": "El límite máximo de pedido es de 10,000 unidades",
+    "minLimitRequired": "Se requiere una cantidad mínima de pedido de {{min}}",
+    "buyNow": "Comprar Ahora",
+    "addToCart": "Añadir al Carrito",
+    "quantity": "Cantidad",
+    "moq": "MOQ: {{count}} unidades",
+    "reviews": "Reseñas",
+    "inStock": "En Stock",
+    "wholesalePrice": "Precio al por Mayor",
+    "dispatchInfo": "Envío est.: 3-5 días • Logística de depósito seguro",
+    "pieces": "Piezas",
+    "minOrder": "(Pedido mín.: {{count}} {{unit}})",
+    "piece": "pieza",
+    "pieces_plural": "piezas",
+    "guarantees": {
+      "tradeAssurance": {
+        "title": "Garantía Comercial",
+        "desc": "Protección de depósito que cubre envío y calidad."
+      },
+      "verifiedSupplier": {
+        "title": "Proveedor Verificado",
+        "desc": "Estándares de instalaciones inspeccionados y verificados."
+      },
+      "qualityStandard": {
+        "title": "Estándar de Calidad",
+        "desc": "Certificado bajo términos regulatorios internacionales."
+      }
+    },
+    "tabs": {
+      "details": "Detalles",
+      "specifications": "Especificaciones",
+      "reviews": "Reseñas"
+    },
+    "accordion": {
+      "overview": "Descripción General del Producto",
+      "sourcingInfo": "Obtenido directamente de nuestra instalación global certificada, este {{name}} se fabrica bajo rigurosos estándares ISO utilizando piezas de primera calidad. Muy recomendado para compras al por mayor, integración comercial o operaciones de distribución minorista.",
+      "specifications": "Especificaciones",
+      "category": "Categoría",
+      "modelIdentifier": "Identificador de Modelo",
+      "leadTime": "Tiempo de Entrega",
+      "leadTimeValue": "5 - 10 días laborables",
+      "certification": "Certificación",
+      "certificationValue": "CE, RoHS, Cumplimiento Global FCC",
+      "origin": "Ubicación de Origen",
+      "port": "Puerto de {{location}}",
+      "feedback": "Comentarios de Adquisición",
+      "roles": {
+        "importManager": "Gerente de Importaciones • Estados Unidos",
+        "opsDirector": "Director de Operaciones • Alemania"
+      },
+      "reviewTexts": {
+        "review1": "Calidad de material excepcional y embalado de forma segura para el tránsito marítimo. Nuestro asesor logístico confirmó que el despacho de aduanas fue sencillo. Aumentaremos el pedido a 500 unidades el próximo trimestre.",
+        "review2": "Sólidas tolerancias de construcción. El coordinador de ventas, muy receptivo, ayudó a organizar configuraciones de etiquetado personalizado. Muy profesional."
+      }
+    }
+  },
+  "products": {
+    "myMarkets": "Mis Mercados",
+    "filters": "Filtros",
+    "supplierTypes": "Tipos de Proveedor",
+    "tradeAssurance": "Garantía Comercial",
+    "verifiedSupplier": "Proveedor Verificado",
+    "price": "Precio",
+    "min": "Mín",
+    "max": "Máx",
+    "ok": "OK",
+    "globalSources": "Fuentes Globales",
+    "products": "Productos",
+    "items": "artículos",
+    "sortBy": "Ordenar por",
+    "bestMatch": "Mejor Coincidencia",
+    "priceLowHigh": "Precio: Menor a Mayor",
+    "priceHighLow": "Precio: Mayor a Menor",
+    "loading": "Cargando...",
+    "loadMore": "Cargar Más",
+    "noResults": "No se encontraron resultados al por mayor",
+    "noResultsDesc": "Intenta ampliar tu rango de precios o desactivar los filtros de Garantía Comercial o Proveedor Verificado.",
+    "noProductsFound": "No se encontraron productos",
+    "tryAdjustingFilters": "Intenta ajustar tus filtros",
+    "resetPrice": "Restablecer precio"
+  },
+  "store": {
+    "categories": {
+      "title": "Comprar por Categoría",
+      "subtitle": "Selección Industrial Premium",
+      "allItems": "Todos los artículos"
+    },
+    "exclusiveOffers": "Ofertas Exclusivas",
+    "slides": {
+      "tech": {
+        "title": "Soluciones Tecnológicas Inteligentes",
+        "subtitle": "Componentes de alto rendimiento para operaciones a escala industrial",
+        "cta": "Explorar Tecnología"
+      },
+      "furniture": {
+        "title": "Espacios de Trabajo Modernos",
+        "subtitle": "Diseños ergonómicos para máxima productividad y comodidad",
+        "cta": "Ver Muebles"
+      },
+      "logistics": {
+        "title": "Logística Industrial",
+        "subtitle": "Equipos de servicio pesado para la excelencia en la fabricación global",
+        "cta": "Empezar a Abastecerse"
+      }
+    },
+    "carousel": {
+      "slide1": {
+        "badge": "OFERTA POR TIEMPO LIMITADO",
+        "title": "Mega Festival de Abastecimiento 2026",
+        "subtitle": "Obtén hasta un 70% de descuento comprando directamente a fabricantes verificados. Pagos seguros y garantía comercial en todos los pedidos.",
+        "tagline": "Garantía Comercial Cubierta en Todo el Mundo",
+        "ctaText": "Buscar Mega Ofertas"
+      },
+      "slide2": {
+        "badge": "RED VERIFICADA",
+        "title": "Directamente de Fábricas Premium",
+        "subtitle": "Asóciate con proveedores de primer nivel auditados por SGS y TÜV Rheinland. Inspecciona las credenciales y capacidades de la fábrica al instante.",
+        "tagline": "Instalaciones 100% Inspeccionadas y Auditadas",
+        "ctaText": "Ver Proveedores"
+      },
+      "slide3": {
+        "badge": "COMERCIO INTELIGENTE",
+        "title": "Agente de Abastecimiento con IA",
+        "subtitle": "Dile a nuestro Chat de Abastecimiento con IA exactamente lo que requiere tu negocio. Recibe coincidencia instantánea y cotizaciones personalizadas automáticas.",
+        "tagline": "Coincidencias de RFQ Inteligentes en Segundos",
+        "ctaText": "Iniciar IA de Abastecimiento"
+      }
+    },
+    "features": {
+      "tradeAssurance": {
+        "title": "Garantía Comercial",
+        "desc": "Protege tus pagos, supervisa el procesamiento de pedidos y garantiza los términos de entrega."
+      },
+      "verifiedSuppliers": {
+        "title": "Proveedores Verificados",
+        "desc": "Inspeccionados por empresas externas (SGS / TÜV Rheinland) con credenciales verificadas."
+      },
+      "aiSourcing": {
+        "title": "Coincidencia de IA",
+        "desc": "Adapta instantáneamente los requisitos de tu negocio con cotizaciones de productos de primer nivel."
+      }
+    }
+  },
+  "checkout": {
+    "title": "Pago Seguro",
+    "totalAmount": "Monto Total",
+    "securingGateway": "Asegurando la pasarela de pago...",
+    "form": {
+      "processing": "Procesando...",
+      "payNow": "Pagar Ahora"
+    },
+    "messages": {
+      "errorOccurred": "Ocurrió un error.",
+      "paymentFailed": "El pago falló",
+      "paymentSuccess": "¡Pago exitoso! Tu pedido ha sido realizado."
+    }
+  },
+  "about": {
+    "title": "El Comercio Global Comienza Aquí",
+    "subtitle": "Estamos comprometidos a facilitar los negocios en cualquier lugar, cerrando la brecha entre compradores globales y fabricantes de primer nivel.",
+    "feature1": {
+      "title": "Alcance Global",
+      "desc": "Conectando a millones de compradores y proveedores en todo el mundo en más de 190 países."
+    },
+    "feature2": {
+      "title": "Asociaciones de Confianza",
+      "desc": "Forjando vínculos profundos basados en identidades verificadas y el crecimiento mutuo del comercio."
+    },
+    "feature3": {
+      "title": "Comercio Seguro",
+      "desc": "Pedidos asegurados y sistemas de transacciones seguros para garantizar la tranquilidad."
+    },
+    "feature4": {
+      "title": "Nuestra Misión",
+      "desc": "Democratizar el abastecimiento global proporcionando conjuntos de herramientas digitales intuitivos y modernos."
+    },
+    "story": {
+      "title": "Nuestra Trayectoria",
+      "p1": "Establecidos con la visión de simplificar el abastecimiento B2B, nos hemos convertido en una plataforma integral donde la calidad se une a la conveniencia. Nuestros algoritmos de descubrimiento inteligente eliminan las horas de navegación repetitiva por catálogos, conectándolo directamente con fabricantes de gran reputación.",
+      "p2": "Perfeccionamos constantemente los estándares de seguridad de nuestra plataforma, introduciendo insignias de verificación avanzadas y mecanismos rigurosos de protección al comprador porque creemos que los negocios confiables se basan en la transparencia absoluta."
+    }
+  },
+  "privacy": {
+    "title": "Su Confianza es Nuestro Compromiso",
+    "lastUpdated": "Última actualización: Junio de 2026",
+    "stat1": {
+      "title": "Almacenamiento Seguro",
+      "desc": "Sus datos personales están encriptados tanto en reposo como en tránsito."
+    },
+    "stat2": {
+      "title": "Transparencia",
+      "desc": "Nunca vendemos su comportamiento de navegación ni su información personal."
+    },
+    "stat3": {
+      "title": "Cumplimiento de GDPR",
+      "desc": "Soporte completo para exportación de datos, eliminación y gestores de consentimiento."
+    },
+    "sec1": {
+      "title": "1. Información que Recopilamos",
+      "desc": "Recopilamos detalles de la cuenta (nombre, correo electrónico), direcciones de envío, historiales de compra e información del dispositivo para ofrecer una experiencia de abastecimiento personalizada y procesar transacciones de forma segura."
+    },
+    "sec2": {
+      "title": "2. Cómo Utilizamos los Datos",
+      "desc": "Utilizamos sus datos estrictamente para cumplir con los compromisos de pedidos, actualizar el seguimiento de pedidos, optimizar los algoritmos de recomendación y realizar la verificación de protección contra amenazas necesaria para salvaguardar nuestras pasarelas de pago."
+    },
+    "sec3": {
+      "title": "3. Cookies y Rastreadores",
+      "desc": "Nuestro uso de cookies se limita estrictamente a mantener las sesiones de usuario, las preferencias de idioma y el progreso del pago. Absolutamente ningún píxel de seguimiento de terceros está integrado en nuestros canales de transacciones principales."
+    }
+  }
+}

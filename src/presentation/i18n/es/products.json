@@ -1,0 +1,66 @@
+{
+  "products": {
+    "management": "Gestión de Productos",
+    "addProduct": "Agregar Producto",
+    "readOnlyMode": "Modo de Solo Lectura",
+    "readOnlyDesc": "Como representante de ventas, tienes acceso completo de visualización pero la edición, eliminación o adición de productos está restringida.",
+    "showAmount": "Mostrar",
+    "messages": {
+      "PRODUCT_NAME_DUPLICATED": "Ya existe un producto con este nombre.",
+      "PRODUCT_NOT_FOUND": "Producto no encontrado.",
+      "PRODUCT_CREATION_FAILED": "Error al crear el producto.",
+      "PRODUCT_UPDATE_FAILED": "Error al actualizar el producto.",
+      "PRODUCT_DELETION_FAILED": "Error al eliminar el producto.",
+      "PRODUCTS_FETCH_FAILED": "Error al obtener los productos."
+    },
+    "table": {
+      "product": "Producto",
+      "category": "Categoría",
+      "price": "Precio",
+      "status": "Estado",
+      "actions": "Acciones",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "noProducts": "No se encontraron productos."
+    },
+    "actions": {
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "restricted": "Acción restringida en modo lectura"
+    },
+    "modals": {
+      "activateTitle": "Activar Producto",
+      "activateMessage": "¿Estás seguro de que deseas activar \"{{name}}\"?",
+      "deactivateTitle": "Desactivar Producto",
+      "deactivateMessage": "¿Estás seguro de que deseas desactivar \"{{name}}\"? Se ocultará de la tienda."
+    },
+    "productForm": {
+      "name": "Nombre del Producto",
+      "description": "Descripción",
+      "price": "Precio",
+      "category": "Categoría",
+      "moq": "MOQ",
+      "imageUrl": "URL de Imagen",
+      "supplierName": "Nombre del Proveedor",
+      "supplierCountry": "País del Proveedor",
+      "errors": {
+        "name": {
+          "required": "El nombre es requerido",
+          "minLength": "El nombre debe tener al menos 3 caracteres"
+        },
+        "description": {
+          "required": "La descripción es requerida"
+        },
+        "price": {
+          "required": "El precio es requerido",
+          "minimum": "El precio debe ser mayor a 0"
+        },
+        "category": {
+          "required": "La categoría es requerida"
+        }
+      }
+    }
+  }
+}

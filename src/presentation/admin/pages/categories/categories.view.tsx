@@ -3,7 +3,7 @@ import { AdminLayout } from '@/presentation/admin/templates/index';
 import { motion, AnimatePresence } from 'motion/react';
 import { Plus, ShieldAlert } from 'lucide-react';
 import { CategoryFormModal } from './components/category-form-modal.component';
-import { ConfirmModal } from '../products/components/confirm-modal';
+import { ConfirmModal } from '@/presentation/admin/pages/products/components/confirm-modal';
 import { CategoryRow } from './components/category-row.component';
 import { CategoryResponseDto as Category } from '@/application/dtos/response/categories/category.response.dto';
 
@@ -14,24 +14,20 @@ import { AdminCategoriesViewProps } from './categories-view.types';
  */
 export const AdminCategoriesView: React.FC<AdminCategoriesViewProps> = ({
   t,
-  categories,
-  productCounts,
-  isReadOnly,
-  editingCategory,
-  isFormOpen,
-  setIsFormOpen,
-  categoryToDelete,
-  setCategoryToDelete,
-  categoryToToggle,
-  setCategoryToToggle,
-  handleEditClick,
-  handleAddClick,
-  handleFormSave,
-  handleToggleActive,
-  handleConfirmToggle,
-  handleDeactivateConfirm,
-  isLoading,
+  state,
+  actions,
 }) => {
+  const {
+    categories, productCounts, isReadOnly, editingCategory, isFormOpen,
+    categoryToDelete, categoryToToggle, isLoading
+  } = state;
+
+  const {
+    setIsFormOpen, setCategoryToDelete, setCategoryToToggle,
+    handleEditClick, handleAddClick, handleFormSave, handleToggleActive,
+    handleConfirmToggle, handleDeactivateConfirm
+  } = actions;
+
   return (
     <AdminLayout>
       <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="font-sans">

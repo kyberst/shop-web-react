@@ -1,3 +1,3 @@
-import { AuthUserResponseDto } from '@/application/dtos/response/auth/auth-user.response.dto';
+import { User } from '@/domain/entities/user.entity';
 
-export type AuthUser = AuthUserResponseDto;
+export type AuthUser = User;

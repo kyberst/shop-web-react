@@ -1,9 +1,10 @@
-import { AuthUserResponseDto as AuthUser } from '@/application/dtos/response/auth/auth-user.response.dto';
-import { ProductResponseDto as Product } from '@/application/dtos/response/products/product.response.dto';
-import { OrderResponseDto as Order } from '@/application/dtos/response/orders/order.response.dto';
+import { AuthUser } from '@/shared/types/auth.types';
+import { Product } from '@/domain/entities/product.entity';
+import { Order } from '@/domain/entities/order.entity';
+import { TFunction } from 'i18next';
 
 export interface AdminDashboardViewProps {
-  t: any;
+  t: TFunction;
   user: AuthUser | null;
   products: Product[];
   orders: Order[];

@@ -2,7 +2,7 @@ import React from 'react';
 import { Input } from '@/presentation/shared/atoms/input';
 import { Button } from '@/presentation/shared/atoms/button';
 import { ArrowLeft } from 'lucide-react';
-import { PasswordStrengthCard } from '../../password-strength-card.component';
+import { PasswordStrengthCard } from '@/presentation/identity/components/password-strength-card.component';
 
 import { RegisterStep2Props } from './RegisterStep2.types';
 

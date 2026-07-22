@@ -8,14 +8,22 @@ import { useDependencies } from '@/shared/context/dependencies.context';
  * Hook to manage the Admin Orders logic with backend pagination
  */
 export const useAdminOrders = () => {
-  const { getAdminOrdersUseCase: getOrdersUseCase, updateOrderStatusUseCase, useOrderStore, useAuthStore } = useDependencies();
+  const { sales, auth } = useDependencies();
+  const { 
+    getAdminOrdersUseCase: getOrdersUseCase, 
+    updateOrderStatusUseCase, 
+    useOrderStore 
+  } = sales;
+  const { useAuthStore } = auth;
   const { t } = useTranslation();
   const { orders, setOrders, updateOrderStatus: storeUpdateStatus } = useOrderStore();
-  const user = useAuthStore((s: any) => s.user);
+  const { user } = useAuthStore();
   const { isReadOnly } = usePermissions();
   const readOnly = isReadOnly();
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
 
   // Pagination states
   const [limit, setPageSize] = useState(10);
@@ -24,7 +32,7 @@ export const useAdminOrders = () => {
 
   const filteredOrders = useMemo(() => {
     if (user?.role === 'user') {
-      return orders.filter((order: any) => order.userId === user.id);
+      return orders.filter((order) => order.userId === user.id);
     }
     return orders;
   }, [orders, user]);
@@ -47,7 +55,7 @@ export const useAdminOrders = () => {
       }
     };
     fetchOrders();
-  }, [currentPage, limit, setOrders]);
+  }, [currentPage, limit, setOrders, refreshKey]);
 
   // Reset to first page when limit changes
   useEffect(() => {
@@ -73,22 +81,34 @@ export const useAdminOrders = () => {
 
   const totalPages = Math.ceil(totalItems / limit);
 
-  return {
-    t,
+  const state = {
     orders,
     user,
     selectedOrder,
-    setSelectedOrder,
-    filteredOrders: filteredOrders,
+    filteredOrders,
     totalItems,
     limit,
-    setPageSize,
     currentPage,
-    setCurrentPage,
     totalPages,
+    isLoading,
+    isCreateModalOpen,
+    isReadOnly: readOnly,
+  };
+
+  const actions = {
+    setSelectedOrder,
+    setPageSize,
+    setCurrentPage,
     getStatusColor,
     handleStatusChange,
-    isLoading,
+    setIsCreateModalOpen,
+    onOrderCreated: () => setRefreshKey(prev => prev + 1),
+  };
+
+  return {
+    t,
+    state,
+    actions
   };
 };
 

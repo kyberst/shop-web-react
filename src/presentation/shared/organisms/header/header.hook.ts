@@ -10,7 +10,10 @@ import { errorLogger } from '@/shared/errors/error-logger';
  * Hook to manage the Header logic
  */
 export const useHeader = () => {
-  const { useAuthStore, useCartStore, apiProductRepository } = useDependencies();
+  const { auth, sales, product } = useDependencies();
+  const { useAuthStore } = auth;
+  const { useCartStore } = sales;
+  const { getProductsUseCase } = product;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { logout } = useAuthStore();
   const { items } = useCartStore();
@@ -19,17 +22,17 @@ export const useHeader = () => {
   const [categoryParams] = useSearchParams();
 
   // Search input state
-  const [categoryQuery, setSearchQuery] = useState(categoryParams.get('category') || '');
+  const [categoryQuery, setSearchQuery] = useState(categoryParams.get('search') || '');
   const [suggestions, setSuggestions] = useState<Product[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [isLoadingSuggestions, setIsLoadingSuggestions] = useState(false);
 
-  // Keep state in sync with URL category parameter
+  // Keep state in sync with URL search parameter
   useEffect(() => {
-    setSearchQuery(categoryParams.get('category') || '');
+    setSearchQuery(categoryParams.get('search') || '');
   }, [categoryParams]);
 
-  // Fetch category suggestions
+  // Fetch product search suggestions
   useEffect(() => {
     const query = categoryQuery.trim();
     if (!query) {
@@ -40,8 +43,8 @@ export const useHeader = () => {
     const delayDebounceFn = setTimeout(async () => {
       setIsLoadingSuggestions(true);
       try {
-        const res = await apiProductRepository.getAll({
-          category: query,
+        const res = await getProductsUseCase.execute({
+          search: query,
           limit: 5,
           page: 1,
         });
@@ -55,7 +58,7 @@ export const useHeader = () => {
     }, 200);
 
     return () => clearTimeout(delayDebounceFn);
-  }, [categoryQuery, apiProductRepository]);
+  }, [categoryQuery, getProductsUseCase]);
 
   const {
     user,
@@ -71,7 +74,7 @@ export const useHeader = () => {
 
   const language = i18n.language;
 
-  const totalItems = items.reduce((sum: number, item: any) => sum + item.quantity, 0);
+  const totalItems = items.reduce((sum: number, item) => sum + item.quantity, 0);
 
   const toggleLanguage = () => {
     i18n.changeLanguage(language === 'en' ? 'es' : 'en');
@@ -86,7 +89,7 @@ export const useHeader = () => {
     e.preventDefault();
     setShowSuggestions(false);
     if (categoryQuery.trim()) {
-      navigate(`/?category=${encodeURIComponent(categoryQuery.trim())}`);
+      navigate(`/?search=${encodeURIComponent(categoryQuery.trim())}`);
     } else {
       navigate('/');
     }

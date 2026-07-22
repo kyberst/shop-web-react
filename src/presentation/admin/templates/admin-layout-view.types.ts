@@ -1,4 +1,5 @@
-import { AuthUserResponseDto as AuthUser } from '@/application/dtos/response/auth/auth-user.response.dto';
+import { TFunction } from 'i18next';
+import { AuthUser } from '@/shared/types/auth.types';
 
 export interface AdminLayoutViewProps {
   children: React.ReactNode;
@@ -7,7 +8,7 @@ export interface AdminLayoutViewProps {
   sidebarCollapsed: boolean;
   setSidebarCollapsed: (collapsed: boolean) => void;
   user: AuthUser | null;
-  t: any;
+  t: TFunction;
   navItems: any[];
   activePath: string;
   handleLogout: () => void;

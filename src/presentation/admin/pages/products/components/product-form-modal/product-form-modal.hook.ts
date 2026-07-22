@@ -1,14 +1,43 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { TFunction } from 'i18next';
 import { errorLogger } from '@/shared/errors/error-logger';
+import { AdminProductResponseDto as AdminProduct } from '@/application/dtos/response/products/admin-product.response.dto';
 import { ProductFormModalProps } from './product-form-modal.types';
+
+export interface UseProductFormModalReturn {
+  t: TFunction;
+  name: string;
+  setName: (val: string) => void;
+  description: string;
+  setDescription: (val: string) => void;
+  price: number;
+  setPrice: (val: number) => void;
+  category: string;
+  setCategory: (val: string) => void;
+  moq: number;
+  setMoq: (val: number) => void;
+  imageUrl: string;
+  setImageUrl: (val: string) => void;
+  supplierName: string;
+  setSupplierName: (val: string) => void;
+  supplierCountry: string;
+  setSupplierCountry: (val: string) => void;
+  isTradeAssurance: boolean;
+  setIsTradeAssurance: (val: boolean) => void;
+  isVerified: boolean;
+  setIsVerified: (val: boolean) => void;
+  errors: Record<string, string>;
+  categoryOptions: { id: string; name: string }[];
+  handleSubmit: (e: React.FormEvent) => Promise<void>;
+}
 
 export const useProductFormModal = ({
   isOpen,
   product,
   categories,
   onSave,
-}: Pick<ProductFormModalProps, 'isOpen' | 'product' | 'categories' | 'onSave'>) => {
+}: Pick<ProductFormModalProps, 'isOpen' | 'product' | 'categories' | 'onSave'>): UseProductFormModalReturn => {
   const { t } = useTranslation();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
@@ -75,11 +104,17 @@ export const useProductFormModal = ({
 
     try {
       const { id: _, ...saveData } = formData;
-      await onSave(saveData as any);
-    } catch (err: any) {
-      if (err.code === 'VALIDATION_ERROR' && err.errorDetails) {
+      await onSave(saveData as Omit<AdminProduct, 'id'>);
+    } catch (err) {
+      if (typeof err === 'object' && err !== null && 'code' in err && err.code === 'VALIDATION_ERROR' && 'errorDetails' in err && Array.isArray(err.errorDetails)) {
         const newErrors: Record<string, string> = {};
-        err.errorDetails.forEach((detail: any) => {
+        interface AjvError {
+          instancePath: string;
+          message?: string;
+          keyword: string;
+          params?: Record<string, any>;
+        }
+        (err.errorDetails as AjvError[]).forEach((detail) => {
           const field = detail.instancePath.replace('/', '') || detail.params?.missingProperty || 'form';
           // Using i18n for error messages based on keyword or field
           const messageKey = `admin.productForm.errors.${field}.${detail.keyword}`;

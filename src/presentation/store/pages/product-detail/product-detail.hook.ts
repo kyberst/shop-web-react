@@ -7,27 +7,30 @@ import { useDependencies } from '@/shared/context/dependencies.context';
 import { CartItemEntity } from '@/domain/entities/cart-item.entity';
 
 export const useProductDetail = () => {
-  const { getProductByIdUseCase, useProductStore, useCartStore, useToastStore } = useDependencies();
+  const { product: productDeps, sales, shared } = useDependencies();
+  const { getProductByIdUseCase, useProductStore } = productDeps;
+  const { useCartStore } = sales;
+  const { useToastStore } = shared;
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const addItem = useCartStore((s: any) => s.addItem);
-  const addToast = useToastStore((s: any) => s.addToast);
+  const { addItem } = useCartStore();
+  const { addToast } = useToastStore();
   const { handleError } = useError();
   
-  const products = useProductStore((s: any) => s.products);
+  const { products } = useProductStore();
   const [localProduct, setLocalProduct] = useState<Product | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const product = useMemo(() => {
-    return localProduct || products.find((p: any) => p.id === id) || null;
+    return localProduct || products.find((p) => p.id === id) || null;
   }, [products, id, localProduct]);
 
   // Fetch product if not in store
   useEffect(() => {
     const fetchProduct = async () => {
       if (!id) return;
-      if (products.find((p: any) => p.id === id)) return;
+      if (products.find((p) => p.id === id)) return;
 
       setIsLoading(true);
       try {

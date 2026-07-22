@@ -1,7 +1,9 @@
 import { create } from 'zustand';
 import { ToastState } from '@/shared/types/toast/toast-state.interface';
 
-export const useToastStore = create<ToastState>((set) => ({
+import { UseToastStore } from '@/shared/interfaces/store/use-toast-store.interface';
+
+export const useToastStoreRaw = create<ToastState>((set) => ({
   toasts: [],
   addToast: (message, type = 'info') => {
     const id = Math.random().toString(36).substring(7);
@@ -18,3 +20,4 @@ export const useToastStore = create<ToastState>((set) => ({
     toasts: state.toasts.filter((t) => t.id !== id)
   }))
 }));
+export const useToastStore: UseToastStore = () => useToastStoreRaw();

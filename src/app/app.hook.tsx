@@ -1,8 +1,9 @@
-import { useAuthStore } from '../infrastructure/store/auth.store';
+import { useDependencies } from '@/shared/context/dependencies.context';
 import { useTranslation } from 'react-i18next';
 
 export const useApp = () => {
-  const { user } = useAuthStore();
+  const { auth } = useDependencies();
+  const { user } = auth.useAuthStore();
   const { t } = useTranslation();
 
   return {

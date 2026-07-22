@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
-import { Button } from '../../../../presentation/shared/atoms/button';
+import { Button } from '@/presentation/shared/atoms/button';
 import React from 'react';
 
 describe('Button Integration', () => {

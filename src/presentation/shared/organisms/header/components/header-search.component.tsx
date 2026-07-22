@@ -1,5 +1,7 @@
 import React from 'react';
 import { Search } from 'lucide-react';
+import { ProductResponseDto as Product } from '@/application/dtos/response/products/product.response.dto';
+import { TFunction } from 'i18next';
 
 interface HeaderSearchProps {
   categoryQuery: string;
@@ -7,10 +9,10 @@ interface HeaderSearchProps {
   showSuggestions: boolean;
   setShowSuggestions: (show: boolean) => void;
   isLoadingSuggestions: boolean;
-  suggestions: any[] | null;
+  suggestions: Product[] | null;
   handleSearchSubmit: (e: React.FormEvent) => void;
   handleSuggestionClick: (id: string) => void;
-  t: any;
+  t: TFunction;
 }
 
 export const HeaderSearch: React.FC<HeaderSearchProps> = ({

@@ -5,33 +5,25 @@ import { Plus, ShieldAlert } from 'lucide-react';
 import { ProductFormModal } from './components/product-form-modal';
 import { ConfirmModal } from './components/confirm-modal';
 import { ProductRow } from './components/product-row';
+import { ProductPagination } from './components/product-pagination.view';
 import { AdminProductsViewProps } from './products-view.types';
 
 export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
   t,
-  products,
-  limit,
-  setPageSize,
-  currentPage,
-  setCurrentPage,
-  totalPages,
-  categories,
-  isReadOnly,
-  editingProduct,
-  isFormOpen,
-  setIsFormOpen,
-  productToDelete,
-  setProductToDelete,
-  productToToggle,
-  setProductToToggle,
-  handleEditClick,
-  handleAddClick,
-  handleFormSave,
-  handleToggleActive,
-  handleConfirmToggle,
-  handleConfirmDelete,
-  isLoading,
+  state,
+  actions,
 }) => {
+  const {
+    products, limit, currentPage, totalPages, categories, isReadOnly,
+    editingProduct, isFormOpen, productToDelete, productToToggle, isLoading
+  } = state;
+
+  const {
+    setPageSize, setCurrentPage, setIsFormOpen, setProductToDelete, setProductToToggle,
+    handleEditClick, handleAddClick, handleFormSave, handleToggleActive,
+    handleConfirmToggle, handleConfirmDelete
+  } = actions;
+
   return (
     <AdminLayout>
       <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="font-sans">
@@ -47,9 +39,10 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
           <div className="flex flex-wrap items-center gap-4">
             <h1 className="text-2xl font-bold text-gray-900">{t('admin.products.management')}</h1>
-            <div className="flex items-center gap-2 text-xs font-bold text-gray-600 bg-white border border-gray-200 px-3 py-1.5 rounded-xl shadow-2xs">
+            <div id="product-limit-selector" className="flex items-center gap-2 text-xs font-bold text-gray-600 bg-white border border-gray-200 px-3 py-1.5 rounded-xl shadow-2xs">
               <span>{t('admin.products.showAmount', { defaultValue: 'Show' })}:</span>
               <select
+                id="products-limit-select"
                 className="outline-none cursor-pointer text-xs font-extrabold bg-transparent"
                 value={limit}
                 onChange={(e) => setPageSize(Number(e.target.value))}
@@ -59,7 +52,11 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
             </div>
           </div>
           {!isReadOnly && (
-            <button onClick={handleAddClick} className="flex items-center gap-2 bg-[#FF6A00] text-white px-4 py-2.5 rounded-xl font-bold text-sm hover:bg-[#E55F00] transition-colors shadow-xs cursor-pointer">
+            <button 
+              id="add-product-button"
+              onClick={handleAddClick} 
+              className="flex items-center gap-2 bg-[#FF6A00] text-white px-4 py-2.5 rounded-xl font-bold text-sm hover:bg-[#E55F00] transition-colors shadow-xs cursor-pointer"
+            >
               <Plus size={18} /> {t('admin.products.addProduct')}
             </button>
           )}
@@ -97,25 +94,12 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
           </div>
           {products.length === 0 && <div className="text-center py-12 text-gray-500 font-semibold">{t('admin.products.table.noProducts')}</div>}
 
-          {totalPages > 1 && (
-            <div className="flex justify-between items-center bg-gray-50 px-6 py-4 border-t border-gray-200 text-xs font-bold text-gray-600">
-              <button
-                onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                disabled={currentPage === 1}
-                className="px-4 py-2 bg-white hover:bg-gray-100 border border-gray-200 rounded-lg disabled:opacity-50 transition-colors cursor-pointer"
-              >
-                {t('common.prev', { defaultValue: 'Previous' })}
-              </button>
-              <span>{t('common.pageOf', { defaultValue: 'Page {{current}} of {{total}}', current: currentPage, total: totalPages })}</span>
-              <button
-                onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                disabled={currentPage === totalPages}
-                className="px-4 py-2 bg-white hover:bg-gray-100 border border-gray-200 rounded-lg disabled:opacity-50 transition-colors cursor-pointer"
-              >
-                {t('common.next', { defaultValue: 'Next' })}
-              </button>
-            </div>
-          )}
+          <ProductPagination
+            t={t}
+            currentPage={currentPage}
+            setCurrentPage={setCurrentPage}
+            totalPages={totalPages}
+          />
         </div>
       </motion.div>
 

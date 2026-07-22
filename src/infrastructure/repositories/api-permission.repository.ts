@@ -1,11 +1,14 @@
 import { PermissionRepository } from '@/domain/repositories/permission.repository';
 import { RolePermission } from '@/domain/entities/role-permission.entity';
-import { findAllPermissions } from '@/infrastructure/methods/permissions/find-all';
-import { updatePermissions } from '@/infrastructure/methods/permissions/update';
+import { IHttpClient } from '@/shared/interfaces/core/http-client.interface';
+import { PermissionMapper, ApiPermissionDto } from '@/infrastructure/mappers/permission.mapper';
 
 export class ApiPermissionRepository implements PermissionRepository {
+  constructor(private httpClient: IHttpClient) {}
+
   async findAll(): Promise<RolePermission[]> {
-    return await findAllPermissions();
+    const dtos = await this.httpClient.get<ApiPermissionDto[]>('/api/role-permissions');
+    return PermissionMapper.toDomainList(dtos);
   }
 
   async update(role: string, permissions: Partial<RolePermission>[]): Promise<void> {
@@ -15,6 +18,6 @@ export class ApiPermissionRepository implements PermissionRepository {
       canEdit: p.canEdit!,
       canDelete: p.canDelete!
     }));
-    await updatePermissions({ role, permissions: dtoPermissions });
+    await this.httpClient.patch<void>('/api/role-permissions', { role, permissions: dtoPermissions });
   }
 }

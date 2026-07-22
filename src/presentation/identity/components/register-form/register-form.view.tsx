@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { StepIndicator } from '../step-indicator.component';
+import { StepIndicator } from '@/presentation/identity/components/step-indicator.component';
 import { RegisterStep1 } from './steps/RegisterStep1';
 import { RegisterStep2 } from './steps/RegisterStep2';
 import { RegisterStep3 } from './steps/RegisterStep3';

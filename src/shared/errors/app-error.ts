@@ -3,7 +3,7 @@ export class AppError extends Error {
     public message: string,
     public code: string,
     public resultType?: string,
-    public errorDetails?: any
+    public errorDetails?: unknown
   ) {
     super(message);
     this.name = 'AppError';

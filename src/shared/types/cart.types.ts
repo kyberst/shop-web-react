@@ -1,4 +1,4 @@
-import { ProductResponseDto as Product } from '@/application/dtos/response/products/product.response.dto';
+import { Product } from '@/domain/entities/product.entity';
 
 export interface CartItem extends Product {
   quantity: number;

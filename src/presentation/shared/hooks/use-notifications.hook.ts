@@ -7,7 +7,9 @@ import { useDependencies } from '@/shared/context/dependencies.context';
  * Hook to manage notifications logic
  */
 export const useNotifications = () => {
-  const { useAuthStore, useOrderStore, getOrdersUseCase } = useDependencies();
+  const { auth, sales } = useDependencies();
+  const { useAuthStore } = auth;
+  const { useOrderStore, getOrdersUseCase } = sales;
   const { user } = useAuthStore();
   const { orders, setOrders, addOrder, updateOrder } = useOrderStore();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -78,16 +80,16 @@ export const useNotifications = () => {
     if (user.role === 'admin' || user.role === 'sales') {
       return orders;
     } else {
-      return orders.filter((o: any) => o.customerEmail === user.email || o.userId === user.id);
+      return orders.filter((o) => o.customerEmail === user.email || o.userId === user.id);
     }
   }, [orders, user]);
 
   const unreadCount = useMemo(() => {
-    return notifications.filter((n: any) => !readNotifications.includes(n.id)).length;
+    return notifications.filter((n) => !readNotifications.includes(n.id)).length;
   }, [notifications, readNotifications]);
 
   const markAllAsRead = () => {
-    const ids = notifications.map((n: any) => n.id);
+    const ids = notifications.map((n) => n.id);
     setReadNotifications(ids);
     localStorage.setItem('read_notifications', JSON.stringify(ids));
   };

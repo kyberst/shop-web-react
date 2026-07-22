@@ -1,3 +1,4 @@
+import { ErrorObject } from 'ajv';
 import { ValidatorService } from '@/shared/validation/validator.service';
 import { formatValidationErrors } from '@/shared/validation/error-parser';
 import { loginSchema } from '@/application/validation/schemas/login.schema';
@@ -11,15 +12,17 @@ import { useDependencies } from '@/shared/context/dependencies.context';
  * Logic hook for the LoginForm component
  */
 export const useLoginForm = () => {
-  const { useAuthStore, useToastStore, loginUseCase } = useDependencies();
+  const { auth, shared } = useDependencies();
+  const { useAuthStore, loginUseCase } = auth;
+  const { useToastStore } = shared;
   const [step, setStep] = useState(1);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const setAuth = useAuthStore((s: any) => s.setAuth);
-  const addToast = useToastStore((s: any) => s.addToast);
+  const { setAuth } = useAuthStore();
+  const { addToast } = useToastStore();
   const { handleError } = useError();
   const { t } = useTranslation();
 
@@ -45,9 +48,9 @@ export const useLoginForm = () => {
       
       setAuth(user, user.token || '');
       addToast(t('auth.messages.AUTH_SUCCESS_LOGIN'), 'success');
-    } catch (err: any) {
-      if (err.code === 'VALIDATION_ERROR' && err.errorDetails) {
-        const newErrors = formatValidationErrors(err.errorDetails, t, 'auth.login.errors');
+    } catch (err) {
+      if (typeof err === 'object' && err !== null && 'code' in err && err.code === 'VALIDATION_ERROR' && 'errorDetails' in err && Array.isArray(err.errorDetails)) {
+        const newErrors = formatValidationErrors(err.errorDetails as ErrorObject[], t, 'auth.login.errors');
         setErrors(newErrors);
         if (newErrors.email && !newErrors.password) {
            setStep(1);

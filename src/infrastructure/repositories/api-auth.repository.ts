@@ -1,30 +1,37 @@
 import { AuthRepository } from '@/domain/repositories/auth.repository';
 import { Session } from '@/domain/entities/session.entity';
-import { login } from '@/infrastructure/methods/auth/login';
-import { register } from '@/infrastructure/methods/auth/register';
-import { logout } from '@/infrastructure/methods/auth/logout';
-import { forgotPassword } from '@/infrastructure/methods/auth/forgot-password';
-import { AuthMapper } from '../mappers/auth.mapper';
+import { AuthMapper, ApiAuthUser } from '@/infrastructure/mappers/auth.mapper';
+import { IHttpClient } from '@/shared/interfaces/core/http-client.interface';
+
+export interface ApiAuthResponse {
+  user: ApiAuthUser;
+  token: string;
+}
 
 /**
- * Implementation of the Auth Repository using modular API functions
+ * Implementation of the Auth Repository
  */
 export class ApiAuthRepository implements AuthRepository {
+  constructor(private httpClient: IHttpClient) {}
+
   async login(email: string, password: string): Promise<Session> {
-    const dto = await login(email, password);
-    return AuthMapper.toDomain(dto);
+    const payload = { email, password };
+    const data = await this.httpClient.post<ApiAuthResponse>('/api/auth/login', payload);
+    return AuthMapper.toDomain(data.user, data.token);
   }
 
   async register(email: string, password: string, name: string): Promise<Session> {
-    const dto = await register(email, password, name);
-    return AuthMapper.toDomain(dto);
+    const payload = { email, password, name };
+    const data = await this.httpClient.post<ApiAuthResponse>('/api/auth/register', payload);
+    return AuthMapper.toDomain(data.user, data.token);
   }
 
   async logout(): Promise<void> {
-    await logout();
+    // Client-side only logout
   }
 
   async forgotPassword(email: string, newPassword?: string): Promise<void> {
-    await forgotPassword(email, newPassword);
+    const payload = { email, newPassword };
+    await this.httpClient.post<void>('/api/auth/forgot-password', payload);
   }
 }
