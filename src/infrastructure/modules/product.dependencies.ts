@@ -1,5 +1,5 @@
 import { ProductDependencies } from '@/shared/interfaces/dependencies/product-dependencies.interface';
-import { useProductStore } from '@/infrastructure/store/product.store';
+import { productStoreHooks } from '@/infrastructure/store/product.store';
 import { ApiProductRepository } from '@/infrastructure/repositories/api-product.repository';
 import { ApiCategoryRepository } from '@/infrastructure/repositories/api-category.repository';
 import { apiClient } from '@/shared/http/api-client';
@@ -12,7 +12,7 @@ import { DeleteProductUseCase } from '@/application/use-cases/products/delete-pr
 import { GetAdminCategoriesUseCase } from '@/application/use-cases/categories/get-admin-categories.use-case';
 import { SaveCategoryUseCase } from '@/application/use-cases/categories/save-category.use-case';
 import { DeleteCategoryUseCase } from '@/application/use-cases/categories/delete-category.use-case';
-import { eventBus } from '@/core/cqrs/event/event-bus';
+import { eventBus } from '@/shared/core/cqrs/event';
 
 const productRepo = new ApiProductRepository(apiClient);
 const categoryRepo = new ApiCategoryRepository(apiClient);
@@ -29,7 +29,7 @@ const saveCategoryUseCase = new SaveCategoryUseCase(categoryRepo, eventBus);
 const deleteCategoryUseCase = new DeleteCategoryUseCase(categoryRepo, eventBus);
 
 export const productDependencies: ProductDependencies = {
-  useProductStore,
+  productStore: productStoreHooks,
   getProductsUseCase,
   getAdminProductsUseCase,
   getProductByIdUseCase,

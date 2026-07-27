@@ -1,12 +1,12 @@
 import React from 'react';
 import { TFunction } from 'i18next';
-import { UserEntity } from '@/domain/entities/user.entity';
+import { UserResponseDto } from '@/application/dtos/response/users/user.response.dto';
 import { UserRole } from '@/domain/enums/user-role.enum';
 
 interface UserListTableProps {
   t: TFunction;
   isReadOnly: boolean;
-  users: UserEntity[];
+  users: UserResponseDto[];
   isLoading: boolean;
   handleRoleChange: (userId: string, newRole: UserRole) => void;
 }

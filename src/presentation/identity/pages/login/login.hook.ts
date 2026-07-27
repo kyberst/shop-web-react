@@ -5,9 +5,9 @@ import { useDependencies } from '@/shared/context/dependencies.context';
 
 export const useLogin = () => {
   const { auth } = useDependencies();
-  const { useAuthStore } = auth;
+  const { authStore } = auth;
   const { t } = useTranslation();
-  const { user } = useAuthStore();
+  const user = authStore.useUser();
   const navigate = useNavigate();
 
   useEffect(() => {

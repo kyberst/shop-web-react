@@ -1,4 +1,4 @@
-import { IEvent } from '@/core/cqrs/event/event.interface';
+import type { IEvent } from '@/shared/core/cqrs/event';
 import { ProductEntity } from '@/domain/entities/product.entity';
 
 export class ProductSavedEvent implements IEvent {

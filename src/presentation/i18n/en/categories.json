@@ -18,6 +18,9 @@
       "noCategories": "No categories found."
     },
     "modals": {
+      "addTitle": "Add Category",
+      "editTitle": "Edit Category",
+      "nameLabel": "Category Name",
       "deactivateTitle": "Deactivate Category",
       "deactivateMessage": "Are you sure you want to deactivate \"{{name}}\"? Its products will also be hidden from the store.",
       "activateTitle": "Activate Category",

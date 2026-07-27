@@ -74,7 +74,7 @@ export const ManualOrderItemsForm: React.FC<ManualOrderItemsFormProps> = ({
           </p>
         ) : (
           selectedItems.map((item) => (
-            <div key={item.productId} className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
+            <div key={item.id || item.productId} className="flex justify-between items-center p-3 bg-gray-50 rounded-xl border border-gray-100">
               <div>
                 <p className="text-sm font-bold text-gray-800">{item.name}</p>
                 <p className="text-xs text-gray-400 font-semibold">

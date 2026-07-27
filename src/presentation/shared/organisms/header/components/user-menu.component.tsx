@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { User as UserIcon, LogOut } from 'lucide-react';
-import { User } from '@/domain/entities/user.entity';
+import { AuthUserResponseDto as User } from '@/application/dtos/response/auth/auth-user.response.dto';
 import { TFunction } from 'i18next';
 import { UserRole } from '@/domain/enums/user-role.enum';
 

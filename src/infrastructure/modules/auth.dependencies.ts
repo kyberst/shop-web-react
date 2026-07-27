@@ -1,5 +1,5 @@
 import { AuthDependencies } from '@/shared/interfaces/dependencies/auth-dependencies.interface';
-import { useAuthStore } from '@/infrastructure/store/auth.store';
+import { authStoreHooks } from '@/infrastructure/store/auth.store';
 import { ApiAuthRepository } from '@/infrastructure/repositories/api-auth.repository';
 import { ApiUserRepository } from '@/infrastructure/repositories/api-user.repository';
 import { apiClient } from '@/shared/http/api-client';
@@ -29,7 +29,7 @@ let findAllUsersUseCaseInstance: FindAllUsersUseCase | null = null;
 let updateUserRoleUseCaseInstance: UpdateUserRoleUseCase | null = null;
 
 export const authDependencies: AuthDependencies = {
-  useAuthStore,
+  authStore: authStoreHooks,
   get loginUseCase() {
     if (!loginUseCaseInstance) loginUseCaseInstance = new LoginUseCase(getAuthRepo());
     return loginUseCaseInstance;

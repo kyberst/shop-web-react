@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { CartState } from '@/domain/entities/cart-state';
-
-import { UseCartStore } from '@/shared/interfaces/store/use-cart-store.interface';
+import { CartStoreHooks, CartActions } from '@/shared/interfaces/store/cart-store-hooks.interface';
 
 export const useCartStoreRaw = create<CartState>((set, get) => ({
   items: [],
@@ -36,4 +35,21 @@ export const useCartStoreRaw = create<CartState>((set, get) => ({
   clearCart: () => set({ items: [], total: 0 }),
   getTotal: () => get().total,
 }));
-export const useCartStore: UseCartStore = () => useCartStoreRaw();
+
+
+const stableActions: CartActions = {
+
+      addItem: useCartStoreRaw.getState().addItem,
+      removeItem: useCartStoreRaw.getState().removeItem,
+      updateQuantity: useCartStoreRaw.getState().updateQuantity,
+      clearCart: useCartStoreRaw.getState().clearCart,
+      setIsLoading: () => {},
+    
+};
+
+export const cartStoreHooks: CartStoreHooks = {
+  useItems: () => useCartStoreRaw((state) => state.items),
+  useTotal: () => useCartStoreRaw((state) => state.total),
+  useIsLoading: () => false, // Cart is local, no loading state needed yet
+  useActions: (): CartActions => stableActions
+};

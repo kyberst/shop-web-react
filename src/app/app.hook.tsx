@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 export const useApp = () => {
   const { auth } = useDependencies();
-  const { user } = auth.useAuthStore();
+  const user = auth.authStore.useUser();
   const { t } = useTranslation();
 
   return {

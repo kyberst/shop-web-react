@@ -10,11 +10,10 @@ interface RoleGuardProps {
 
 export const RoleGuard: React.FC<RoleGuardProps> = ({ children, allowedRoles }) => {
   const { auth } = useDependencies();
-  const { user } = auth.useAuthStore();
+  const user = auth.authStore.useUser();
   const location = useLocation();
 
-  if (!user || !user.role || !allowedRoles.includes(user.role)) {
-    // If user is not authorized, redirect to home or some other page
+  if (!user || !user.role || !allowedRoles.includes(user.role as UserRole)) {
     return <Navigate to="/" replace />;
   }
 

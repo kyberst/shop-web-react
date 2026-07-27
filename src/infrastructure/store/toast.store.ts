@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { ToastState } from '@/shared/types/toast/toast-state.interface';
-
-import { UseToastStore } from '@/shared/interfaces/store/use-toast-store.interface';
+import { ToastStoreHooks, ToastActions } from '@/shared/interfaces/store/toast-store-hooks.interface';
 
 export const useToastStoreRaw = create<ToastState>((set) => ({
   toasts: [],
@@ -20,4 +19,16 @@ export const useToastStoreRaw = create<ToastState>((set) => ({
     toasts: state.toasts.filter((t) => t.id !== id)
   }))
 }));
-export const useToastStore: UseToastStore = () => useToastStoreRaw();
+
+
+const stableActions: ToastActions = {
+
+      addToast: useToastStoreRaw.getState().addToast,
+      removeToast: useToastStoreRaw.getState().removeToast,
+    
+};
+
+export const toastStoreHooks: ToastStoreHooks = {
+  useToasts: () => useToastStoreRaw((state) => state.toasts),
+  useActions: (): ToastActions => stableActions
+};

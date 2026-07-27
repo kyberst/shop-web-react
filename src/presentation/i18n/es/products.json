@@ -1,5 +1,6 @@
 {
   "products": {
+    "addNew": "Agregar Nuevo Producto",
     "management": "Gestión de Productos",
     "addProduct": "Agregar Producto",
     "readOnlyMode": "Modo de Solo Lectura",

@@ -1,7 +1,6 @@
 import { DomainError } from '@/domain/errors/domain.error';
 import { MAX_ITEM_QUANTITY } from './cart-item.entity';
-
-export const VALID_CATEGORIES = ['Electronics', 'Furniture', 'Kitchen', 'Stationery', 'Apparel', 'Tools', 'General', 'Machinery', 'Packaging', 'Automotive'];
+import { CategoryValueObject } from '@/domain/value-objects/category.vo';
 
 export interface Product {
   id: string;
@@ -50,9 +49,7 @@ export class ProductEntity implements Product {
   }
 
   static validateCategory(category: string) {
-    if (!VALID_CATEGORIES.includes(category)) {
-      throw new DomainError(`Invalid category: "${category}". Must be one of: ${VALID_CATEGORIES.join(', ')}`, 'INVALID_CATEGORY');
-    }
+    CategoryValueObject.create(category);
   }
 
   static validateMoq(moq?: number) {

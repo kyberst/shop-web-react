@@ -8,10 +8,11 @@ import { useDependencies } from '@/shared/context/dependencies.context';
  */
 export const useNotifications = () => {
   const { auth, sales } = useDependencies();
-  const { useAuthStore } = auth;
-  const { useOrderStore, getOrdersUseCase } = sales;
-  const { user } = useAuthStore();
-  const { orders, setOrders, addOrder, updateOrder } = useOrderStore();
+  const { authStore } = auth;
+  const { orderStore, getOrdersUseCase } = sales;
+  const user = authStore.useUser();
+  const orders = orderStore.useOrders();
+  const { setOrders, addOrder, updateOrder } = orderStore.useActions();
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [showAllNotifications, setShowAllNotifications] = useState(false);
   const [readNotifications, setReadNotifications] = useState<string[]>(() => {

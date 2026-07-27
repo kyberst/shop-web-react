@@ -1,8 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach } from 'vitest';
 import { ProductEntity } from '@/domain/entities/product.entity';
 import { AppError } from '@/shared/errors/app-error';
+import { CategoryValueObject } from '@/domain/value-objects/category.vo';
 
 describe('ProductEntity', () => {
+  beforeEach(() => {
+    CategoryValueObject.setValidCategories(['Electronics', 'Furniture']);
+  });
+
   describe('validateCategory', () => {
     it('should not throw for a valid category', () => {
       expect(() => ProductEntity.validateCategory('Electronics')).not.toThrow();

@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { OrderState } from '@/domain/entities/order-state';
-
-import { UseOrderStore } from '@/shared/interfaces/store/use-order-store.interface';
+import { OrderStoreHooks, OrderActions } from '@/shared/interfaces/store/order-store-hooks.interface';
 
 export const useOrderStoreRaw = create<OrderState>((set) => ({
   orders: [],
@@ -22,4 +21,30 @@ export const useOrderStoreRaw = create<OrderState>((set) => ({
     orders: state.orders.map((o) => (o.id === id ? { ...o, status } : o)),
   })),
 }));
-export const useOrderStore: UseOrderStore = () => useOrderStoreRaw();
+
+
+const stableActions: OrderActions = {
+
+      setOrders: useOrderStoreRaw.getState().setOrders,
+      updateOrderStatus: useOrderStoreRaw.getState().updateOrderStatus,
+      addOrder: useOrderStoreRaw.getState().addOrder,
+      updateOrder: useOrderStoreRaw.getState().updateOrder,
+      setIsLoading: useOrderStoreRaw.getState().setIsLoading,
+      fetchOrders: async (useCase, options) => {
+        useOrderStoreRaw.getState().setIsLoading(true);
+        try {
+          const response = await useCase.execute(options);
+          useOrderStoreRaw.getState().setOrders(response.items);
+          return response;
+        } finally {
+          useOrderStoreRaw.getState().setIsLoading(false);
+        }
+      },
+    
+};
+
+export const orderStoreHooks: OrderStoreHooks = {
+  useOrders: () => useOrderStoreRaw((state) => state.orders),
+  useIsLoading: () => useOrderStoreRaw((state) => state.isLoading),
+  useActions: (): OrderActions => stableActions
+};

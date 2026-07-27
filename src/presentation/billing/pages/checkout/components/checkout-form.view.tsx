@@ -14,19 +14,23 @@ import { PaymentSection } from './payment-section.view';
 
 export const CheckoutForm: React.FC<CheckoutFormProps> = ({ clientSecret }) => {
   const { auth, sales, shared } = useDependencies();
-  const { useCartStore, useOrderStore, checkoutUseCase } = sales;
-  const { useAuthStore } = auth;
-  const { useToastStore } = shared;
+  const { cartStore, orderStore, checkoutUseCase } = sales;
+  const { authStore } = auth;
+  const { toastStore } = shared;
   const { t } = useTranslation();
   const stripe = useStripe();
   const elements = useElements();
   const [error, setError] = useState<string | null>(null);
   const [processing, setProcessing] = useState(false);
-  const { items, getTotal, clearCart } = useCartStore();
-  const { addOrder } = useOrderStore();
-  const { user } = useAuthStore();
+  const items = cartStore.useItems();
+  const total = cartStore.useTotal();
+  const { clearCart } = cartStore.useActions();
+  const { addOrder } = orderStore.useActions();
+  const user = authStore.useUser();
   const navigate = useNavigate();
-  const { addToast } = useToastStore();
+  const { addToast } = toastStore.useActions();
+  
+  const getTotal = () => total;
 
   // Shipping form state
   const [name, setName] = useState(user?.name || '');

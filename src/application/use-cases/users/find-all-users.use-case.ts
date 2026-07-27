@@ -1,10 +1,16 @@
 import { UserRepository } from '@/domain/repositories/user.repository';
-import { UserEntity } from '@/domain/entities/user.entity';
+import { UserResponseDto } from '@/application/dtos/response/users/user.response.dto';
 
 export class FindAllUsersUseCase {
   constructor(private userRepository: UserRepository) {}
 
-  async execute(): Promise<UserEntity[]> {
-    return await this.userRepository.findAll();
+  async execute(): Promise<UserResponseDto[]> {
+    const users = await this.userRepository.findAll();
+    return users.map(user => ({
+      id: user.id,
+      email: user.email,
+      name: user.name || '',
+      role: user.role,
+    }));
   }
 }

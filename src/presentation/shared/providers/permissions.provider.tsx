@@ -21,9 +21,9 @@ const PermissionsContext = createContext<PermissionsContextType | undefined>(und
 
 export const PermissionsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { auth, security } = useDependencies();
-  const { useAuthStore } = auth;
+  const { authStore } = auth;
   const { findAllPermissionsUseCase } = security;
-  const { token } = useAuthStore();
+  const token = authStore.useToken();
   const [permissions, setPermissions] = useState<PermissionsMap>({});
   const [isLoading, setIsLoading] = useState(true);
 

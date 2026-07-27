@@ -1,5 +1,6 @@
 import React from 'react';
 import { X } from 'lucide-react';
+import { Controller } from 'react-hook-form';
 import { SearchableSelect } from '@/presentation/admin/pages/products/components/searchable-select';
 import { ImageUploader } from '@/presentation/admin/pages/products/components/image-uploader';
 import { COUNTRIES } from '@/shared/constants/countries';
@@ -20,30 +21,13 @@ export const ProductFormModalView: React.FC<ProductFormModalViewProps> = ({
 
   const {
     t,
-    name,
-    setName,
-    description,
-    setDescription,
-    price,
-    setPrice,
-    category,
-    setCategory,
-    moq,
-    setMoq,
-    imageUrl,
-    setImageUrl,
-    supplierName,
-    setSupplierName,
-    supplierCountry,
-    setSupplierCountry,
-    isTradeAssurance,
-    setIsTradeAssurance,
-    isVerified,
-    setIsVerified,
-    errors,
+    form,
     categoryOptions,
-    handleSubmit,
+    onSubmit,
+    errors,
   } = hook;
+
+  const { register, control, formState: { errors: formErrors } } = form;
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -54,28 +38,33 @@ export const ProductFormModalView: React.FC<ProductFormModalViewProps> = ({
             <X size={20} className="text-gray-500" />
           </button>
         </div>
-        <form onSubmit={handleSubmit} className="space-y-4 overflow-y-auto pr-1 flex-1 p-6">
+        <form onSubmit={onSubmit} className="space-y-4 overflow-y-auto pr-1 flex-1 p-6">
           <div>
             <label className="block text-xs font-bold text-gray-500 uppercase mb-1">
               {t('admin.productForm.name')} <span className="text-red-500">*</span>
             </label>
             <input 
               type="text" 
-              value={name} 
-              onChange={(e) => setName(e.target.value)} 
-              className={`w-full px-3 py-2 border ${errors.name ? 'border-red-500' : 'border-gray-200'} rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium`} 
+              {...register('name')}
+              className={`w-full px-3 py-2 border ${formErrors.name ? 'border-red-500' : 'border-gray-200'} rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium`} 
             />
-            {errors.name && <p className="text-red-500 text-[10px] mt-1 font-bold">{errors.name}</p>}
+            {formErrors.name && <p className="text-red-500 text-[10px] mt-1 font-bold">{formErrors.name.message}</p>}
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-gray-500 uppercase mb-1">
                 {t('admin.productForm.category')} <span className="text-red-500">*</span>
               </label>
-              <div className={errors.category ? 'ring-1 ring-red-500 rounded-lg' : ''}>
-                <SearchableSelect value={category} options={categoryOptions} onChange={setCategory} placeholder="Select Category" />
-              </div>
-              {errors.category && <p className="text-red-500 text-[10px] mt-1 font-bold">{errors.category}</p>}
+              <Controller
+                name="category"
+                control={control}
+                render={({ field }) => (
+                  <div className={formErrors.category ? 'ring-1 ring-red-500 rounded-lg' : ''}>
+                    <SearchableSelect value={field.value} options={categoryOptions} onChange={field.onChange} placeholder="Select Category" />
+                  </div>
+                )}
+              />
+              {formErrors.category && <p className="text-red-500 text-[10px] mt-1 font-bold">{formErrors.category.message}</p>}
             </div>
             <div>
               <label className="block text-xs font-bold text-gray-500 uppercase mb-1">
@@ -85,19 +74,29 @@ export const ProductFormModalView: React.FC<ProductFormModalViewProps> = ({
                 type="number" 
                 min="0.01" 
                 step="0.01" 
-                value={price} 
-                onChange={(e) => setPrice(Number(e.target.value))} 
-                className={`w-full px-3 py-2 border ${errors.price ? 'border-red-500' : 'border-gray-200'} rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium`} 
+                {...register('price', { valueAsNumber: true })}
+                className={`w-full px-3 py-2 border ${formErrors.price ? 'border-red-500' : 'border-gray-200'} rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium`} 
               />
-              {errors.price && <p className="text-red-500 text-[10px] mt-1 font-bold">{errors.price}</p>}
+              {formErrors.price && <p className="text-red-500 text-[10px] mt-1 font-bold">{formErrors.price.message}</p>}
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 items-end">
             <div>
               <label className="block text-xs font-bold text-gray-500 uppercase mb-1">{t('admin.productForm.moq')}</label>
-              <input type="number" min="1" value={moq} onChange={(e) => setMoq(Number(e.target.value))} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium" />
+              <input 
+                type="number" 
+                min="1" 
+                {...register('moq', { valueAsNumber: true })}
+                className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium" 
+              />
             </div>
-            <ImageUploader value={imageUrl} onChange={setImageUrl} />
+            <Controller
+              name="imageUrl"
+              control={control}
+              render={({ field }) => (
+                <ImageUploader value={field.value} onChange={field.onChange} />
+              )}
+            />
           </div>
           <div>
             <label className="block text-xs font-bold text-gray-500 uppercase mb-1">
@@ -105,29 +104,46 @@ export const ProductFormModalView: React.FC<ProductFormModalViewProps> = ({
             </label>
             <textarea 
               rows={2} 
-              value={description} 
-              onChange={(e) => setDescription(e.target.value)} 
-              className={`w-full px-3 py-2 border ${errors.description ? 'border-red-500' : 'border-gray-200'} rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium resize-none`} 
+              {...register('description')}
+              className={`w-full px-3 py-2 border ${formErrors.description ? 'border-red-500' : 'border-gray-200'} rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium resize-none`} 
             />
-            {errors.description && <p className="text-red-500 text-[10px] mt-1 font-bold">{errors.description}</p>}
+            {formErrors.description && <p className="text-red-500 text-[10px] mt-1 font-bold">{formErrors.description.message}</p>}
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-gray-500 uppercase mb-1">{t('admin.productForm.supplierName')}</label>
-              <input type="text" value={supplierName} onChange={(e) => setSupplierName(e.target.value)} className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium" />
+              <input 
+                type="text" 
+                {...register('supplierName')}
+                className="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:ring-[#FF6A00] focus:border-[#FF6A00] outline-hidden bg-white text-gray-900 font-medium" 
+              />
             </div>
             <div>
               <label className="block text-xs font-bold text-gray-500 uppercase mb-1">{t('admin.productForm.supplierCountry')}</label>
-              <SearchableSelect value={supplierCountry} options={COUNTRIES} onChange={setSupplierCountry} placeholder="Select Country" />
+              <Controller
+                name="supplierCountry"
+                control={control}
+                render={({ field }) => (
+                  <SearchableSelect value={field.value} options={COUNTRIES} onChange={field.onChange} placeholder="Select Country" />
+                )}
+              />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4 py-2">
             <label className="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" checked={isTradeAssurance} onChange={(e) => setIsTradeAssurance(e.target.checked)} className="w-5 h-5 rounded-lg border-2 border-gray-200 text-[#FF6A00] focus:ring-[#FF6A00]" />
+              <input 
+                type="checkbox" 
+                {...register('isTradeAssurance')}
+                className="w-5 h-5 rounded-lg border-2 border-gray-200 text-[#FF6A00] focus:ring-[#FF6A00]" 
+              />
               <span className="text-sm font-bold text-gray-600 group-hover:text-gray-900 transition-colors">Trade Assurance</span>
             </label>
             <label className="flex items-center gap-3 cursor-pointer group">
-              <input type="checkbox" checked={isVerified} onChange={(e) => setIsVerified(e.target.checked)} className="w-5 h-5 rounded-lg border-2 border-gray-200 text-[#FF6A00] focus:ring-[#FF6A00]" />
+              <input 
+                type="checkbox" 
+                {...register('isVerified')}
+                className="w-5 h-5 rounded-lg border-2 border-gray-200 text-[#FF6A00] focus:ring-[#FF6A00]" 
+              />
               <span className="text-sm font-bold text-gray-600 group-hover:text-gray-900 transition-colors">Verified Supplier</span>
             </label>
           </div>

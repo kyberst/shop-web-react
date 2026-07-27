@@ -6,91 +6,107 @@ import { useError } from '@/presentation/shared/hooks/use-error.hook';
 import { useDependencies } from '@/shared/context/dependencies.context';
 import { useProductOperations } from './logic/use-product-operations.hook';
 
+interface ProductsPageState {
+  editingProduct: AdminProduct | null;
+  isFormOpen: boolean;
+  productToDelete: AdminProduct | null;
+  productToToggle: AdminProduct | null;
+  isLoading: boolean;
+  totalItems: number;
+  limit: number;
+  currentPage: number;
+}
+
 export const useAdminProducts = () => {
   const { product } = useDependencies();
-  const { 
-    getAdminProductsUseCase: getProductsUseCase, 
-    saveProductUseCase, 
-    deleteProductUseCase, 
-    useProductStore 
-  } = product;
+  const { getAdminProductsUseCase, productStore } = product;
   const { t } = useTranslation();
-  const products = useProductStore(state => state.products);
-  const categories = useProductStore(state => state.categories);
-  const setProducts = useProductStore(state => state.setProducts);
-  const addProduct = useProductStore(state => state.addProduct);
-  const updateProduct = useProductStore(state => state.updateProduct);
-  const storeDeleteProduct = useProductStore(state => state.deleteProduct);
-
+  
+  const products = productStore.useProducts();
+  const categories = productStore.useCategories();
+  const { fetchAdminProducts } = productStore.useActions();
   const { isReadOnly } = usePermissions();
   const { handleError } = useError();
   const readOnly = isReadOnly();
 
-  const [editingProduct, setEditingProduct] = useState<AdminProduct | null>(null);
-  const [isFormOpen, setIsFormOpen] = useState(false);
-  const [productToDelete, setProductToDelete] = useState<AdminProduct | null>(null);
-  const [productToToggle, setProductToToggle] = useState<AdminProduct | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [totalItems, setTotalItems] = useState(0);
-  const [limit, setPageSize] = useState(10);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [state, setState] = useState<ProductsPageState>({
+    editingProduct: null,
+    isFormOpen: false,
+    productToDelete: null,
+    productToToggle: null,
+    isLoading: false,
+    totalItems: 0,
+    limit: 10,
+    currentPage: 1,
+  });
+
+  const updateState = (updates: Partial<ProductsPageState>) => {
+    setState(prev => ({ ...prev, ...updates }));
+  };
 
   const fetchProducts = useCallback(async () => {
-    setIsLoading(true);
+    updateState({ isLoading: true });
     try {
-      const response = await getProductsUseCase.execute({ page: currentPage, limit });
-      setProducts(response.items);
-      setTotalItems(response.total);
+      const response = await fetchAdminProducts(getAdminProductsUseCase, { page: state.currentPage, limit: state.limit });
+      updateState({ totalItems: response.total });
     } catch (err) {
       handleError(err instanceof Error ? err : new Error(String(err)));
     } finally {
-      setIsLoading(false);
+      updateState({ isLoading: false });
     }
-  }, [currentPage, limit, getProductsUseCase, setProducts, handleError]);
+  }, [state.currentPage, state.limit, getAdminProductsUseCase, fetchAdminProducts, handleError]);
 
   useEffect(() => {
     fetchProducts();
   }, [fetchProducts]);
 
   useEffect(() => {
-    setCurrentPage(1);
-  }, [limit]);
+    updateState({ currentPage: 1 });
+  }, [state.limit]);
 
   const { handleFormSave, handleConfirmToggle, handleConfirmDelete } = useProductOperations({
-    readOnly, setIsLoading,
-    setIsFormOpen, setEditingProduct, setProductToToggle, setProductToDelete,
-    editingProduct, productToToggle, productToDelete, fetchProducts, handleError
+    readOnly, 
+    setIsLoading: (loading) => updateState({ isLoading: loading }),
+    setIsFormOpen: (open) => updateState({ isFormOpen: open }), 
+    setEditingProduct: (product) => updateState({ editingProduct: product }), 
+    setProductToToggle: (product) => updateState({ productToToggle: product }), 
+    setProductToDelete: (product) => updateState({ productToDelete: product }),
+    editingProduct: state.editingProduct, 
+    productToToggle: state.productToToggle, 
+    productToDelete: state.productToDelete, 
+    fetchProducts, 
+    handleError
   });
 
-  const state = {
+  const viewState = {
     products,
-    totalItems,
-    limit,
-    currentPage,
-    totalPages: Math.ceil(totalItems / limit),
+    totalItems: state.totalItems,
+    limit: state.limit,
+    currentPage: state.currentPage,
+    totalPages: Math.ceil(state.totalItems / state.limit) || 1,
     categories,
     isReadOnly: readOnly,
-    editingProduct,
-    isFormOpen,
-    productToDelete,
-    productToToggle,
-    isLoading,
+    editingProduct: state.editingProduct,
+    isFormOpen: state.isFormOpen,
+    productToDelete: state.productToDelete,
+    productToToggle: state.productToToggle,
+    isLoading: state.isLoading,
   };
 
   const actions = {
-    setPageSize,
-    setCurrentPage,
-    setIsFormOpen,
-    setEditingProduct,
-    setProductToDelete,
-    setProductToToggle,
-    handleEditClick: (p: AdminProduct) => !readOnly && (setEditingProduct(p), setIsFormOpen(true)),
-    handleAddClick: () => !readOnly && (setEditingProduct(null), setIsFormOpen(true)),
+    setPageSize: (limit: number) => updateState({ limit }),
+    setCurrentPage: (currentPage: number) => updateState({ currentPage }),
+    setIsFormOpen: (isFormOpen: boolean) => updateState({ isFormOpen }),
+    setEditingProduct: (editingProduct: AdminProduct | null) => updateState({ editingProduct }),
+    setProductToDelete: (productToDelete: AdminProduct | null) => updateState({ productToDelete }),
+    setProductToToggle: (productToToggle: AdminProduct | null) => updateState({ productToToggle }),
+    handleEditClick: (p: AdminProduct) => !readOnly && updateState({ editingProduct: p, isFormOpen: true }),
+    handleAddClick: () => !readOnly && updateState({ editingProduct: null, isFormOpen: true }),
     handleFormSave,
-    handleToggleActive: (p: AdminProduct) => !readOnly && setProductToToggle(p),
+    handleToggleActive: (p: AdminProduct) => !readOnly && updateState({ productToToggle: p }),
     handleConfirmToggle,
     handleConfirmDelete,
   };
 
-  return { t, state, actions };
+  return { t, state: viewState, actions };
 };

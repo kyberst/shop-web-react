@@ -1,5 +1,6 @@
 {
   "products": {
+    "addNew": "Add New Product",
     "management": "Product Management",
     "addProduct": "Add Product",
     "readOnlyMode": "Read-Only Mode",

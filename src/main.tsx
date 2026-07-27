@@ -13,7 +13,7 @@ registerToastHandler((message, type) => {
 import { SentryErrorReporter } from './infrastructure/monitoring/sentry-reporter';
 import { errorReporterRegistry } from './shared/errors/error-reporter-registry';
 
-const sentryDsn = import.meta.env.VITE_SENTRY_DSN;
+const sentryDsn = import.meta.env.VITE_SENTRY_DSN as string;
 const sentryReporter = new SentryErrorReporter(sentryDsn);
 errorReporterRegistry.register(sentryReporter);
 
@@ -22,4 +22,3 @@ createRoot(document.getElementById('root')!).render(
     <App />
   </StrictMode>,
 );
-

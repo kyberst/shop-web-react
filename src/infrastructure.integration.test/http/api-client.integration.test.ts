@@ -1,13 +1,9 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { apiClient } from '@/shared/http/api-client';
-import { useToastStoreRaw } from '@/infrastructure/store/toast.store';
+import { emitToast } from '@/shared/utils/toast-emitter';
 
-vi.mock('../../infrastructure/store/toast.store', () => ({
-  useToastStore: {
-    getState: vi.fn(() => ({
-      addToast: vi.fn(),
-    })),
-  },
+vi.mock('@/shared/utils/toast-emitter', () => ({
+  emitToast: vi.fn(),
 }));
 
 describe('apiClient', () => {
@@ -32,7 +28,7 @@ describe('apiClient', () => {
 
     const result = await apiClient.get('/api/test');
     expect(result).toEqual({ foo: 'bar' });
-    expect(global.fetch).toHaveBeenCalledWith('/api/test', expect.objectContaining({ method: 'GET' }));
+    expect(global.fetch).toHaveBeenCalledWith('/api/v1/test', expect.objectContaining({ method: 'GET' }));
   });
 
   it('should make a POST request successfully', async () => {
@@ -45,16 +41,13 @@ describe('apiClient', () => {
 
     const result = await apiClient.post('/api/test', { name: 'test' });
     expect(result).toEqual({ id: 1 });
-    expect(global.fetch).toHaveBeenCalledWith('/api/test', expect.objectContaining({
+    expect(global.fetch).toHaveBeenCalledWith('/api/v1/test', expect.objectContaining({
       method: 'POST',
       body: JSON.stringify({ name: 'test' }),
     }));
   });
 
   it('should throw an error and show toast on failure', async () => {
-    const mockAddToast = vi.fn();
-    (useToastStoreRaw.getState as any).mockReturnValue({ addToast: mockAddToast });
-
     const mockResponse = {
       ok: false,
       status: 400,
@@ -64,13 +57,10 @@ describe('apiClient', () => {
     global.fetch = vi.fn().mockResolvedValue(mockResponse);
 
     await expect(apiClient.get('/api/fail')).rejects.toThrow('Bad Request');
-    expect(mockAddToast).toHaveBeenCalledWith('Bad Request', 'error');
+    expect(emitToast).toHaveBeenCalledWith('Bad Request', 'error');
   });
 
   it('should not show toast on failure if silent is true', async () => {
-    const mockAddToast = vi.fn();
-    (useToastStoreRaw.getState as any).mockReturnValue({ addToast: mockAddToast });
-
     const mockResponse = {
       ok: false,
       status: 500,
@@ -80,6 +70,6 @@ describe('apiClient', () => {
     global.fetch = vi.fn().mockResolvedValue(mockResponse);
 
     await expect(apiClient.get('/api/fail', { silent: true })).rejects.toThrow('Server Error');
-    expect(mockAddToast).not.toHaveBeenCalled();
+    expect(emitToast).not.toHaveBeenCalled();
   });
 });

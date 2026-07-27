@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { Input } from '@/presentation/shared/atoms/input';
+import React from 'react';
+import { useFormContext } from 'react-hook-form';
 import { Button } from '@/presentation/shared/atoms/button';
-import { ArrowLeft, CheckCircle } from 'lucide-react';
-
+import { ArrowLeft } from 'lucide-react';
 import { RegisterStep3Props } from './RegisterStep3.types';
+import { RegisterFormData } from '../register-form.hook';
 
 export const RegisterStep3: React.FC<RegisterStep3Props> = ({
   onBack,
@@ -11,7 +11,8 @@ export const RegisterStep3: React.FC<RegisterStep3Props> = ({
   isSubmitting,
   t,
 }) => {
-  const [agreed, setAgreed] = useState(false);
+  const { register, watch, formState: { errors } } = useFormContext<RegisterFormData>();
+  const agreed = watch('agreed');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,12 +29,12 @@ export const RegisterStep3: React.FC<RegisterStep3Props> = ({
         <label className="flex items-start gap-2 cursor-pointer text-sm font-semibold text-gray-700 select-none">
           <input
             type="checkbox"
-            checked={agreed}
-            onChange={(e) => setAgreed(e.target.checked)}
-            className="mt-0.5 rounded border-gray-300 text-[#FF6A00] focus:ring-[#FF6A00]"
+            {...register('agreed')}
+            className={`mt-0.5 rounded border-gray-300 text-[#FF6A00] focus:ring-[#FF6A00] ${errors.agreed ? 'border-red-500' : ''}`}
           />
           {t('auth.register.agreeTerms', { defaultValue: 'I agree to the Terms of Service and Privacy Policy' })}
         </label>
+        {errors.agreed && <p className="text-red-500 text-[10px] mt-1 font-bold">{t(errors.agreed.message as string, { defaultValue: errors.agreed.message as string })}</p>}
       </div>
 
       <div className="flex gap-3 mt-6">

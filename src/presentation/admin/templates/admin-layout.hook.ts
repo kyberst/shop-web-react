@@ -12,10 +12,11 @@ import { MenuName } from '@/shared/constants/menu.constants';
  */
 export const useAdminLayout = () => {
   const { auth } = useDependencies();
-  const { useAuthStore } = auth;
+  const { authStore } = auth;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  const { user, logout } = useAuthStore();
+  const user = authStore.useUser();
+  const { logout } = authStore.useActions();
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();

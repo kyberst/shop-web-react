@@ -12,12 +12,13 @@ export const useAdminOrders = () => {
   const { 
     getAdminOrdersUseCase: getOrdersUseCase, 
     updateOrderStatusUseCase, 
-    useOrderStore 
+    orderStore 
   } = sales;
-  const { useAuthStore } = auth;
+  const { authStore } = auth;
   const { t } = useTranslation();
-  const { orders, setOrders, updateOrderStatus: storeUpdateStatus } = useOrderStore();
-  const { user } = useAuthStore();
+  const orders = orderStore.useOrders();
+  const { setOrders, updateOrderStatus: storeUpdateStatus, fetchOrders: storeFetchOrders } = orderStore.useActions();
+  const user = authStore.useUser();
   const { isReadOnly } = usePermissions();
   const readOnly = isReadOnly();
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
@@ -42,11 +43,10 @@ export const useAdminOrders = () => {
     const fetchOrders = async () => {
       setIsLoading(true);
       try {
-        const response = await getOrdersUseCase.execute({
+        const response = await storeFetchOrders(getOrdersUseCase, {
           page: currentPage,
           limit: limit
         });
-        setOrders(response.items);
         setTotalItems(response.total);
       } catch (err) {
         // Error handled globally
@@ -55,7 +55,7 @@ export const useAdminOrders = () => {
       }
     };
     fetchOrders();
-  }, [currentPage, limit, setOrders, refreshKey]);
+  }, [currentPage, limit, storeFetchOrders, getOrdersUseCase, refreshKey]);
 
   // Reset to first page when limit changes
   useEffect(() => {

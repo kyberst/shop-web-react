@@ -7,7 +7,9 @@
     "orders": "Pedidos",
     "backToStore": "Volver a la Tienda",
     "signOut": "Cerrar sesión",
-    "store": "Tienda"
+    "store": "Tienda",
+    "aiAssistant": "Asistente AI",
+    "users": "Usuarios"
   },
   "roles": {
     "admin": "Administrador",

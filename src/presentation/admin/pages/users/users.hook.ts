@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { usePermissions } from '@/presentation/shared/hooks/use-permissions.hook';
 import { useError } from '@/presentation/shared/hooks/use-error.hook';
 import { useDependencies } from '@/shared/context/dependencies.context';
-import { UserEntity } from '@/domain/entities/user.entity';
+import { UserResponseDto } from '@/application/dtos/response/users/user.response.dto';
 import { RolePermission } from '@/domain/entities/role-permission.entity';
 import { MENU_KEY_TO_PATH, PATH_TO_MENU_KEY } from './users.utils';
 import { UserRole } from '@/domain/enums/user-role.enum';
@@ -11,7 +11,7 @@ import { UserRole } from '@/domain/enums/user-role.enum';
 export const useUsersHook = () => {
   const { auth, security } = useDependencies();
   const { 
-    useAuthStore, 
+    authStore, 
     findAllUsersUseCase, 
     updateUserRoleUseCase 
   } = auth;
@@ -22,8 +22,8 @@ export const useUsersHook = () => {
   const { t } = useTranslation();
   const { isReadOnly } = usePermissions();
   const { handleError } = useError();
-  const { token } = useAuthStore();
-  const [users, setUsers] = useState<UserEntity[]>([]);
+  const token = authStore.useToken();
+  const [users, setUsers] = useState<UserResponseDto[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [activeConfigTab, setActiveConfigTab] = useState<UserRole>(UserRole.SALES);
 

@@ -5,7 +5,8 @@ import { useDependencies } from '@/shared/context/dependencies.context';
  */
 export const useToast = () => {
   const { shared } = useDependencies();
-  const { useToastStore } = shared;
-  const { toasts, removeToast } = useToastStore();
+  const { toastStore } = shared;
+  const toasts = toastStore.useToasts();
+  const { removeToast } = toastStore.useActions();
   return { toasts, removeToast };
 };

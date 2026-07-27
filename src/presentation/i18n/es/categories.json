@@ -18,6 +18,9 @@
       "noCategories": "No se encontraron categorías."
     },
     "modals": {
+      "addTitle": "Agregar Categoría",
+      "editTitle": "Editar Categoría",
+      "nameLabel": "Nombre de Categoría",
       "deactivateTitle": "Desactivar Categoría",
       "deactivateMessage": "¿Estás seguro de que deseas desactivar \"{{name}}\"? Sus productos también se ocultarán de la tienda.",
       "activateTitle": "Activar Categoría",

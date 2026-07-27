@@ -1,7 +1,43 @@
 import React from 'react';
-import { CheckCircle, XCircle, Info, X } from 'lucide-react';
+import { CheckCircle, XCircle, Info, X, LucideIcon } from 'lucide-react';
 
 import { ToastViewProps } from './toast-view.types';
+import { ToastType } from '@/shared/types/toast/toast.interface';
+
+interface ToastStyle {
+  borderColor: string;
+  Icon: LucideIcon;
+  iconColor: string;
+}
+
+const TOAST_STYLES: Record<ToastType, ToastStyle> = {
+  success: {
+    borderColor: 'border-green-500',
+    Icon: CheckCircle,
+    iconColor: 'text-green-500',
+  },
+  error: {
+    borderColor: 'border-red-500',
+    Icon: XCircle,
+    iconColor: 'text-red-500',
+  },
+  warning: {
+    borderColor: 'border-yellow-500',
+    Icon: Info,
+    iconColor: 'text-yellow-500',
+  },
+  info: {
+    borderColor: 'border-blue-500',
+    Icon: Info,
+    iconColor: 'text-blue-500',
+  },
+};
+
+const DEFAULT_STYLE: ToastStyle = {
+  borderColor: 'border-blue-500',
+  Icon: Info,
+  iconColor: 'text-blue-500',
+};
 
 /**
  * Presentation component for Toast container
@@ -10,28 +46,8 @@ export const ToastView: React.FC<ToastViewProps> = ({ toasts, removeToast }) => 
   return (
     <div className="fixed top-4 right-4 flex flex-col gap-2 z-[9999] pointer-events-none">
       {toasts.map((toast) => {
-        let borderColor = 'border-blue-500';
-        let Icon = Info;
-        let iconColor = 'text-blue-500';
-
-        switch (toast.type) {
-          case 'success':
-            borderColor = 'border-green-500';
-            Icon = CheckCircle;
-            iconColor = 'text-green-500';
-            break;
-          case 'error':
-            borderColor = 'border-red-500';
-            Icon = XCircle;
-            iconColor = 'text-red-500';
-            break;
-          case 'info':
-          default:
-            borderColor = 'border-blue-500';
-            Icon = Info;
-            iconColor = 'text-blue-500';
-            break;
-        }
+        const style = TOAST_STYLES[toast.type] || DEFAULT_STYLE;
+        const { borderColor, Icon, iconColor } = style;
 
         return (
           <div 

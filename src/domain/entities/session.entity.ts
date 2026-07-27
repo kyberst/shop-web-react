@@ -10,16 +10,28 @@ export class SessionEntity implements Session {
 
   constructor(
     public readonly token: string,
-    user: any
+    user: User
   ) {
-    this.user = user instanceof User ? user : new User(user.id, user.email, user.name, user.role);
+    if (!user) {
+      throw new Error('Session requires a valid User entity');
+    }
+    this.user = user;
     this.validate();
   }
 
-  validate() {
+  validate(): void {
     if (!this.token || this.token.trim() === '') {
       throw new Error('Token cannot be empty');
     }
+    if (!this.user || typeof this.user.validate !== 'function') {
+      throw new Error('Invalid user instance provided to Session');
+    }
+    this.user.validate();
+  }
+
+  static create(token: string, user: User): SessionEntity {
+    return new SessionEntity(token, user);
   }
 }
+
 

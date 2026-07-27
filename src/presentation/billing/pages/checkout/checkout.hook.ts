@@ -10,8 +10,8 @@ import { PaymentIntentItemDto } from '@/application/dtos/request/billing/create-
 export const useCheckout = () => {
   const { t } = useTranslation();
   const { sales } = useDependencies();
-  const { useCartStore, createPaymentIntentUseCase } = sales;
-  const { items } = useCartStore();
+  const { cartStore, createPaymentIntentUseCase } = sales;
+  const items = cartStore.useItems();
   const [clientSecret, setClientSecret] = useState<string>('pi_mock_secret_123');
 
   useEffect(() => {

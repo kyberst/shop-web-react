@@ -3,7 +3,7 @@ import { CategoryResponseDto } from '@/application/dtos/response/categories/cate
 import { CreateCategoryRequestDto } from '@/application/dtos/request/categories/create-category.request.dto';
 import { UpdateCategoryRequestDto } from '@/application/dtos/request/categories/update-category.request.dto';
 import { CategoryEntity } from '@/domain/entities/category.entity';
-import { EventBus } from '@/core/cqrs/event/event-bus';
+import { EventBus } from '@/shared/core/cqrs/event';
 import { CategorySavedEvent } from '@/domain/events/category-saved.event';
 
 export class SaveCategoryUseCase {

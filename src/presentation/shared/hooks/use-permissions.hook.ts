@@ -7,8 +7,8 @@ import { MenuName } from '@/shared/constants/menu.constants';
 
 export const usePermissions = () => {
   const { auth } = useDependencies();
-  const { useAuthStore } = auth;
-  const user = useAuthStore(state => state.user);
+  const { authStore } = auth;
+  const user = authStore.useUser();
   const { permissions } = usePermissionsContext();
 
   const role = user?.role || UserRole.USER;

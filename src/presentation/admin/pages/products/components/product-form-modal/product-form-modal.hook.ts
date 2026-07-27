@@ -1,35 +1,34 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TFunction } from 'i18next';
+import { useForm, UseFormReturn } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
 import { errorLogger } from '@/shared/errors/error-logger';
 import { AdminProductResponseDto as AdminProduct } from '@/application/dtos/response/products/admin-product.response.dto';
 import { ProductFormModalProps } from './product-form-modal.types';
 
+const productSchema = z.object({
+  name: z.string().min(1, 'Required'),
+  description: z.string().min(1, 'Required'),
+  price: z.number().min(0.01, 'Must be positive'),
+  category: z.string().min(1, 'Required'),
+  moq: z.number().min(1, 'Must be at least 1'),
+  imageUrl: z.string().url('Invalid URL').or(z.string().length(0)),
+  supplierName: z.string().optional(),
+  supplierCountry: z.string().min(1, 'Required'),
+  isTradeAssurance: z.boolean(),
+  isVerified: z.boolean(),
+});
+
+type ProductFormData = z.infer<typeof productSchema>;
+
 export interface UseProductFormModalReturn {
   t: TFunction;
-  name: string;
-  setName: (val: string) => void;
-  description: string;
-  setDescription: (val: string) => void;
-  price: number;
-  setPrice: (val: number) => void;
-  category: string;
-  setCategory: (val: string) => void;
-  moq: number;
-  setMoq: (val: number) => void;
-  imageUrl: string;
-  setImageUrl: (val: string) => void;
-  supplierName: string;
-  setSupplierName: (val: string) => void;
-  supplierCountry: string;
-  setSupplierCountry: (val: string) => void;
-  isTradeAssurance: boolean;
-  setIsTradeAssurance: (val: boolean) => void;
-  isVerified: boolean;
-  setIsVerified: (val: boolean) => void;
-  errors: Record<string, string>;
+  form: UseFormReturn<ProductFormData>;
   categoryOptions: { id: string; name: string }[];
-  handleSubmit: (e: React.FormEvent) => Promise<void>;
+  onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
+  errors: Record<string, string>;
 }
 
 export const useProductFormModal = ({
@@ -39,17 +38,22 @@ export const useProductFormModal = ({
   onSave,
 }: Pick<ProductFormModalProps, 'isOpen' | 'product' | 'categories' | 'onSave'>): UseProductFormModalReturn => {
   const { t } = useTranslation();
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [price, setPrice] = useState(1);
-  const [category, setCategory] = useState('');
-  const [moq, setMoq] = useState(1);
-  const [imageUrl, setImageUrl] = useState('');
-  const [supplierName, setSupplierName] = useState('');
-  const [supplierCountry, setSupplierCountry] = useState('CN');
-  const [isTradeAssurance, setIsTradeAssurance] = useState(true);
-  const [isVerified, setIsVerified] = useState(true);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const form = useForm<ProductFormData>({
+    resolver: zodResolver(productSchema),
+    defaultValues: {
+      name: '',
+      description: '',
+      price: 1,
+      category: categories[0]?.name || '',
+      moq: 1,
+      imageUrl: '',
+      supplierName: '',
+      supplierCountry: 'CN',
+      isTradeAssurance: true,
+      isVerified: true,
+    },
+  });
 
   const categoryOptions = useMemo(() => {
     return categories.map((cat) => ({ id: cat.name, name: cat.name }));
@@ -57,57 +61,46 @@ export const useProductFormModal = ({
 
   useEffect(() => {
     if (isOpen) {
-      setErrors({});
+      if (product) {
+        form.reset({
+          name: product.name || '',
+          description: product.description || '',
+          price: product.price || 0,
+          category: product.category || (categories[0]?.name || ''),
+          moq: product.moq || 1,
+          imageUrl: product.imageUrl || '',
+          supplierName: product.supplierName || '',
+          supplierCountry: product.supplierCountry || 'CN',
+          isTradeAssurance: product.isTradeAssurance !== false,
+          isVerified: product.isVerified !== false,
+        });
+      } else {
+        form.reset({
+          name: '',
+          description: '',
+          price: 10,
+          category: categories[0]?.name || 'Electronics',
+          moq: 10,
+          imageUrl: '',
+          supplierName: '',
+          supplierCountry: 'CN',
+          isTradeAssurance: true,
+          isVerified: true,
+        });
+      }
     }
-    if (product) {
-      setName(product.name || '');
-      setDescription(product.description || '');
-      setPrice(product.price || 0);
-      setCategory(product.category || (categories[0]?.name || ''));
-      setMoq(product.moq || 1);
-      setImageUrl(product.imageUrl || '');
-      setSupplierName(product.supplierName || '');
-      setSupplierCountry(product.supplierCountry || 'CN');
-      setIsTradeAssurance(product.isTradeAssurance !== false);
-      setIsVerified(product.isVerified !== false);
-    } else {
-      setName('');
-      setDescription('');
-      setPrice(10);
-      setCategory(categories[0]?.name || 'Electronics');
-      setMoq(10);
-      setImageUrl('');
-      setSupplierName('');
-      setSupplierCountry('CN');
-      setIsTradeAssurance(true);
-      setIsVerified(true);
-    }
-  }, [product, categories, isOpen]);
+  }, [product, categories, isOpen, form]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrors({});
-
-    const formData = {
-      id: product?.id || 'temp-id',
-      name,
-      description,
-      price: Number(price),
-      category,
-      moq: Number(moq),
-      imageUrl: imageUrl || 'https://images.unsplash.com/photo-1557862921-37829c790f19?auto=format&fit=crop&q=80&w=400',
-      supplierName: supplierName || undefined,
-      supplierCountry: supplierCountry || undefined,
-      isTradeAssurance,
-      isVerified,
+  const onSubmit = async (data: ProductFormData) => {
+    const saveData = {
+      ...data,
+      imageUrl: data.imageUrl || 'https://images.unsplash.com/photo-1557862921-37829c790f19?auto=format&fit=crop&q=80&w=400',
     };
 
     try {
-      const { id: _, ...saveData } = formData;
       await onSave(saveData as Omit<AdminProduct, 'id'>);
     } catch (err) {
       if (typeof err === 'object' && err !== null && 'code' in err && err.code === 'VALIDATION_ERROR' && 'errorDetails' in err && Array.isArray(err.errorDetails)) {
-        const newErrors: Record<string, string> = {};
         interface AjvError {
           instancePath: string;
           message?: string;
@@ -115,44 +108,32 @@ export const useProductFormModal = ({
           params?: Record<string, any>;
         }
         (err.errorDetails as AjvError[]).forEach((detail) => {
-          const field = detail.instancePath.replace('/', '') || detail.params?.missingProperty || 'form';
-          // Using i18n for error messages based on keyword or field
+          const field = (detail.instancePath.replace('/', '') || detail.params?.missingProperty || 'root') as keyof ProductFormData;
           const messageKey = `admin.productForm.errors.${field}.${detail.keyword}`;
-          // Attempt to translate, fallback to a default error if missing, or use ajv message
           const translated = t(messageKey, { defaultValue: '' });
-          newErrors[field] = translated || detail.message || 'Invalid value';
+          form.setError(field, { message: translated || detail.message || 'Invalid value' });
         });
-        setErrors(newErrors);
       } else {
-        errorLogger.log(err instanceof Error ? err : new Error(String(err)), 'ProductFormModal.handleSubmit');
+        errorLogger.log(err instanceof Error ? err : new Error(String(err)), 'ProductFormModal.onSubmit');
       }
     }
   };
 
+  // Map react-hook-form errors to a simple record for backward compatibility if needed, 
+  // though it's better to use form.formState.errors directly in the view.
+  const errors: Record<string, string> = {};
+  Object.keys(form.formState.errors).forEach((key) => {
+    const error = form.formState.errors[key as keyof ProductFormData];
+    if (error?.message) {
+      errors[key] = error.message;
+    }
+  });
+
   return {
     t,
-    name,
-    setName,
-    description,
-    setDescription,
-    price,
-    setPrice,
-    category,
-    setCategory,
-    moq,
-    setMoq,
-    imageUrl,
-    setImageUrl,
-    supplierName,
-    setSupplierName,
-    supplierCountry,
-    setSupplierCountry,
-    isTradeAssurance,
-    setIsTradeAssurance,
-    isVerified,
-    setIsVerified,
-    errors,
+    form,
     categoryOptions,
-    handleSubmit,
+    onSubmit: form.handleSubmit(onSubmit),
+    errors,
   };
 };

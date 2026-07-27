@@ -3,7 +3,7 @@ import { TFunction } from 'i18next';
 import { AdminLayout } from '@/presentation/admin/templates/index';
 import { motion } from 'motion/react';
 import { ShieldAlert, UserCog } from 'lucide-react';
-import { UserEntity } from '@/domain/entities/user.entity';
+import { UserResponseDto } from '@/application/dtos/response/users/user.response.dto';
 import { UserRole } from '@/domain/enums/user-role.enum';
 import { UserListTable } from './components/user-list-table.view';
 import { MenuConfigCard } from './components/menu-config-card.view';
@@ -12,7 +12,7 @@ import { PermissionConfigCard } from './components/permission-config-card.view';
 export interface AdminUsersViewProps {
   t: TFunction;
   state: {
-    users: UserEntity[];
+    users: UserResponseDto[];
     isLoading: boolean;
     activeConfigTab: UserRole;
     rolePermissions: Record<UserRole, Record<string, { view: boolean; edit: boolean; delete: boolean }>>;

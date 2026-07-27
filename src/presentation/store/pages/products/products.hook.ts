@@ -6,35 +6,32 @@ import { useDependencies } from '@/shared/context/dependencies.context';
 
 export const useProducts = () => {
   const { product: productDeps, sales, shared } = useDependencies();
-  const { getProductsUseCase, getCategoriesUseCase, useProductStore } = productDeps;
-  const { useCartStore } = sales;
-  const { useToastStore } = shared;
+  const { getProductsUseCase, getCategoriesUseCase, productStore } = productDeps;
+  const { cartStore } = sales;
+  const { toastStore } = shared;
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [categoryParams, setSearchParams] = useSearchParams();
 
-  const { products } = useProductStore();
-  const { categories } = useProductStore();
-  const { isLoading } = useProductStore();
-  const { setProducts } = useProductStore();
-  const { setCategories } = useProductStore();
-  const { setIsLoading } = useProductStore();
-  const { addItem } = useCartStore();
-  const { addToast } = useToastStore();
+  const products = productStore.useProducts();
+  const categories = productStore.useCategories();
+  const isLoading = productStore.useIsLoading();
+  const { fetchProducts, fetchCategories } = productStore.useActions();
+  const { addItem } = cartStore.useActions();
+  const { addToast } = toastStore.useActions();
 
   const [totalItems, setTotalItems] = useState(0);
 
   useEffect(() => {
-    const fetchCategories = async () => {
+    const fetchCategoriesList = async () => {
       try {
-        const data = await getCategoriesUseCase.execute();
-        setCategories(data);
+        await fetchCategories(getCategoriesUseCase);
       } catch (err) {
         // Silent
       }
     };
-    fetchCategories();
-  }, [getCategoriesUseCase, setCategories]);
+    fetchCategoriesList();
+  }, [getCategoriesUseCase, fetchCategories]);
   const category = categoryParams.get('category') || 'All';
   const search = categoryParams.get('search') || '';
   const sortBy = categoryParams.get('sortBy') || 'best';
@@ -50,26 +47,22 @@ export const useProducts = () => {
   const [currentPage, setCurrentPage] = useState(1);
 
   useEffect(() => {
-    const fetchProducts = async () => {
-      setIsLoading(true);
+    const fetchProductsList = async () => {
       try {
-        const response = await getProductsUseCase.execute({
+        const response = await fetchProducts(getProductsUseCase, {
           page: currentPage, limit, category, search, sortBy, tradeAssurance, verifiedOnly, minPrice, maxPrice
         });
-        setProducts(currentPage === 1 ? response.items : [...products, ...response.items]);
         setTotalItems(response.total);
       } catch (err) {
         // Handled globally
-      } finally {
-        setIsLoading(false);
       }
     };
-    fetchProducts();
-  }, [currentPage, limit, category, search, sortBy, tradeAssurance, verifiedOnly, minPrice, maxPrice, setProducts, setIsLoading]);
+    fetchProductsList();
+  }, [currentPage, limit, category, search, sortBy, tradeAssurance, verifiedOnly, minPrice, maxPrice, getProductsUseCase, fetchProducts]);
 
   const categoryNames = useMemo(() => {
     const activeCats = (categories || []).filter((c) => c && c.isActive !== false).map((c) => c.name);
-    return ['All', ...activeCats];
+    return ['All', ...Array.from(new Set(activeCats))];
   }, [categories]);
 
   const updateParams = (updates: Record<string, string | undefined>) => {

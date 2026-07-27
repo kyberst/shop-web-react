@@ -2,7 +2,7 @@ import { ProductRepository } from '@/domain/repositories/product.repository';
 import { ProductEntity } from '@/domain/entities/product.entity';
 import { CreateProductRequestDto } from '@/application/dtos/request/products/create-product.request.dto';
 import { UpdateProductRequestDto } from '@/application/dtos/request/products/update-product.request.dto';
-import { EventBus } from '@/core/cqrs/event/event-bus';
+import { EventBus } from '@/shared/core/cqrs/event';
 import { ProductSavedEvent } from '@/domain/events/product.events';
 
 export class SaveProductUseCase {

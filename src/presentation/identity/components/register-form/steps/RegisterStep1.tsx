@@ -1,25 +1,17 @@
 import React from 'react';
+import { useFormContext } from 'react-hook-form';
 import { Input } from '@/presentation/shared/atoms/input';
 import { Button } from '@/presentation/shared/atoms/button';
 import { User, Mail, ArrowRight } from 'lucide-react';
-import { ValidatorService } from '@/shared/validation/validator.service';
-
 import { RegisterStep1Props } from './RegisterStep1.types';
+import { RegisterFormData } from '../register-form.hook';
 
-export const RegisterStep1: React.FC<RegisterStep1Props> = ({
-  name,
-  setName,
-  email,
-  setEmail,
-  onNext,
-  t,
-  errors = {},
-}) => {
-  const isValid = name.length >= 2 && email.includes('@');
+export const RegisterStep1: React.FC<RegisterStep1Props> = ({ onNext, t }) => {
+  const { register, formState: { errors, isValid } } = useFormContext<RegisterFormData>();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isValid) onNext();
+    onNext();
   };
 
   return (
@@ -31,15 +23,14 @@ export const RegisterStep1: React.FC<RegisterStep1Props> = ({
         <div className="relative">
           <Input
             type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            {...register('name')}
             required
             placeholder="John Doe"
             className={`pl-10 ${errors.name ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''}`}
           />
           <User size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         </div>
-        {errors.name && <p className="text-red-500 text-[10px] mt-1 font-bold">{errors.name}</p>}
+        {errors.name && <p className="text-red-500 text-[10px] mt-1 font-bold">{t(errors.name.message as string, { defaultValue: errors.name.message as string })}</p>}
       </div>
 
       <div>
@@ -49,20 +40,18 @@ export const RegisterStep1: React.FC<RegisterStep1Props> = ({
         <div className="relative">
           <Input
             type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            {...register('email')}
             required
             placeholder="example@email.com"
             className={`pl-10 ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''}`}
           />
           <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         </div>
-        {errors.email && <p className="text-red-500 text-[10px] mt-1 font-bold">{errors.email}</p>}
+        {errors.email && <p className="text-red-500 text-[10px] mt-1 font-bold">{t(errors.email.message as string, { defaultValue: errors.email.message as string })}</p>}
       </div>
 
       <Button
         type="submit"
-        disabled={!isValid}
         className="w-full bg-[#FF6A00] hover:bg-[#E55F00] text-white py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all disabled:opacity-50"
       >
         {t('auth.continue', { defaultValue: 'Continue' })}

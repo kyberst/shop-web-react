@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { ProductState } from '@/domain/entities/product-state';
-import { UseProductStore } from '@/shared/interfaces/store/use-product-store.interface';
-import { eventBus } from '@/core/cqrs/event/event-bus';
+import { ProductStoreHooks, ProductActions } from '@/shared/interfaces/store/product-store-hooks.interface';
+import { eventBus } from '@/shared/core/cqrs/event';
 import { ProductSavedEvent, ProductDeletedEvent } from '@/domain/events/product.events';
 import { CategorySavedEvent } from '@/domain/events/category-saved.event';
 import { CategoryDeletedEvent } from '@/domain/events/category-deleted.event';
@@ -81,4 +81,58 @@ eventBus.subscribe('CATEGORY_DELETED', (event: CategoryDeletedEvent) => {
   useProductStoreRaw.getState().deleteCategory(event.payload.id);
 });
 
-export const useProductStore: UseProductStore = () => useProductStoreRaw();
+
+const stableActions: ProductActions = {
+
+      setProducts: useProductStoreRaw.getState().setProducts,
+      setCategories: useProductStoreRaw.getState().setCategories,
+      setIsLoading: useProductStoreRaw.getState().setIsLoading,
+      addProduct: useProductStoreRaw.getState().addProduct,
+      updateProduct: useProductStoreRaw.getState().updateProduct,
+      deleteProduct: useProductStoreRaw.getState().deleteProduct,
+      fetchProducts: async (useCase, options) => {
+        useProductStoreRaw.getState().setIsLoading(true);
+        try {
+          const response = await useCase.execute(options);
+          const page = options?.page ?? 1;
+          if (page === 1) {
+            useProductStoreRaw.getState().setProducts(response.items);
+          } else {
+            const currentProducts = useProductStoreRaw.getState().products;
+            const newProducts = response.items.filter(item => !currentProducts.some(p => p.id === item.id));
+            useProductStoreRaw.getState().setProducts([...currentProducts, ...newProducts]);
+          }
+          return response;
+        } finally {
+          useProductStoreRaw.getState().setIsLoading(false);
+        }
+      },
+      fetchAdminProducts: async (useCase, options) => {
+        useProductStoreRaw.getState().setIsLoading(true);
+        try {
+          const response = await useCase.execute(options);
+          useProductStoreRaw.getState().setProducts(response.items);
+          return response;
+        } finally {
+          useProductStoreRaw.getState().setIsLoading(false);
+        }
+      },
+      fetchCategories: async (useCase) => {
+        useProductStoreRaw.getState().setIsLoading(true);
+        try {
+          const response = await useCase.execute();
+          useProductStoreRaw.getState().setCategories(response);
+          return response;
+        } finally {
+          useProductStoreRaw.getState().setIsLoading(false);
+        }
+      },
+    
+};
+
+export const productStoreHooks: ProductStoreHooks = {
+  useProducts: () => useProductStoreRaw((state) => state.products),
+  useCategories: () => useProductStoreRaw((state) => state.categories),
+  useIsLoading: () => useProductStoreRaw((state) => state.isLoading),
+  useActions: (): ProductActions => stableActions
+};

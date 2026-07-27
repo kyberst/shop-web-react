@@ -1,5 +1,5 @@
-import { UseToastStore } from '@/shared/interfaces/store/use-toast-store.interface';
+import { ToastStoreHooks } from '@/shared/interfaces/store/toast-store-hooks.interface';
 
 export interface SharedDependencies {
-  useToastStore: UseToastStore;
+  toastStore: ToastStoreHooks;
 }

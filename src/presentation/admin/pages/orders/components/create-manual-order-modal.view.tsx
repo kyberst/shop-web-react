@@ -20,9 +20,7 @@ export const CreateManualOrderModal: React.FC<CreateManualOrderModalProps> = ({
   t,
 }) => {
   const {
-    customer, setCustomer,
-    customerEmail, setCustomerEmail,
-    shippingAddress, setShippingAddress,
+    form,
     selectedItems,
     products,
     submitting,
@@ -76,12 +74,7 @@ export const CreateManualOrderModal: React.FC<CreateManualOrderModalProps> = ({
             <form onSubmit={handleCreate} className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
               <ManualOrderCustomerForm
                 t={t}
-                customer={customer}
-                setCustomer={setCustomer}
-                customerEmail={customerEmail}
-                setCustomerEmail={setCustomerEmail}
-                shippingAddress={shippingAddress}
-                setShippingAddress={setShippingAddress}
+                form={form}
               />
 
               <ManualOrderItemsForm

@@ -8,17 +8,17 @@ import { CartItemEntity } from '@/domain/entities/cart-item.entity';
 
 export const useProductDetail = () => {
   const { product: productDeps, sales, shared } = useDependencies();
-  const { getProductByIdUseCase, useProductStore } = productDeps;
-  const { useCartStore } = sales;
-  const { useToastStore } = shared;
+  const { getProductByIdUseCase, productStore } = productDeps;
+  const { cartStore } = sales;
+  const { toastStore } = shared;
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { addItem } = useCartStore();
-  const { addToast } = useToastStore();
+  const { addItem } = cartStore.useActions();
+  const { addToast } = toastStore.useActions();
   const { handleError } = useError();
   
-  const { products } = useProductStore();
+  const products = productStore.useProducts();
   const [localProduct, setLocalProduct] = useState<Product | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 

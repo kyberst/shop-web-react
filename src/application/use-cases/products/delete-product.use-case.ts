@@ -1,5 +1,5 @@
 import { ProductRepository } from '@/domain/repositories/product.repository';
-import { EventBus } from '@/core/cqrs/event/event-bus';
+import { EventBus } from '@/shared/core/cqrs/event';
 import { ProductDeletedEvent } from '@/domain/events/product.events';
 
 export class DeleteProductUseCase {

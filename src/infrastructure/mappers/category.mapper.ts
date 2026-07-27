@@ -5,10 +5,10 @@ import { AnySchema } from 'ajv';
 export interface ApiCategoryDto {
   id: string;
   name: string;
-  slug: string;
+  slug?: string;
   description?: string;
   image?: string;
-  isActive: boolean;
+  isActive?: boolean;
 }
 
 const apiCategorySchema: AnySchema = {
@@ -16,12 +16,12 @@ const apiCategorySchema: AnySchema = {
   properties: {
     id: { type: 'string' },
     name: { type: 'string' },
-    slug: { type: 'string' },
+    slug: { type: 'string', nullable: true },
     description: { type: 'string', nullable: true },
     image: { type: 'string', nullable: true },
-    isActive: { type: 'boolean' },
+    isActive: { type: 'boolean', nullable: true },
   },
-  required: ['id', 'name', 'slug', 'isActive'],
+  required: ['id', 'name'],
   additionalProperties: true,
 };
 
@@ -36,10 +36,10 @@ export class CategoryMapper {
     return new CategoryEntity(
       dto.id,
       dto.name,
-      dto.slug,
-      dto.description,
-      dto.image,
-      dto.isActive
+      dto.slug || dto.name.toLowerCase().replace(/\s+/g, '-'),
+      dto.description || '',
+      dto.image || '',
+      dto.isActive ?? true
     );
   }
 }

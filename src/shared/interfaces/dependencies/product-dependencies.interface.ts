@@ -1,4 +1,4 @@
-import { UseProductStore } from '@/shared/interfaces/store/use-product-store.interface';
+import { ProductStoreHooks } from '@/shared/interfaces/store/product-store-hooks.interface';
 import { GetProductsUseCase } from '@/application/use-cases/products/get-products.use-case';
 import { GetAdminProductsUseCase } from '@/application/use-cases/products/get-admin-products.use-case';
 import { GetProductByIdUseCase } from '@/application/use-cases/products/get-product-by-id.use-case';
@@ -10,7 +10,7 @@ import { SaveCategoryUseCase } from '@/application/use-cases/categories/save-cat
 import { DeleteCategoryUseCase } from '@/application/use-cases/categories/delete-category.use-case';
 
 export interface ProductDependencies {
-  useProductStore: UseProductStore;
+  productStore: ProductStoreHooks;
   getProductsUseCase: GetProductsUseCase;
   getAdminProductsUseCase: GetAdminProductsUseCase;
   getProductByIdUseCase: GetProductByIdUseCase;

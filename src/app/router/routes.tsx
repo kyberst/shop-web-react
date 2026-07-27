@@ -96,4 +96,8 @@ export const routes: RouteObject[] = [
       </AuthGuard>
     ) 
   },
+  {
+    path: '*',
+    element: <div style={{ padding: 20 }}><h1>404 Not Found</h1><p>Path: {window.location.pathname}</p><p>Search: {window.location.search}</p></div>
+  }
 ];

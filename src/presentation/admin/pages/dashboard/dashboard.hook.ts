@@ -6,13 +6,13 @@ import { useDependencies } from '@/shared/context/dependencies.context';
  */
 export const useAdminDashboard = () => {
   const { auth, product, sales } = useDependencies();
-  const { useAuthStore } = auth;
-  const { useProductStore } = product;
-  const { useOrderStore } = sales;
+  const { authStore } = auth;
+  const { productStore } = product;
+  const { orderStore } = sales;
   const { t } = useTranslation();
-  const { user } = useAuthStore();
-  const { products } = useProductStore();
-  const { orders } = useOrderStore();
+  const user = authStore.useUser();
+  const products = productStore.useProducts();
+  const orders = orderStore.useOrders();
 
   // Metric Calculations
   const totalSales = orders.reduce((sum: number, order) => sum + order.total, 0);

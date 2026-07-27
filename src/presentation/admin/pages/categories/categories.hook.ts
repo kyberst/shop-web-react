@@ -10,18 +10,12 @@ export const useAdminCategories = () => {
   const { product } = useDependencies();
   const { 
     getAdminCategoriesUseCase: getCategoriesUseCase, 
-    saveCategoryUseCase, 
-    deleteCategoryUseCase, 
-    useProductStore 
+    productStore 
   } = product;
   const { t } = useTranslation();
-  const categories = useProductStore(state => state.categories);
-  const products = useProductStore(state => state.products);
-  const setCategories = useProductStore(state => state.setCategories);
-  const addCategory = useProductStore(state => state.addCategory);
-  const updateCategory = useProductStore(state => state.updateCategory);
-  const storeDeleteCategory = useProductStore(state => state.deleteCategory);
-  const updateProduct = useProductStore(state => state.updateProduct);
+  const categories = productStore.useCategories();
+  const products = productStore.useProducts();
+  const { fetchCategories: fetchCategoriesStore } = productStore.useActions();
 
   const { isReadOnly } = usePermissions();
   const { handleError } = useError();
@@ -36,14 +30,13 @@ export const useAdminCategories = () => {
   const fetchCategories = useCallback(async () => {
     setIsLoading(true);
     try {
-      const data = await getCategoriesUseCase.execute();
-      setCategories(data);
+      await fetchCategoriesStore(getCategoriesUseCase);
     } catch (err) {
       handleError(err instanceof Error ? err : new Error(String(err)));
     } finally {
       setIsLoading(false);
     }
-  }, [getCategoriesUseCase, setCategories, handleError]);
+  }, [getCategoriesUseCase, fetchCategoriesStore, handleError]);
 
   useEffect(() => {
     fetchCategories();

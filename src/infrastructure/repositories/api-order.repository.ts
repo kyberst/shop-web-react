@@ -20,7 +20,7 @@ export class ApiOrderRepository implements OrderRepository {
       items: OrderMapper.toDomainList(rawData.items),
       total: rawData.total,
       page: rawData.page,
-      limit: rawData.limit,
+      limit: rawData.limit || (rawData as any).pageSize,
     };
   }
 

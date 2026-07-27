@@ -1,18 +1,15 @@
-import React from 'react';
+import { UseFormReturn } from 'react-hook-form';
+import { RegisterFormData } from './register-form.hook';
+import { TFunction } from 'i18next';
+import { PasswordStrengthResult } from '@/shared/validation/password-strength';
 
 export interface RegisterFormProps {
   step: number;
-  name: string;
-  setName: (name: string) => void;
-  email: string;
-  setEmail: (email: string) => void;
-  password: string;
-  setPassword: (password: string) => void;
-  passwordAnalysis: any;
+  form: UseFormReturn<RegisterFormData>;
+  passwordAnalysis: PasswordStrengthResult;
   isSubmitting: boolean;
-  errors: Record<string, string>;
   handleNext: () => void;
   handleBack: () => void;
-  handleRegisterSubmit: (e: React.FormEvent) => void;
-  t: (key: string, options?: any) => string;
+  handleRegisterSubmit: () => void;
+  t: TFunction;
 }

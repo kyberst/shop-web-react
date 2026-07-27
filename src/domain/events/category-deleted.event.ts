@@ -1,4 +1,4 @@
-import { IEvent } from '@/core/cqrs/event/event.interface';
+import type { IEvent } from '@/shared/core/cqrs/event';
 
 export class CategoryDeletedEvent implements IEvent {
   readonly type = 'CATEGORY_DELETED';

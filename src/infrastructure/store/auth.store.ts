@@ -1,15 +1,13 @@
 import { create } from 'zustand';
 import { AuthState } from '@/domain/entities/auth-state';
-import { UserEntity } from '@/domain/entities/user.entity';
+import { AuthUserResponseDto } from '@/application/dtos/response/auth/auth-user.response.dto';
 import { localStorageService } from '@/infrastructure/services/storage/local-storage.service';
-
-import { UseAuthStore } from '@/shared/interfaces/store/use-auth-store.interface';
+import { AuthStoreHooks, AuthActions } from '@/shared/interfaces/store/auth-store-hooks.interface';
 
 export const useAuthStoreRaw = create<AuthState>((set) => ({
-  user: localStorageService.getItem<UserEntity>('user'),
+  user: localStorageService.getItem<AuthUserResponseDto>('user'),
   token: localStorageService.getItem<string>('auth_token'),
   setAuth: (user, token) => {
-    console.log('[AuthStore] setAuth user:', user);
     if (user) {
       localStorageService.setItem('user', user);
     } else {
@@ -30,4 +28,19 @@ export const useAuthStoreRaw = create<AuthState>((set) => ({
     set({ user: null, token: null });
   },
 }));
-export const useAuthStore: UseAuthStore = () => useAuthStoreRaw();
+
+
+const stableActions: AuthActions = {
+
+      setUser: (user) => useAuthStoreRaw.getState().setAuth(user, null),
+      setToken: (token) => useAuthStoreRaw.getState().setAuth(useAuthStoreRaw.getState().user, token),
+      logout: useAuthStoreRaw.getState().logout,
+    
+};
+
+export const authStoreHooks: AuthStoreHooks = {
+  useUser: () => useAuthStoreRaw((state) => state.user),
+  useToken: () => useAuthStoreRaw((state) => state.token),
+  useIsAuthenticated: () => useAuthStoreRaw((state) => !!state.token),
+  useActions: (): AuthActions => stableActions
+};

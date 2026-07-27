@@ -1,8 +1,8 @@
-import { User } from './user.entity';
+import { AuthUserResponseDto } from '@/application/dtos/response/auth/auth-user.response.dto';
 
 export interface AuthState {
-  user: User | null;
+  user: AuthUserResponseDto | null;
   token: string | null;
-  setAuth: (user: User | null, token?: string | null) => void;
+  setAuth: (user: AuthUserResponseDto | null, token?: string | null) => void;
   logout: () => void;
 }

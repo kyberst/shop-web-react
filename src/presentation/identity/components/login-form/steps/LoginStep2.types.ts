@@ -1,11 +1,8 @@
-import React from 'react';
+import { TFunction } from 'i18next';
 
 export interface LoginStep2Props {
-  email: string;
-  password: string;
-  setPassword: (password: string) => void;
-  onSubmit: (e: React.FormEvent) => void;
+  onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
   onBack: () => void;
   isSubmitting: boolean;
-  errors?: Record<string, string>;
+  t: TFunction;
 }

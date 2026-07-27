@@ -19,7 +19,7 @@ export class ApiProductRepository implements ProductRepository {
       items: ProductMapper.toDomainList(rawData.items),
       total: rawData.total,
       page: rawData.page,
-      limit: rawData.limit,
+      limit: rawData.limit || (rawData as any).pageSize,
     };
   }
 
@@ -41,7 +41,7 @@ export class ApiProductRepository implements ProductRepository {
       items: ProductMapper.toDomainList(rawData.items),
       total: rawData.total,
       page: rawData.page,
-      limit: rawData.limit,
+      limit: rawData.limit || (rawData as any).pageSize,
     };
   }
 

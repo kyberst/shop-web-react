@@ -1,22 +1,21 @@
 import React from 'react';
+import { useFormContext } from 'react-hook-form';
 import { Input } from '@/presentation/shared/atoms/input';
 import { Button } from '@/presentation/shared/atoms/button';
 import { ArrowLeft, Lock } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-
 import { LoginStep2Props } from './LoginStep2.types';
+import { LoginFormData } from '../login-form.hook';
 
 export const LoginStep2: React.FC<LoginStep2Props> = ({
-  email,
-  password,
-  setPassword,
   onSubmit,
   onBack,
   isSubmitting,
-  errors = {},
+  t,
 }) => {
-  const { t } = useTranslation();
+  const { register, formState: { errors }, watch } = useFormContext<LoginFormData>();
+  const email = watch('email');
+  const password = watch('password');
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
@@ -45,8 +44,7 @@ export const LoginStep2: React.FC<LoginStep2Props> = ({
           <Input
             id="login-password-input"
             type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
+            {...register('password')}
             required
             placeholder="••••••••"
             className={`pl-10 ${errors.password ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''}`}
@@ -54,7 +52,7 @@ export const LoginStep2: React.FC<LoginStep2Props> = ({
           />
           <Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         </div>
-        {errors.password && <p className="text-red-500 text-[10px] mt-1 font-bold">{errors.password}</p>}
+        {errors.password && <p className="text-red-500 text-[10px] mt-1 font-bold">{t(errors.password.message as string, { defaultValue: errors.password.message as string })}</p>}
       </div>
 
       <div className="flex gap-3">

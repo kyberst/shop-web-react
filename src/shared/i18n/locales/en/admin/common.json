@@ -7,7 +7,9 @@
     "orders": "Orders",
     "backToStore": "Back to Store",
     "signOut": "Sign out",
-    "store": "Store"
+    "store": "Store",
+    "aiAssistant": "AI Assistant",
+    "users": "Users"
   },
   "roles": {
     "admin": "Administrator",

@@ -1,5 +1,5 @@
 import { CheckoutUseCase } from '@/application/use-cases/billing/checkout.use-case';
-import { User } from '@/domain/entities/user.entity';
+import { AuthUserResponseDto as User } from '@/application/dtos/response/auth/auth-user.response.dto';
 import { CartItem } from '@/domain/entities/cart-item.entity';
 import { Order } from '@/domain/entities/order.entity';
 import { OrderStatus } from '@/shared/enums/orders/order-status.enum';

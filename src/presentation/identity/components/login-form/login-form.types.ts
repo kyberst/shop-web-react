@@ -1,15 +1,15 @@
 import React from 'react';
+import { UseFormReturn } from 'react-hook-form';
+import { LoginFormData } from './login-form.hook';
+import { TFunction } from 'i18next';
 
 export interface LoginFormProps {
   step: number;
-  email: string;
-  setEmail: (email: string) => void;
-  password: string;
-  setPassword: (password: string) => void;
+  form: UseFormReturn<LoginFormData>;
   isSubmitting: boolean;
-  errors: Record<string, string>;
   handleNext: () => void;
   handleBack: () => void;
-  onSubmit: (e: React.FormEvent) => void;
+  onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
   stepNames: string[];
+  t: TFunction;
 }

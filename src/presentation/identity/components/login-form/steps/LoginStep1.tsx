@@ -1,17 +1,19 @@
 import React from 'react';
+import { useFormContext } from 'react-hook-form';
 import { Input } from '@/presentation/shared/atoms/input';
 import { Button } from '@/presentation/shared/atoms/button';
 import { Mail, ArrowRight } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-
 import { LoginStep1Props } from './LoginStep1.types';
+import { LoginFormData } from '../login-form.hook';
 
-export const LoginStep1: React.FC<LoginStep1Props> = ({ email, setEmail, onNext, errors = {} }) => {
-  const { t } = useTranslation();
+export const LoginStep1: React.FC<LoginStep1Props> = ({ onNext, t }) => {
+  const { register, formState: { errors }, watch } = useFormContext<LoginFormData>();
+  
+  const email = watch('email');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
+    if (email?.trim()) {
       onNext();
     }
   };
@@ -26,15 +28,14 @@ export const LoginStep1: React.FC<LoginStep1Props> = ({ email, setEmail, onNext,
           <Input
             id="login-email-input"
             type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            {...register('email')}
             required
             placeholder="example@email.com"
             className={`pl-10 ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-500' : ''}`}
           />
           <Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         </div>
-        {errors.email && <p className="text-red-500 text-[10px] mt-1 font-bold">{errors.email}</p>}
+        {errors.email && <p className="text-red-500 text-[10px] mt-1 font-bold">{t(errors.email.message as string, { defaultValue: errors.email.message as string })}</p>}
       </div>
 
       <Button

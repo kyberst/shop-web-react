@@ -2,6 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { Send, Sparkles, Bot, User, Trash2, CheckCircle2, ChevronRight } from 'lucide-react';
 import { DataPreview } from './components/data-preview.component';
 import { AiAssistantViewProps } from './ai-assistant-view.types';
+import { MarkdownRenderer } from '@/presentation/shared/components/markdown-renderer';
 
 export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
   messages,
@@ -42,7 +43,7 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
       </div>
 
       {/* Message Area */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[#FAFAFC]">
+      <div className="flex-1 min-h-0 overflow-y-auto p-6 space-y-4 bg-[#FAFAFC]">
         {messages.map((msg) => (
           <div key={msg.id} className={`flex gap-4 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             {msg.role !== 'user' && (
@@ -63,7 +64,11 @@ export const AiAssistantView: React.FC<AiAssistantViewProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-sm font-semibold leading-relaxed whitespace-pre-line">{msg.text}</p>
+              {msg.role === 'user' ? (
+                <p className="text-sm font-medium leading-relaxed whitespace-pre-line">{msg.text}</p>
+              ) : (
+                <MarkdownRenderer content={msg.text} />
+              )}
               {msg.role !== 'user' && msg.data && <DataPreview data={msg.data} action={msg.action} />}
             </div>
 

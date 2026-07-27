@@ -11,12 +11,12 @@ import { errorLogger } from '@/shared/errors/error-logger';
  */
 export const useHeader = () => {
   const { auth, sales, product } = useDependencies();
-  const { useAuthStore } = auth;
-  const { useCartStore } = sales;
+  const { authStore } = auth;
+  const { cartStore } = sales;
   const { getProductsUseCase } = product;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { logout } = useAuthStore();
-  const { items } = useCartStore();
+  const { logout } = authStore.useActions();
+  const items = cartStore.useItems();
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [categoryParams] = useSearchParams();

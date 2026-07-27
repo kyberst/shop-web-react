@@ -1,6 +1,6 @@
 import { SalesDependencies } from '@/shared/interfaces/dependencies/sales-dependencies.interface';
-import { useCartStore } from '@/infrastructure/store/cart.store';
-import { useOrderStore } from '@/infrastructure/store/order.store';
+import { cartStoreHooks } from '@/infrastructure/store/cart.store';
+import { orderStoreHooks } from '@/infrastructure/store/order.store';
 import { ApiOrderRepository } from '@/infrastructure/repositories/api-order.repository';
 import { ApiBillingRepository } from '@/infrastructure/repositories/api-billing.repository';
 import { apiClient } from '@/shared/http/api-client';
@@ -31,8 +31,8 @@ let checkoutUseCaseInstance: CheckoutUseCase | null = null;
 let createPaymentIntentUseCaseInstance: CreatePaymentIntentUseCase | null = null;
 
 export const salesDependencies: SalesDependencies = {
-  useCartStore,
-  useOrderStore,
+  cartStore: cartStoreHooks,
+  orderStore: orderStoreHooks,
   get getOrdersUseCase() {
     if (!getOrdersUseCaseInstance) getOrdersUseCaseInstance = new GetAdminOrdersUseCase(getOrderRepo());
     return getOrdersUseCaseInstance;

@@ -3,7 +3,11 @@ export const buildQueryString = (options?: Record<string, any>) => {
   const params = new URLSearchParams();
   Object.entries(options).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== '') {
-      params.append(key, String(value));
+      if (key === 'limit') {
+        params.append('pageSize', String(value));
+      } else {
+        params.append(key, String(value));
+      }
     }
   });
   const str = params.toString();

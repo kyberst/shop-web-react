@@ -3,6 +3,7 @@ import { ProductRepository } from '@/domain/repositories/product.repository';
 import { SaveProductUseCase } from "@/application/use-cases/products/save-product.use-case";
 import { AdminProductResponseDto as AdminProduct } from '@/application/dtos/response/products/admin-product.response.dto';
 import { ValidatorService } from '@/shared/validation/validator.service';
+import { CategoryValueObject } from '@/domain/value-objects/category.vo';
 
 vi.mock('@/shared/validation/validator.service', () => ({
   ValidatorService: {
@@ -16,6 +17,7 @@ describe('SaveProductUseCase', () => {
   let useCase: SaveProductUseCase;
 
   beforeEach(() => {
+    CategoryValueObject.setValidCategories(['Electronics', 'Clothes']);
     mockProductRepository = {
       save: vi.fn(),
       update: vi.fn(),

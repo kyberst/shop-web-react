@@ -11,11 +11,12 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.4.0",
     "@sentry/react": "^10.64.0",
     "@stripe/react-stripe-js": "^6.6.0",
     "@stripe/stripe-js": "^9.8.0",
     "ajv": "^8.20.0",
-    "ajv-formats": "^3.0.1",
+    "ajv-formats": "^2.1.1",
     "dompurify": "^3.4.11",
     "fuse.js": "^7.4.2",
     "i18next": "^26.3.1",
@@ -23,9 +24,11 @@
     "motion": "^12.23.24",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
+    "react-hook-form": "^7.82.0",
     "react-i18next": "^17.0.8",
     "react-router-dom": "^7.18.0",
     "socket.io-client": "^4.8.3",
+    "zod": "^4.4.3",
     "zustand": "^5.0.14"
   },
   "devDependencies": {
